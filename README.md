@@ -1,6 +1,6 @@
-# ইসিজি ও এক্স-রে রিডার
+# ইসিজি, এক্স-রে ও রক্ত রিপোর্ট রিডার
 
-কাগজের ১২ লিড ECG ও বুকের X-ray এর ছবি থেকে সম্ভাব্য ফল দেখায়। বিশ্লেষণ হয় ব্যবহারকারীর নিজের ব্রাউজারে, ছবি কোথাও পাঠানো হয় না।
+কাগজের ১২ লিড ECG ও বুকের X-ray ও ছাপানো রক্তের রিপোর্টের ছবি থেকে সম্ভাব্য ফল দেখায়। বিশ্লেষণ হয় ব্যবহারকারীর নিজের ব্রাউজারে, ছবি কোথাও পাঠানো হয় না।
 
 **এটি চিকিৎসকের সহায়ক, বিকল্প নয়। অনুমোদিত চিকিৎসা যন্ত্র নয়।**
 
@@ -9,6 +9,8 @@
 - `digit.js`: photo of a paper ECG to a 12-lead signal
 - `ecg.onnx`: ECG model, trained for this app on PTB-XL
 - `cxr.onnx`: TorchXRayVision DenseNet121 (all datasets), stored as float16
+- `ocr.js`, `ocr-det.onnx`, `ocr-rec.onnx`, `ocr-dict.json`: reads printed text (PP-OCRv5 mobile)
+- `blood.js`: printed values to one unit system, then rule-based differential (own wording, standard criteria)
 - `config.json`: thresholds and measured accuracy
 
 Static site, no build step. Run locally with `python3 -m http.server`.
@@ -16,5 +18,6 @@ Static site, no build step. Run locally with `python3 -m http.server`.
 ## Credits
 - [PTB-XL](https://physionet.org/content/ptb-xl/) (CC BY 4.0), Wagner et al.
 - [TorchXRayVision](https://github.com/mlmed/torchxrayvision), Cohen et al.
+- [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR) (Apache 2.0)
 - [ONNX Runtime Web](https://github.com/microsoft/onnxruntime) (MIT)
 - Sample X-ray: [COVID-19 Image Repository](https://github.com/ml-workgroup/covid-19-image-repository), Hannover (CC BY 3.0)

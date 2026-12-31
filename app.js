@@ -4,6 +4,7 @@ const el=(t,c,x)=>{const e=document.createElement(t); if(c)e.className=c; if(x!=
 let mode='ecg', src=null, quad=null, rep='', job=0;
 const TXT={
  ecg:{step:'কাগজের ইসিজির ছবি দিন',drop:'১২ লিডের পুরো কাগজ, সোজা উপর থেকে, ভালো আলোয় তোলা ছবি।',help:'লাল চারটি বিন্দু টেনে ইসিজি রেখার চার কোণে বসান: বাঁয়ে প্রথম লিড যেখানে শুরু (চারকোনা দাগের ঠিক পরে), ডানে রেখা যেখানে শেষ।'},
+ blood:{step:'রক্তের রিপোর্টের ছবি দিন',drop:'ছাপানো রিপোর্টের এক পাতা, সোজা উপর থেকে, কাছ থেকে ও ভালো আলোয় তোলা। আরও পাতা পরে যোগ করা যাবে। হাতে লেখা রিপোর্ট পড়তে পারে না।',help:'লাল চারটি বিন্দু কাগজের চার কোণে আছে কি না দেখুন। না থাকলে টেনে বসান।'},
  cxr:{step:'বুকের এক্স-রের ছবি দিন',drop:'সামনের দিকের (PA বা AP) বুকের এক্স-রে। ফিল্ম হলে আলোর সামনে ধরে তুলুন।',help:'লাল চারটি বিন্দু টেনে ফিল্মের চার কোণে বসান, যেন শুধু বুকের অংশ থাকে।'}};
 
 // ---- names and short clinical notes ----
@@ -60,8 +61,8 @@ async function model(name){
   if(cache[name]) return cache[name];
   const bar=$('pg'), sz=cfg.sizes, tot=(cache.wasm?0:sz.wasm)+sz[name]; let a=0,b=0; const t=()=>{if(bar)bar.value=(a+b)/tot;};
   const [w,m]=await Promise.all([cache.wasm||bytes('ort-wasm-simd-threaded.wasm',sz.wasm,x=>{a=x*sz.wasm;t();}), bytes(cfg.files[name],sz[name],x=>{b=x*sz[name];t();})]);
-  if(!cache.wasm){ cache.wasm=w; ort.env.wasm.wasmBinary=w.buffer; ort.env.wasm.numThreads=1; ort.env.wasm.wasmPaths=new URL('./',document.baseURI).href; }
-  return cache[name]=await ort.InferenceSession.create(m,{executionProviders:['wasm']});
+  if(!cache.wasm){ cache.wasm=w; ort.env.wasm.wasmBinary=w.buffer; ort.env.wasm.numThreads=1; ort.env.logLevel='error'; ort.env.wasm.wasmPaths=new URL('./',document.baseURI).href; }
+  return cache[name]=await ort.InferenceSession.create(m,{executionProviders:['wasm'],logSeverityLevel:3});
 }
 const sig=x=>1/(1+Math.exp(-x)), paint=()=>new Promise(r=>setTimeout(r,60));
 
@@ -88,7 +89,7 @@ function take(img,q){
   const s=Math.min(1,2800/Math.max(img.width,img.height)), c=el('canvas'); c.width=Math.round(img.width*s); c.height=Math.round(img.height*s); c.getContext('2d',{willReadFrequently:true}).drawImage(img,0,0,c.width,c.height); src=c;
   frame(q&&q.map(p=>[p[0]*s,p[1]*s])); $('out').replaceChildren();
 }
-function frame(q){ const w=src.width,h=src.height; quad=q||(mode==='ecg'?Digit.autoQuad(px()):[[0,0],[w,0],[w,h],[0,h]]); show(); }
+function frame(q){ const w=src.width,h=src.height; quad=q||(mode==='ecg'?Digit.autoQuad(px()):mode==='blood'?Ocr.paper(src):[[0,0],[w,0],[w,h],[0,h]]); show(); }
 const px=()=>src.getContext('2d').getImageData(0,0,src.width,src.height);
 function load(url,q){ return new Promise((ok,no)=>{const i=new Image(); i.onload=()=>{try{take(i,q);ok();}catch(e){no(e);}}; i.onerror=()=>no(Error('img')); i.src=url;}); }
 const say=(t,red)=>$('out').replaceChildren(el('div','note'+(red?' r':''),t));
@@ -150,25 +151,82 @@ async function runCXR(my){
   rep=['Chest X-ray (AI-assisted, needs physician review)',...hit.map(([k,v])=>`${v>=.8?'Likely':'Possible'}: ${CXR[k][0]}`),hit.length?'':'No major abnormality flagged'].filter(Boolean).join('\n');
   const w=el('div','row'); w.append(copyBtn()); out.append(w);
 }
+// ---- blood report: read, let the doctor check, then diagnose ----
+let BL={vals:{},qual:{},who:{},rows:{},lost:[]};
+const UN={hb:['g/dL','g/L'],mchc:['g/dL','g/L'],rbc:['×10¹²/L','/cumm'],hct:['%','L/L'],plt:['×10⁹/L','/cumm','lac/cumm'],crp:['mg/L','mg/dL'],a1c:['%','mmol/mol'],alb:['g/dL','g/L'],tp:['g/dL','g/L'],glob:['g/dL','g/L'],trop:['ng/L','ng/mL'],ft4:['pmol/L','ng/dL'],ft3:['pmol/L','pg/mL'],t4:['nmol/L','µg/dL'],t3:['nmol/L','ng/mL','ng/dL'],iron:['µmol/L','µg/dL'],tibc:['µmol/L','µg/dL'],b12:['pg/mL','pmol/L'],fol:['ng/mL','nmol/L'],vitd:['ng/mL','nmol/L'],pth:['pg/mL','pmol/L'],acr:['mg/mmol','mg/g']};
+for(const k of['wbc','neutA','lymA','monoA','eosA','basoA']) UN[k]=['×10⁹/L','/cumm']; for(const k of['fbs','ppg','rbs','urea','cr','ua','ca','phos','mg','bil','dbil','chol','tg','ldl','hdl']) UN[k]=['mg/dL',Blood.T[k][1]];
+// the listed unit that converts the same way as the printed one
+const unitOf=o=>{ const l=UN[o.k]; if(!l) return Blood.T[o.k][1]; return l.find(u=>Math.abs(Blood.build(o.k,o.raw,u,null,1).v-o.v)<=1e-6*Math.abs(o.v)+1e-9)||l[0]; };
+const WHY={range:'এই মান অসম্ভব মনে হচ্ছে',point:'দশমিক বাদ পড়েছে মনে হচ্ছে',unit:'একক পড়া যায়নি',blur:'সংখ্যাটি অস্পষ্ট',cross:'অন্য মানের সাথে মেলে না'}, fmt=x=>String(+(+x).toPrecision(4));
+async function runBlood(my){
+  const det=await model('ocrdet'), rec=await model('ocrrec'); if(!cache.dict) cache.dict=await (await fetch('ocr-dict.json')).json(); if(my!==job) return;
+  const S={det,rec,dict:cache.dict}, bar=$('pg'); if(bar) bar.value=0; await paint();
+  const base=Ocr.flatten(src,quad,2200); let best=null;
+  for(const t of[0,2,1,3]){ const P=Ocr.turn(base,t), o=await Ocr.read(P,S,{side:1280,tick:x=>{if(my===job&&bar)bar.value=x;}}); if(my!==job) return; const r=Blood.parse(o.lines), n=Object.keys(r.vals).length+Object.keys(r.qual).length; if(!best||n>best.n) best={n,P,k:o.k,r}; if(n>=2) break; }
+  const {P,k,r}=best; for(const q in r.vals){ const o=r.vals[q], old=BL.vals[q]; if(old&&!old.why&&o.why) continue; BL.vals[q]=o; if(o.box) BL.rows[q]=strip(P,k,o.box); } Object.assign(BL.qual,r.qual); BL.lost.push(...r.lost.map(l=>strip(P,k,l.box))); BL.who={...r.who,...BL.who};
+  check(best.n);
+}
+// the printed line itself, cut from the page, so the number can be compared at a glance
+function strip(P,k,[x0,y0,x1,y1]){ const p=4,W=Math.round(x1-x0)+2*p,H=Math.round(y1-y0)+2*p,c=el('canvas'); c.width=W;c.height=H; const g=c.getContext('2d'),im=g.createImageData(W,H); for(let y=0;y<H;y++)for(let x=0;x<W;x++){ const X=Math.round(x0-p+x),Y=Math.round(y0-p+y+k*X),v=X<0||Y<0||X>=P.W||Y>=P.H?255:P.G[Y*P.W+X],i=(y*W+x)*4; im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255; } g.putImageData(im,0,0); c.className='strip'; return c; }
+function pick(label,opts,val,on){ const d=el('div'), l=el('label','',label), s=el('select'); s.id='p'+(pick.n=(pick.n||0)+1); l.htmlFor=s.id; opts.forEach(([v,t])=>{const o=el('option','',t);o.value=v;s.append(o);}); s.value=val??''; s.onchange=()=>on(s.value); d.append(l,s); return d; }
+function check(found){
+  const out=$('out'), W=BL.who; out.replaceChildren(el('h2','','মানগুলো মিলিয়ে দেখুন'));
+  if(found===0) out.append(el('div','note r','ছবি থেকে কোনো পরীক্ষার মান পড়া গেল না। কাছ থেকে সোজা করে, ভালো আলোয় আবার তুলুন, বা নিচে নিজে মান লিখে দিন।'));
+  const who=el('div','opts'), age=el('div'), al=el('label','','বয়স (বছর)'), ai=el('input'); ai.type='number'; ai.inputMode='numeric'; ai.min=0; ai.max=120; ai.id='age'; al.htmlFor='age'; ai.value=W.age??''; ai.oninput=()=>{W.age=ai.value===''?undefined:+ai.value;}; age.append(al,ai);
+  who.append(pick('রোগী',[['','বাছুন'],['M','পুরুষ'],['F','নারী'],['P','গর্ভবতী নারী']],W.preg?'P':W.sex||'',v=>{W.preg=v==='P';W.sex=v==='P'?'F':v||undefined;list();}),age); out.append(who);
+  const box=el('div'); out.append(box);
+  const row=o=>{ const d=el('div','bv'), t=Blood.T[o.k], st=Blood.state(o,W.sex), h=el('div','t'); h.append(el('span','n',t[0]),el('span',st&&!o.why?'hot':'',o.why&&o.why!=='ok'?WHY[o.why]:st>0?'বেশি ↑':st<0?'কম ↓':'স্বাভাবিক')); d.append(h); if(BL.rows[o.k]) d.append(BL.rows[o.k]);
+    const f=el('div','bi'), i=el('input'); i.type='text'; i.inputMode='decimal'; i.value=o.raw; i.setAttribute('aria-label',t[0]+' মান'); let u=null; const un=unitOf(o), redo=()=>{ const n=parseFloat(i.value.replace(/[০-৯]/g,c=>'০১২৩৪৫৬৭৮৯'.indexOf(c)).replace(/,/g,'')); if(!isFinite(n)) return; const b=Blood.build(o.k,n,u?u.value:Blood.T[o.k][1],u&&u.value!==un?null:o.ref,1); if(b.why!=='range') b.why=''; BL.vals[o.k]=b; list(); }; i.onchange=redo; f.append(i);
+    if(UN[o.k]){ u=el('select'); u.setAttribute('aria-label',t[0]+' একক'); UN[o.k].forEach(x=>{const q=el('option','',x);q.value=x;u.append(q);}); u.value=un; u.onchange=redo; f.append(u); } else f.append(el('span','un',t[1]));
+    if(o.why&&o.why!=='range'){ const ok=el('button','b s','ঠিক আছে'); ok.onclick=()=>{o.why='';list();}; f.append(ok); } const x=el('button','b s x','বাদ'); x.setAttribute('aria-label',t[0]+' বাদ দিন'); x.onclick=()=>{delete BL.vals[o.k];list();}; f.append(x); d.append(f); return d; };
+  function list(){
+    const all=Object.keys(Blood.T).filter(k=>BL.vals[k]).map(k=>BL.vals[k]), bad=all.filter(o=>o.why), ab=all.filter(o=>!o.why&&Blood.state(o,W.sex)), ok=all.filter(o=>!o.why&&!Blood.state(o,W.sex)); box.replaceChildren();
+    if(bad.length) box.append(el('h3','',`নিশ্চিত নই, দেখে ঠিক করুন (${bn(bad.length)})`),...bad.map(row)); if(ab.length) box.append(el('h3','',`অস্বাভাবিক (${bn(ab.length)})`),...ab.map(row));
+    if(ok.length){ const d=el('details'); d.append(el('summary','',`স্বাভাবিক (${bn(ok.length)})`),...ok.map(row)); box.append(d); }
+    if(!BL.vals.hb&&['mcv','mch','rbc','hct','wbc','plt'].some(k=>BL.vals[k])) box.append(el('div','note r','হিমোগ্লোবিন পাওয়া যায়নি। রিপোর্টে থাকলে নিচ থেকে যোগ করুন, না হলে রক্তশূন্যতা ধরা পড়বে না।'));
+    if(BL.lost.length){ const d=el('details'); d.append(el('summary','',`রিপোর্টের যে লাইনগুলো বোঝা যায়নি (${bn(BL.lost.length)})`),el('p','hint','দরকারি মান থাকলে নিচ থেকে যোগ করুন।'),...BL.lost); box.append(d); }
+    const Qs=Object.keys(Blood.Q), qd=el('details'), g=el('div','opts'); qd.open=Object.keys(BL.qual).length>0; qd.append(el('summary','','পজিটিভ / নেগেটিভ পরীক্ষা'),g); Qs.forEach(q=>g.append(pick(Blood.Q[q][0],[['','করা হয়নি'],['1','পজিটিভ'],['0','নেগেটিভ']],BL.qual[q]?(BL.qual[q].pos?'1':'0'):'',v=>{ if(v==='') delete BL.qual[q]; else BL.qual[q]={k:q,pos:v==='1'}; }))); box.append(qd);
+    if(BL.qual.blast) box.append(el('div','note r','রিপোর্টে blast cell লেখা আছে বলে মনে হচ্ছে। মিলিয়ে দেখুন।'));
+    const add=pick('বাদ পড়া মান যোগ করুন',[['','পরীক্ষা বাছুন'],...Object.keys(Blood.T).filter(k=>!BL.vals[k]&&k!=='bun').map(k=>[k,Blood.T[k][0]])],'',k=>{ if(!k) return; const n=el('div','bi'), i=el('input'); i.type='text'; i.inputMode='decimal'; i.placeholder='মান'; i.setAttribute('aria-label','মান'); let u=null; n.append(i); if(UN[k]){u=el('select');u.setAttribute('aria-label','একক');UN[k].forEach(x=>{const q=el('option','',x);q.value=x;u.append(q);});n.append(u);} else n.append(el('span','un',Blood.T[k][1])); const b=el('button','b','যোগ'); b.onclick=()=>{ const v=parseFloat(i.value.replace(/[০-৯]/g,c=>'০১২৩৪৫৬৭৮৯'.indexOf(c)).replace(/,/g,'')); if(!isFinite(v)){i.focus();return;} BL.vals[k]=Blood.build(k,v,u?u.value:Blood.T[k][1],null,1); delete BL.rows[k]; list(); }; n.append(b); add.querySelectorAll('.bi').forEach(e=>e.remove()); add.append(n); i.focus(); }); add.style.marginTop='16px'; box.append(add);
+  }
+  list();
+  const w=el('div','row'), b=el('button','b','মিলিয়ে দেখেছি, diagnosis দেখান'), m=el('button','b s','আরেক পাতা যোগ করুন'), msg=el('p','hint'); msg.setAttribute('role','alert');
+  b.onclick=()=>{ const V=Object.values(BL.vals); if(!W.sex||W.age===undefined){msg.textContent='আগে উপরে রোগী (পুরুষ/নারী) ও বয়স দিন। স্বাভাবিক মান এর উপর নির্ভর করে।';msg.style.color='var(--red)';return;} if(!V.length&&!Object.keys(BL.qual).length){msg.textContent='অন্তত একটি মান দিন।';return;} const bad=V.filter(o=>o.why); if(bad.length){msg.textContent=`${bn(bad.length)}টি মান এখনো নিশ্চিত করা হয়নি (${bad.map(o=>Blood.T[o.k][0]).join(', ')})। ঠিক করুন, "ঠিক আছে" চাপুন বা বাদ দিন।`;msg.style.color='var(--red)';return;} verdict(); };
+  m.onclick=()=>{ $('file').value=''; $('file').click(); }; w.append(b,m); out.append(w,msg);
+}
+function verdict(){
+  const W=BL.who, R=Blood.diagnose(BL.vals,BL.qual,W), out=$('out'), arrow=k=>{const o=BL.vals[k],s=Blood.state(o,W.sex);return `${Blood.T[k][0]} ${fmt(o.raw)}${UN[k]?' '+unitOf(o):Blood.T[k][1]?' '+Blood.T[k][1]:''}${s>0?' ↑':s<0?' ↓':''}`;};
+  out.replaceChildren(el('h2','',R.top.length?'সম্ভাব্য diagnosis':'নির্দিষ্ট কোনো রোগের ধরন মেলেনি'));
+  if(R.red.length) out.append(el('div','note r','বিপজ্জনক মান, আজই ব্যবস্থা দরকার: '+R.red.join(', ')+'।'));
+  if(W.age<18) out.append(el('div','note r','রোগীর বয়স ১৮-এর কম। শিশুদের স্বাভাবিক মান আলাদা, এই নিয়মগুলো বড়দের জন্য। ফল ভরসা করবেন না।'));
+  R.top.forEach((d,i)=>{ const f=el('div','f'), t=el('div','t'); t.append(el('span','n',`${bn(i+1)}. ${d.bn}`),el('span','',d.p>=.8?'সম্ভাবনা বেশি':'সন্দেহ')); const b=el('div','bar'), j=el('i'); j.style.width=Math.round(d.p*100)+'%'; b.append(j); f.append(t,el('small','',d.en),b); const qs=Object.values(BL.qual).filter(q=>q.pos&&Blood.Q[q.k]&&new RegExp({hbsag:'hepatitis B',hcv:'hepatitis C',ns1:'Dengue',dengm:'Dengue',mp:'Malaria',hiv:'HIV',ana:'lupus',hev:'hepatitis E',hav:'hepatitis A'}[q.k]||'^$','i').test(d.en)).map(q=>Blood.Q[q.k][0]+' পজিটিভ'), ev=[...qs,...d.ks.filter(k=>BL.vals[k]).map(arrow)]; if(ev.length) f.append(el('p','ev','যে কারণে: '+ev.join(', '))); f.append(el('p','ev','এরপর: '+d.next)); if(d.urgent) f.append(el('p','ev hot','জরুরি')); out.append(f); });
+  if(!R.top.length) out.append(el('p','','দেওয়া মানগুলো কোনো রোগের পরিচিত ধরনের সাথে মেলে না। রোগীর উপসর্গ থাকলে এতে রোগ বাদ যায় না।'));
+  if(R.more>0) out.append(more(R.more)); if(R.left.length) out.append(el('p','hint','উপরের ফলে ব্যাখ্যা হয়নি এমন অস্বাভাবিক মান: '+R.left.map(arrow).join(', ')));
+  if(R.egfr!==undefined) out.append(el('p','hint',`ক্রিয়েটিনিন থেকে হিসাব করা eGFR: ${bn(Math.round(R.egfr))} mL/min/1.73 m² (CKD-EPI 2021)`));
+  out.append(el('div','note','শুধু রক্তের মান দেখে এই তালিকা তৈরি। রোগীর উপসর্গ, শারীরিক পরীক্ষা ও ওষুধের ইতিহাস অ্যাপ জানে না, তাই চূড়ান্ত diagnosis চিকিৎসকের।'));
+  rep=['Blood report (AI-assisted, needs physician review)',`Patient: ${W.preg?'pregnant female':W.sex==='F'?'female':'male'}, ${W.age} y`,...R.top.map(d=>`${d.p>=.8?'Likely':'Possible'}: ${d.en} [${d.ks.filter(k=>BL.vals[k]).map(arrow).join('; ')}]`),R.top.length?'':'No recognised disease pattern'].filter(Boolean).join('\n');
+  const w=el('div','row'), e=el('button','b s','মান বদলান'); e.onclick=()=>check(); w.append(copyBtn(),e); out.append(w); if(innerWidth<=820) out.scrollIntoView({block:'start'});
+}
 async function go(){
   const my=++job; $('go').disabled=true; const d=el('div'); d.append(el('h2','','বিশ্লেষণ চলছে…')); const p=el('progress'); p.id='pg'; p.max=1; p.value=0; d.append(p,el('p','hint','প্রথমবার মডেল নামাতে কিছু সময় লাগবে।')); $('out').replaceChildren(d); if(innerWidth<=820) d.scrollIntoView({block:'center'}); await paint();
-  try{ await (mode==='ecg'?runECG(my):runCXR(my)); if(my===job&&innerWidth<=820) $('out').scrollIntoView({block:'start'}); }catch(e){ console.error(e); if(my===job) say('বিশ্লেষণ করা গেল না। ইন্টারনেট দেখে আবার চেষ্টা করুন। ('+String(e.message||e).slice(0,120)+')',1); }
+  try{ await ({ecg:runECG,cxr:runCXR,blood:runBlood})[mode](my); if(my===job&&innerWidth<=820) $('out').scrollIntoView({block:'start'}); }catch(e){ console.error(e); if(my===job) say('বিশ্লেষণ করা গেল না। ইন্টারনেট দেখে আবার চেষ্টা করুন। ('+String(e.message||e).slice(0,120)+')',1); }
   if(my===job) $('go').disabled=false;
 }
-function reset(){ job++; src=null; $('go').disabled=false; $('file').value=''; $('drop').hidden=false; $('work').hidden=true; $('step').textContent=TXT[mode].step; $('dropt').textContent=TXT[mode].drop; acc(); }
-function tab(m){ mode=m; for(const k of['ecg','cxr']) $('t-'+k).setAttribute('aria-selected',k===m); reset(); }
+function reset(){ job++; src=null; $('go').disabled=false; $('file').value=''; $('drop').hidden=false; $('work').hidden=true; BL={vals:{},qual:{},who:{},rows:{},lost:[]}; $('demo').textContent=mode==='blood'?'ছবি ছাড়া মান লিখে দিন':'নমুনা ছবি দিয়ে দেখুন'; $('go').textContent=mode==='blood'?'রিপোর্ট পড়ুন':'বিশ্লেষণ করুন'; $('step').textContent=TXT[mode].step; $('dropt').textContent=TXT[mode].drop; acc(); }
+function tab(m){ mode=m; for(const k of['ecg','cxr','blood']) $('t-'+k).setAttribute('aria-selected',k===m); reset(); }
 async function acc(){ // accuracy table, straight from the test results
   const out=$('out'), my=job; try{ if(!cfg) cfg=await (await fetch('config.json')).json(); }catch{return;} if(my!==job||src) return;
+  if(mode==='blood'){ const d=el('div'); d.append(el('h2','','যেভাবে কাজ করে')); const o=el('ol'); ['রিপোর্টের ছবি থেকে প্রতিটি পরীক্ষার মান পড়ে।','আপনি মানগুলো মিলিয়ে দেখেন, ভুল থাকলে ঠিক করেন।','মানগুলো মেডিসিনের প্রচলিত মানদণ্ডের সাথে মিলিয়ে সর্বোচ্চ তিনটি সম্ভাব্য diagnosis, কারণ ও পরের পরীক্ষা দেখায়।'].forEach(x=>o.append(el('li','',x))); d.append(o,el('p','hint',cfg.blood.about)); out.replaceChildren(d); return; }
   const a=cfg[mode].acc, d=el('div'); d.append(el('h2','','কতটা নির্ভুল?'),el('p','hint',mode==='ecg'?cfg.ecg.about:cfg.cxr.about));
   const s=el('div','scroll'), t=el('table'), h=el('tr'); ['ফল','রোগ থাকলে ধরে','না থাকলে ঠিক বলে'].forEach(x=>h.append(el('th','',x))); t.append(h);
   a.forEach(r=>{const q=el('tr'); q.append(el('td','',(mode==='ecg'?ECG:CXR)[r[0]][1]),el('td','',pc(r[1])),el('td','',pc(r[2]))); t.append(q);}); s.append(t); d.append(s); out.replaceChildren(d);
 }
 $('file').onchange=e=>file(e.target.files[0]); $('new').onclick=reset; $('go').onclick=go;
-$('demo').onclick=async()=>{ try{ if(!cfg) cfg=await (await fetch('config.json')).json(); const d=cfg.demo[mode]; if(d.lay) $('lay').value=d.lay; $('spd').value='25'; $('gain').value='10'; await load(d.file,d.quad); go(); }catch{say('নমুনা ছবি আনা গেল না।',1);} };
+$('demo').onclick=async()=>{ if(mode==='blood'){ src=null; job++; check(); if(innerWidth<=820) $('out').scrollIntoView({block:'start'}); return; } try{ if(!cfg) cfg=await (await fetch('config.json')).json(); const d=cfg.demo[mode]; if(d.lay) $('lay').value=d.lay; $('spd').value='25'; $('gain').value='10'; await load(d.file,d.quad); go(); }catch{say('নমুনা ছবি আনা গেল না।',1);} };
 $('rot').onclick=()=>{ const c=el('canvas'); c.width=src.height; c.height=src.width; const g=c.getContext('2d',{willReadFrequently:true}); g.translate(c.width,0); g.rotate(Math.PI/2); g.drawImage(src,0,0); src=c; frame(); };
-$('t-ecg').onclick=()=>tab('ecg'); $('t-cxr').onclick=()=>tab('cxr');
+$('t-ecg').onclick=()=>tab('ecg'); $('t-cxr').onclick=()=>tab('cxr'); $('t-blood').onclick=()=>tab('blood');
 for(const k of['lay','spd','gain']){ try{const v=localStorage.getItem('ecg-'+k); if(v&&[...$(k).options].some(o=>o.value===v)) $(k).value=v;}catch{} $(k).onchange=()=>{try{localStorage.setItem('ecg-'+k,$(k).value);}catch{} if(src)place();}; }
 const dz=$('drop'); dz.ondragover=e=>{e.preventDefault();dz.classList.add('over');}; dz.ondragleave=()=>dz.classList.remove('over'); dz.ondrop=e=>{e.preventDefault();dz.classList.remove('over');file(e.dataTransfer.files[0]);};
-$('foot').innerHTML='<h3 style="margin-top:0">যা জেনে রাখা দরকার</h3><p>এটি গবেষণামানের সফটওয়্যার। কোনো ঔষধ প্রশাসনের অনুমোদিত চিকিৎসা যন্ত্র নয়। প্রতিটি ফল একজন চিকিৎসক মিলিয়ে দেখবেন। শিশুদের ইসিজি ও এক্স-রেতে যাচাই করা হয়নি।</p><p class="hint">ইসিজি মডেল এই অ্যাপের জন্য <a href="https://physionet.org/content/ptb-xl/">PTB-XL</a> (CC BY 4.0) ডেটায় তৈরি। এক্স-রে মডেল <a href="https://github.com/mlmed/torchxrayvision">TorchXRayVision</a>। নমুনা এক্স-রে: <a href="https://github.com/ml-workgroup/covid-19-image-repository">COVID-19 Image Repository</a>, Hannover (CC BY 3.0)।</p>';
-reset();
+$('foot').innerHTML='<h3 style="margin-top:0">যা জেনে রাখা দরকার</h3><p>এটি গবেষণামানের সফটওয়্যার। কোনো ঔষধ প্রশাসনের অনুমোদিত চিকিৎসা যন্ত্র নয়। প্রতিটি ফল একজন চিকিৎসক মিলিয়ে দেখবেন। শিশুদের ইসিজি ও এক্স-রেতে যাচাই করা হয়নি, রক্তের নিয়মগুলোও বড়দের জন্য।</p><p class="hint">ইসিজি মডেল এই অ্যাপের জন্য <a href="https://physionet.org/content/ptb-xl/">PTB-XL</a> (CC BY 4.0) ডেটায় তৈরি। এক্স-রে মডেল <a href="https://github.com/mlmed/torchxrayvision">TorchXRayVision</a>। নমুনা এক্স-রে: <a href="https://github.com/ml-workgroup/covid-19-image-repository">COVID-19 Image Repository</a>, Hannover (CC BY 3.0)। রিপোর্টের লেখা পড়া: <a href="https://github.com/PaddlePaddle/PaddleOCR">PaddleOCR</a> (Apache 2.0)।</p>';
+tab(['#blood','#cxr'].includes(location.hash)?location.hash.slice(1):'ecg');
 }
