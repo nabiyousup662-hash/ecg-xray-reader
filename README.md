@@ -10,7 +10,7 @@
 - `ecg.onnx`: ECG model, trained for this app on PTB-XL
 - `cxr.onnx`: TorchXRayVision DenseNet121 (all datasets), stored as float16
 - `ocr.js`, `ocr-det.onnx`, `ocr-rec.onnx`, `ocr-dict.json`: reads printed text (PP-OCRv5 mobile)
-- `blood.js`: printed values to one unit system, then rule-based differential (own wording, standard criteria)
+- `blood.js`: printed values to one unit system, then rule-based differential (own wording; ranges and rules checked against Davidson's 25th ed., 2026; not affiliated with the publisher)
 - `config.json`: thresholds and measured accuracy
 
 Static site, no build step. Run locally with `python3 -m http.server`.
