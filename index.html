@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8">
+<title>ইসিজি ও এক্স-রে রিডার</title>
+<meta name="claude:search" content="A free Bangla tool that reads a photo of a paper ECG or a chest X-ray on the viewer's own device. The user picks a photo, drags four corners around the tracing or film, and gets likely findings with scores, heart rate, axis, the redrawn tracing or a heat map. White page with ECG-paper pink and black ink. Also: ECG interpretation app, chest X-ray AI reader.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#170f12);--ink:light-dark(#1c1216,#f8ecef);--dim:light-dark(#6b5860,#bfa8b0);--pink:light-dark(#fde3e8,#371f27);--line:light-dark(#f2b6c1,#5d3541);--red:light-dark(#c3163a,#ff7d95);--btn:light-dark(#1c1216,#f8ecef);--btni:light-dark(#fff,#170f12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Anek Bangla","Noto Sans Bengali",sans-serif;overflow-x:clip}
+.w{max-width:1160px;margin:auto;padding:0 16px}
+header{background-color:var(--pink);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px;padding:26px 0 0}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.15;margin:0;font-weight:700}
+header p{margin:6px 0 18px;max-width:60ch}
+header p,h1 span{background:var(--pink);box-shadow:0 0 0 5px var(--pink);width:fit-content}
+.tabs{display:flex;gap:6px}
+.tabs button{flex:0 1 200px;border:0;border-radius:12px 12px 0 0;background:color-mix(in srgb,var(--bg) 55%,var(--pink));color:var(--ink);font-family:inherit;font-weight:600;font-size:18px;line-height:1;padding:16px 12px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--red)}
+main{padding:22px 0 40px}
+h2{font-size:25px;line-height:1.25;margin:0 0 8px}h3{font-size:18px;margin:26px 0 6px}
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.drop{display:grid;place-items:center;text-align:center;border:2px dashed var(--line);border-radius:14px;padding:34px 16px;gap:10px}
+.drop.over{background:var(--pink)}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 22px;border-radius:10px;border:0;background:var(--btn);color:var(--btni);font-family:inherit;font-weight:600;font-size:17px;line-height:1.3;cursor:pointer}
+.b.s{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.b:disabled{opacity:.5}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
+.stage{position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.stage canvas{display:block;width:100%;border-radius:8px;background:var(--pink)}
+.stage svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.hd{position:absolute;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;border:0;background:none;touch-action:none;cursor:grab;padding:0}
+.hd::after{content:"";position:absolute;inset:12px;border-radius:50%;background:#c3163a;border:3px solid #fff;box-shadow:0 1px 5px #0008}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
+label{display:block;font-size:15px;color:var(--dim)}
+select{width:100%;min-height:46px;font-family:inherit;font-weight:500;font-size:16px;line-height:1.3;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 10px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.hint{color:var(--dim);font-size:15.5px;margin:6px 0}
+.note{background:var(--pink);border-radius:10px;padding:12px 14px;margin:14px 0}
+.note.r{background:var(--red);color:var(--bg)}
+.nums{display:grid;grid-template-columns:3fr 4fr 4fr;gap:10px;border-block:1.5px solid var(--line);padding:12px 0;margin:14px 0}
+.nums b{display:block;font-size:clamp(20px,5.6vw,27px);line-height:1.15}.nums span{font-size:14.5px;color:var(--dim)}
+.f{display:block;width:100%;text-align:start;background:none;border:0;border-bottom:1px solid var(--line);color:inherit;font:inherit;padding:11px 0}
+button.f{cursor:pointer}button.f[aria-pressed=true] .n{color:var(--red)}
+.f .t{display:flex;justify-content:space-between;gap:10px}.f .n{font-weight:600}.f .t span:last-child{white-space:nowrap}
+.f small{display:block;color:var(--dim);font-size:15px;line-height:1.45}
+.bar{height:7px;border-radius:4px;background:var(--pink);margin:6px 0;overflow:hidden}.bar i{display:block;height:100%;background:var(--red)}
+details{margin:12px 0}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}td,th{padding:7px 8px 7px 0;border-bottom:1px solid var(--line);text-align:start}
+footer{border-top:1.5px solid var(--line);padding:20px 0 50px}
+a{color:var(--red)}[hidden]{display:none!important}
+progress{width:100%;height:10px;accent-color:#c3163a}
+</style></head><body>
+<header><div class="w"><h1><span>ইসিজি ও এক্স-রে রিডার</span></h1>
+<p>ছবি দিন, সম্ভাব্য রিপোর্ট দেখুন। সম্পূর্ণ ফ্রি। ছবি আপনার ফোনেই বিশ্লেষণ হয়, কোথাও পাঠানো হয় না।</p>
+<div class="tabs" role="tablist"><button role="tab" id="t-ecg" aria-selected="true">ইসিজি</button><button role="tab" id="t-cxr" aria-selected="false">বুকের এক্স-রে</button></div></div></header>
+<main><div class="w">
+<div class="note"><b>এটি চিকিৎসকের সহায়ক, বিকল্প নয়।</b> ফল ভুল হতে পারে, স্বাভাবিক দেখালেও রোগ থাকতে পারে। বুকে ব্যথা, শ্বাসকষ্ট বা অজ্ঞান হলে এই ফলের জন্য অপেক্ষা না করে হাসপাতালে যান (জরুরি নম্বর ৯৯৯)।</div>
+<div class="grid"><section>
+<h2 id="step"></h2>
+<div class="drop" id="drop"><div id="dropt"></div><label class="b" for="file" style="color:var(--btni)">ছবি তুলুন বা বাছুন</label><input type="file" id="file" accept="image/*"><button class="b s" id="demo">নমুনা ছবি দিয়ে দেখুন</button></div>
+<div id="work" hidden>
+<div class="stage" id="stage"><canvas id="cv"></canvas><svg id="ov" aria-hidden="true"></svg></div>
+<p class="hint" id="help"></p>
+<div class="opts" id="opts"><div><label for="lay">কাগজে লিড সাজানো</label><select id="lay"><option value="3x4r">৩ সারি × ৪ লিড + নিচে লম্বা II</option><option value="3x4">৩ সারি × ৪ লিড</option><option value="3x4r3">৩ সারি × ৪ লিড + V1, II, V5</option><option value="6x2">৬ সারি × ২ লিড</option><option value="12x1">১২ সারি × ১ লিড</option></select></div>
+<div><label for="spd">কাগজের গতি</label><select id="spd"><option value="25">25 mm/s</option><option value="50">50 mm/s</option></select></div>
+<div><label for="gain">উচ্চতা</label><select id="gain"><option value="10">10 mm/mV</option><option value="5">5 mm/mV</option><option value="20">20 mm/mV</option></select></div></div>
+<div class="row"><button class="b" id="go">বিশ্লেষণ করুন</button><button class="b s" id="rot">ঘোরান ৯০°</button><button class="b s" id="new">অন্য ছবি</button></div>
+</div></section>
+<section id="out" aria-live="polite"></section></div>
+</div></main>
+<footer><div class="w" id="foot"></div></footer>
+<script src="ort.wasm.min.js"></script><script src="digit.js"></script><script src="app.js"></script>
+</body></html>
