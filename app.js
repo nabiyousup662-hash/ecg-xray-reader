@@ -34,6 +34,22 @@ const CXR={
  Nodule:['Nodule / mass','গোটা বা চাকা','সিটি স্ক্যান ও আগের ফিল্মের সাথে তুলনা দরকার।'],
  Fibrosis:['Fibrosis','ফাইব্রোসিস (দাগ)','উপরের অংশে হলে পুরনো যক্ষ্মার কথা ভাবুন।']};
 
+// ---- at most three findings: drop the vaguer twin of a finding, then keep the most important ----
+const TWIN={ecg:{IRBBB:['RBBB'],NST:['ISC','MI'],LAFB:['LBBB']},cxr:{'Lung Opacity':['Consolidation','Effusion','Nodule'],Pleural_Thickening:['Effusion'],Fibrosis:['Consolidation']}};
+// one card for infarction, naming every wall involved
+function joinMI(hit){
+  const w={AMI:['Anterior','সামনের'],IMI:['Inferior','নিচের'],LMI:['Lateral','পাশের']}, m=hit.filter(h=>w[h[0]]).sort((a,b)=>b[1]-a[1]); if(!m.length) return hit;
+  ECG.MI=[m.map(h=>w[h[0]][0]).join(' + ')+' MI pattern',m.map(h=>w[h[0]][1]).join(', ')+' দেয়ালে হার্ট অ্যাটাকের চিহ্ন',m.length>1?'নতুন না পুরনো তা এই ছবি থেকে বলা যায় না। ব্যথা থাকলে জরুরি: ST দেখুন, ট্রোপোনিন ও আগের ইসিজির সাথে মেলান।':ECG[m[0][0]][2],1];
+  return [['MI',m[0][1]],...hit.filter(h=>!w[h[0]])];
+}
+function top3(hit,urgent){
+  const has=(k,c)=>hit.some(h=>h[0]===k&&h[1]>=Math.min(c,.8)), keep=hit.filter(([k,c])=>!(TWIN[mode][k]||[]).some(t=>has(t,c)));
+  // urgent findings get a place first, even when only suspected; the three are then shown by strength
+  const rank=h=>(urgent(h[0])?2:0)+(h[1]>=.8?1:0);
+  return keep.sort((a,b)=>rank(b)-rank(a)||b[1]-a[1]).slice(0,3).sort((a,b)=>b[1]-a[1]);
+}
+function more(n){ return el('p','hint',`আরও ${bn(n)}টি কম গুরুত্বপূর্ণ বা একই ধরনের ইঙ্গিত ছিল, তালিকায় দেখানো হয়নি।`); }
+
 // ---- models, fetched once, with real progress ----
 const cache={}; let cfg=null;
 async function bytes(url,size,tick){ const r=await fetch(url); if(!r.ok) throw Error(url+' '+r.status); if(!r.body) return new Uint8Array(await r.arrayBuffer());
@@ -91,9 +107,9 @@ async function runECG(my){
   const x=new Float32Array(12000), k=new Float32Array(12000);
   for(let l=0;l<12;l++){ const v=[]; for(let i=0;i<1000;i++) if(r.mask[l][i]) v.push(r.sig[l][i]); v.sort((a,b)=>a-b); const med=v[(v.length-1)>>1]||0; for(let i=0;i<1000;i++) if(r.mask[l][i]){ k[l*1000+i]=1; x[l*1000+i]=2*Math.max(-4,Math.min(4,r.sig[l][i]-med)); } }
   const o=await s.run({x:new ort.Tensor('float32',x,[1,12,1000]),m:new ort.Tensor('float32',k,[1,12,1000])}); if(my!==job) return;
-  const P=[...o.logit.data].map(sig), out=$('out'), hit=[], miss=[]; let norm=0;
+  const P=[...o.logit.data].map(sig), out=$('out'), miss=[]; let norm=0, hit=[];
   cfg.ecg.labels.forEach((n,i)=>{ if(n==='NORM'){norm=scale(P[i],cfg.ecg.thr[i]);return;} if(!ECG[n]) return; const c=scale(P[i],cfg.ecg.thr[i]); (c>=.5?hit:miss).push([n,c]); });
-  hit.sort((a,b)=>b[1]-a[1]); const strong=hit.filter(h=>h[1]>=.8), weak=hit.filter(h=>h[1]<.8);
+  hit=joinMI(hit); const all=hit.length; hit=top3(hit,n=>ECG[n][3]); const strong=hit.filter(h=>h[1]>=.8), weak=hit.filter(h=>h[1]<.8);
   const bad=!r.gridOk||r.quality<.85||m.beats.length<3;
   out.replaceChildren();
   const head=strong.length?ECG[strong[0][0]][1]+(strong.length>1?` ও আরও ${bn(strong.length-1)}টি`:''):weak.length?'নিশ্চিত কিছু নয়, সন্দেহ আছে':norm>=.5?'বড় কোনো অস্বাভাবিকতা ধরা পড়েনি':'পরিষ্কার সিদ্ধান্ত দেওয়া যাচ্ছে না';
@@ -102,7 +118,7 @@ async function runECG(my){
   if(strong.concat(weak).some(h=>ECG[h[0]][3])) out.append(el('div','note r','বুকে ব্যথা, শ্বাসকষ্ট, ঘাম বা অজ্ঞান হওয়ার লক্ষণ থাকলে এখনই হাসপাতালে যান।'));
   const ax=m.axis===null?'–':bn(m.axis)+'°', axn=m.axis===null?'এক্সিস':m.axis<-30?'এক্সিস, বাঁয়ে সরা':m.axis>90?'এক্সিস, ডানে সরা':'এক্সিস, স্বাভাবিক';
   const N=el('div','nums'); [[m.hr===null?'–':bn(m.hr),'হার্ট রেট / মিনিট'],[m.irr===null?'–':m.irr>.15?'অনিয়মিত মনে হচ্ছে':'নিয়মিত','ছন্দ'],[ax,axn]].forEach(([a,b])=>{const d=el('div');d.append(el('b','',a),el('span','',b));N.append(d);}); out.append(N);
-  hit.forEach(([n,c])=>out.append(finding('div',ECG[n],c,c>=.8)));
+  hit.forEach(([n,c])=>out.append(finding('div',ECG[n],c,c>=.8))); if(all>hit.length) out.append(more(all-hit.length));
   out.append(others(miss.map(x=>ECG[x[0]])),el('div','note','এই অ্যাপ লম্বা QT, WPW, ব্রুগাডা, সেকেন্ড ও থার্ড ডিগ্রি ব্লক, VT এবং ইলেক্ট্রোলাইটের সমস্যা খোঁজে না। হার্ট অ্যাটাকের চিহ্ন প্রতি ৫ জনে প্রায় ১ জনে বাদ পড়তে পারে।'));
   out.append(el('h3','','ছবি থেকে যে রেখা পড়া হয়েছে'),el('p','hint','লাল রেখা কালো দাগের উপর না বসলে কোণ ঠিক করে আবার চালান।'));
   const c=el('canvas'); c.width=r.W; c.height=r.H; c.style.cssText='width:100%;border-radius:8px'; const g=c.getContext('2d'), im=g.createImageData(r.W,r.H); for(let i=0;i<r.W*r.H;i++){for(let j=0;j<3;j++)im.data[i*4+j]=r.P[j][i];im.data[i*4+3]=255;} g.putImageData(im,0,0);
@@ -119,9 +135,9 @@ async function runCXR(my){
   const side=Math.min(R.W,R.H), ox=(R.W-side)>>1, oy=(R.H-side)>>1, x=new Float32Array(224*224);
   for(let y=0;y<224;y++) for(let u=0;u<224;u++){ const x0=Math.floor(u*side/224),x1=Math.max(x0+1,Math.ceil((u+1)*side/224)),y0=Math.floor(y*side/224),y1=Math.max(y0+1,Math.ceil((y+1)*side/224)); let t=0,c=0; for(let b=y0;b<y1&&b<side;b++) for(let a=x0;a<x1&&a<side;a++){t+=G[(b+oy)*R.W+a+ox];c++;} x[y*224+u]=(t/c/255*2-1)*1024; }
   const o=await s.run({x:new ort.Tensor('float32',x,[1,1,224,224])}); if(my!==job) return;
-  const P=[...o.logit.data].map(sig), cam=o.cam.data, nm=cfg.cxr.labels, hit=[], miss=[], out=$('out'); out.replaceChildren();
+  const P=[...o.logit.data].map(sig), cam=o.cam.data, nm=cfg.cxr.labels, miss=[], out=$('out'); let hit=[]; out.replaceChildren();
   Object.keys(CXR).forEach(k=>{ let i=nm.indexOf(k); let c=scale(P[i],cfg.cxr.thr[k]); if(k==='Nodule'){const j=nm.indexOf('Mass'),d=scale(P[j],cfg.cxr.thr.Mass); if(d>c){c=d;i=j;}} (c>=.5?hit:miss).push([k,c,i]); });
-  hit.sort((a,b)=>b[1]-a[1]); const strong=hit.filter(h=>h[1]>=.8);
+  const all=hit.length; hit=top3(hit,()=>0); const strong=hit.filter(h=>h[1]>=.8);
   out.append(el('h2','',strong.length?CXR[strong[0][0]][1]+(strong.length>1?` ও আরও ${bn(strong.length-1)}টি`:''):hit.length?'নিশ্চিত কিছু নয়, সন্দেহ আছে':'বড় কোনো অস্বাভাবিকতা ধরা পড়েনি'));
   if(sat>30) out.append(el('div','note r','এটি বুকের এক্স-রে বলে মনে হচ্ছে না, বা ছবিতে রঙ বেশি। ফল ভরসা করবেন না।'));
   const c=el('canvas'); c.width=c.height=side; c.style.cssText='width:100%;max-width:460px;border-radius:8px;display:block'; const g=c.getContext('2d');
@@ -129,7 +145,7 @@ async function runCXR(my){
     for(let y=0;y<side;y++) for(let u=0;u<side;u++){ const v=G[(y+oy)*R.W+u+ox], q=(y*side+u)*4; let h=0; if(i>=0){ const a=Math.max(0,Math.min(5.999,(u+.5)*7/side-.5)),b=Math.max(0,Math.min(5.999,(y+.5)*7/side-.5)),A=a|0,B=b|0,f=a-A,e=b-B,z=(r,s)=>cam[i*49+r*7+s]; h=Math.max(0,Math.min(1,((z(B,A)*(1-f)+z(B,A+1)*f)*(1-e)+(z(B+1,A)*(1-f)+z(B+1,A+1)*f)*e)/mx)); h=Math.max(0,h-.35)/.65*.6; }
       im.data[q]=v*(1-h)+255*h; im.data[q+1]=v*(1-h)+40*h; im.data[q+2]=v*(1-h)+70*h; im.data[q+3]=255; } g.putImageData(im,0,0); };
   draw(hit.length?hit[0][2]:-1); out.append(c); if(hit.length) out.append(el('p','hint','লাল অংশ: মডেল যেখানে দেখে সিদ্ধান্ত নিয়েছে। অন্য ফলের জায়গা দেখতে সেটিতে চাপুন।'));
-  const bs=hit.map(([k,v,i],j)=>{ const f=finding('button',CXR[k],v,v>=.8); f.setAttribute('aria-pressed',j===0); f.onclick=()=>{bs.forEach(b=>b.setAttribute('aria-pressed',b===f));draw(i);}; return f; }); out.append(...bs);
+  const bs=hit.map(([k,v,i],j)=>{ const f=finding('button',CXR[k],v,v>=.8); f.setAttribute('aria-pressed',j===0); f.onclick=()=>{bs.forEach(b=>b.setAttribute('aria-pressed',b===f));draw(i);}; return f; }); out.append(...bs); if(all>hit.length) out.append(more(all-hit.length));
   out.append(el('div','note','এই অ্যাপ নিউমোথোরাক্স (ফুসফুসের বাইরে বাতাস), ফুসফুসে পানি জমা, হাড় ভাঙা ও ছোট ক্যান্সার ধরে না, আর যক্ষ্মা আলাদা করে চেনে না। হঠাৎ শ্বাসকষ্ট হলে এখনই হাসপাতালে যান। দুই সপ্তাহের বেশি কাশি থাকলে ফল যাই হোক কফ পরীক্ষা করান।'), others(miss.map(x=>CXR[x[0]])));
   rep=['Chest X-ray (AI-assisted, needs physician review)',...hit.map(([k,v])=>`${v>=.8?'Likely':'Possible'}: ${CXR[k][0]}`),hit.length?'':'No major abnormality flagged'].filter(Boolean).join('\n');
   const w=el('div','row'); w.append(copyBtn()); out.append(w);
