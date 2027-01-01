@@ -22,3 +22,7 @@ Static site, no build step. Run locally with `python3 -m http.server`.
 - [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR) (Apache 2.0)
 - [ONNX Runtime Web](https://github.com/microsoft/onnxruntime) (MIT)
 - Sample X-ray: [COVID-19 Image Repository](https://github.com/ml-workgroup/covid-19-image-repository), Hannover (CC BY 3.0)
+
+## Patient visit
+
+The first tab follows a real consultation. The doctor enters the complaint, how long it has lasted and vital signs; `clinic.js` ranks at most three diseases and `invest.js` turns them into a short investigation list (`kbi.js`, at most six pre-ticked laboratory or imaging tests). On the return visit, blood values from photos and ticked findings (X-ray, ultrasound, ECG and so on) are combined with the same symptoms. Patients are kept by serial number in the browser's local storage only. Weights are estimates and have not been validated on real patients.
