@@ -470,7 +470,7 @@ schisto|Schistosomiasis|শিস্টোসোমিয়াসিস|0|haema
 ncc|Neurocysticercosis|মস্তিষ্কে সিস্টিসারকোসিস|1|seizure3 headache2 vision1|eos+1|>3|CT/MRI brain, serology; আগে steroid, পরে albendazole।||397|
 hydatid|Hydatid disease (Echinococcus)|হাইডাটিড সিস্ট|1|ruqpain2 liverbig2 abdmass2 animal2 wheal1 jaundice1|eos+2 alp+2|>4|USG/CT; serology; না ভেবে aspiration নয়।||397|
 scabies|Scabies|খোসপাঁচড়া|4|nightitch3 itch3 rash3|eos+1||আঙুলের ফাঁকে burrow দেখুন; পরিবারের সবাইকে permethrin।||1123|
-fungmuc|Mucormycosis|মিউকরমাইকোসিস|1|diabhx3 facepuff2 headache2 epistaxis2 eyebulge2 vision2 fever2 steroiduse2 immsup2|glu+3 neut+1||আজই ENT, MRI ও biopsy; amphotericin।|!|400|
+fungmuc|Mucormycosis|মিউকরমাইকোসিস|1|diabhx3 facepuff2 headache2 epistaxis2 eyebulge2 vision2 fever2 steroiduse2 immsup2|glu+3||আজই ENT, MRI ও biopsy; amphotericin।|!|400|
 histo|Histoplasmosis|হিস্টোপ্লাজমোসিস|1|feverlong3 wtloss3 mouthulcer2 liverbig2 spleen2 cough2 nodes1 immsup2|hb-2 wbc-2 plt-2 alp+2||Antigen, marrow/biopsy; adrenal দেখুন।||401|
 syphilis|Syphilis|সিফিলিস|2|genulcer3 rash2 nodes2 sexrisk3 mouthulcer1 hairloss1 fever1|alp+1 glob+1|>13|VDRL/RPR ও TPHA; HIV পরীক্ষা; সঙ্গীর চিকিৎসা।||412|
 gono|Gonorrhoea or chlamydia|গনোরিয়া / ক্ল্যামাইডিয়া|3|discharge3 dysuria3 sexrisk3 testis2 lowabd2 onejoint1|neut+1|>13<65|NAAT/Gram stain; সঙ্গীর চিকিৎসা; HIV ও syphilis পরীক্ষা।||415|
@@ -497,7 +497,7 @@ cll|Chronic lymphocytic leukaemia|ক্রনিক লিম্ফোসাই
 lymphoma|Lymphoma|লিম্ফোমা|2|nodes3 feverlong2 nsweat3 wtloss3 itch2 spleen2 fatigue2 abdmass1 cough1|ldh+2 hb-2 infl+2 lym-1 alp+1 eos+1||Lymph node excision biopsy; CT/PET; TB বাদ দিন।||994|
 mm|Multiple myeloma|মাল্টিপল মায়েলোমা|2|backpain3 bonepain3 fatigue3 pallor2 fracture2 recinf2 thirst1 constip1 wtloss2 legweak1|hb-3 infl+3 cr+2 ca+2 glob+3 alb-1|>50|Serum protein electrophoresis, free light chain, X-ray/MRI, marrow।|!|1001|mm
 mds|Myelodysplastic syndrome|মাইলোডিসপ্লাস্টিক সিনড্রোম|1|fatigue3 pallor3 recinf2 pallbruise2|hb-3 mcv+2 wbc-2 plt-2|>60|B12/folate দেখে bone marrow।||993|
-mf|Myelofibrosis|মাইলোফাইব্রোসিস|1|spleen3 fatigue3 satiety2 wtloss2 nsweat2 abdmass1|hb-3 ldh+2 wbc+1 ua+1|>50|Film (teardrop), JAK2, trephine।||1005|
+mf|Myelofibrosis|মাইলোফাইব্রোসিস|1|spleen3 fatigue3 satiety2 wtloss2 nsweat2 abdmass1|hb-3 ldh+2 wbc+1 wbc-1 ua+1|>50|Film (teardrop), JAK2, trephine।||1005|
 pv|Polycythaemia vera|পলিসাইথেমিয়া ভেরা|1|headache2 itch3 dizzy2 spleen2 clot2 bigtoe1 flushing2 hightbp1|hb+3 plt+2 wbc+2|>40|JAK2, EPO, SpO₂; রক্ত জমাটের ঝুঁকি।||1002|poly
 et|Essential thrombocythaemia|এসেনশিয়াল থ্রম্বোসাইথেমিয়া|1|clot2 numb1 headache1 epistaxis1 spleen1|plt+3|>40|CRP/ferritin দেখে JAK2, CALR।||1003|et
 itp|Immune thrombocytopenia (ITP)|ITP|2|petechiae3 pallbruise3 epistaxis2 bleedgum2 menorr2|plt-3||Film, HIV/HCV, ANA; ডেঙ্গু বাদ দিন; রক্তপাত হলে জরুরি।||1006|itp
