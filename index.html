@@ -57,7 +57,7 @@ details{margin:12px 0}summary{cursor:pointer;font-weight:600;min-height:44px;dis
 footer{border-top:1.5px solid var(--line);padding:20px 0 50px}
 a{color:var(--red)}[hidden]{display:none!important}
 .pgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:10px;margin:0 0 12px}.pg{position:relative}.pg .p{display:block;width:100%;background:none;border:2px solid var(--line);border-radius:10px;padding:5px;color:inherit;font:inherit;font-size:14.5px;line-height:1.35;cursor:pointer}.pg .p[aria-pressed=true]{border-color:var(--red)}.pg canvas{display:block;width:100%;height:96px;object-fit:cover;object-position:top;border-radius:6px;margin-bottom:4px}.pg .x{position:absolute;top:0;right:0;width:44px;height:44px;border:0;background:none;padding:0;cursor:pointer;font-size:20px;line-height:1}.pg .x span{display:block;width:30px;height:30px;line-height:30px;margin:0 0 14px 14px;border-radius:0 9px 0 9px;background:var(--red);color:var(--bg)}
-#sym{margin:0 0 16px}#drop+#sym{margin-top:18px}.sl{color:var(--ink);font-weight:600;font-size:17px;margin-bottom:4px}
+#sym{margin:0 0 16px}#drop+#sym{margin-top:18px}#rep{margin-top:34px;padding-top:26px;border-top:1px solid var(--line);scroll-margin-top:8px}#rep .drop{margin-top:12px}#rout:not(:empty),#rtick{margin-top:20px}.sl{color:var(--ink);font-weight:600;font-size:17px;margin-bottom:4px}
 .sug{display:grid}.sug button{display:block;width:100%;text-align:start;background:none;border:0;border-bottom:1px solid var(--line);color:inherit;font:inherit;padding:10px;min-height:48px;cursor:pointer;line-height:1.35}.sug button[aria-selected=true]{background:var(--pink)}.sug small{display:block;color:var(--dim);font-size:14.5px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.chip{min-height:44px;border:0;border-radius:10px;background:var(--pink);color:var(--ink);font:inherit;font-weight:600;font-size:16px;line-height:1.3;padding:8px 14px;cursor:pointer;text-align:start}
 .ask{background:var(--pink);border-radius:12px;padding:14px;margin:18px 0}.ask h3{margin:0 0 4px}.ask .hint{color:var(--ink)}.q{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px;padding:8px 0}.q>span{flex:1 1 150px;font-weight:600;line-height:1.35}.yn{display:flex;gap:6px}.yn button{min-height:44px;padding:6px 12px;border:1.5px solid var(--dim);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:15.5px;cursor:pointer;white-space:nowrap}.yn button[aria-pressed=true]{background:var(--btn);color:var(--btni);border-color:var(--btn)}
@@ -87,7 +87,8 @@ progress{width:100%;height:10px;accent-color:#c3163a}
 <div class="row"><button class="b" id="go">বিশ্লেষণ করুন</button><button class="b s" id="rot">ঘোরান ৯০°</button><button class="b s" id="new">অন্য ছবি</button></div>
 </div></section>
 <section id="out" aria-live="polite"></section></div>
+<section id="rep" hidden><h2>রিপোর্ট এলে এখানে দিন</h2><div id="rphoto"></div><div id="rout" aria-live="polite"></div><div id="rtick"></div></section>
 </div></main>
 <footer><div class="w" id="foot"></div></footer>
-<script src="ort.wasm.min.js"></script><script src="digit.js?v=15"></script><script src="ocr.js?v=15"></script><script src="blood.js?v=15"></script><script src="kb.js?v=15"></script><script src="kbi.js?v=15"></script><script src="clinic.js?v=15"></script><script src="invest.js?v=15"></script><script src="app.js?v=15"></script>
+<script src="ort.wasm.min.js"></script><script src="digit.js?v=16"></script><script src="ocr.js?v=16"></script><script src="blood.js?v=16"></script><script src="kb.js?v=16"></script><script src="kbi.js?v=16"></script><script src="clinic.js?v=16"></script><script src="invest.js?v=16"></script><script src="app.js?v=16"></script>
 </body></html>
