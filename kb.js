@@ -484,7 +484,7 @@ actinom|Mycetoma|মাইসিটোমা|1|skinulcer3 cellul1 bonepain1|infl
 iris_bart|Cat-scratch disease (Bartonella)|ক্যাট-স্ক্র্যাচ রোগ|1|nodes3 fever2 skinulcer1||<40|Bartonella serology/PCR; TB ও lymphoma বাদ দিন।||373|
 hep|Acute viral hepatitis (A, E, B)|একিউট ভাইরাল হেপাটাইটিস|4|jaundice3 anorexia3 nausea3 darkurine3 fatigue3 fever2 ruqpain2 liverbig2 palestool1 itch1 jointpain1 rawfood1 drugabuse1 headache1 myalgia1 diarrhoea1 spleen1|alt+3 bil+3 hev+2 hav+2 hbsag+2 inr+1 alp+1||HAV IgM, HEV IgM, HBsAg, anti-HBc IgM, INR; গর্ভবতী বা INR বেশি হলে ভর্তি।||903|hep,hbv
 yaws|Endemic treponematoses (yaws)|ইয়জ|0|skinulcer3 bonepain1||<30|TPHA/VDRL।||356|
-ida|Iron deficiency anaemia|আয়রন ঘাটতির রক্তশূন্যতা|5|pallor3 fatigue3 pica3 exdysp2 palpit2 tongue2 menorr2 hairloss1 dizzy2 melaena1 dysphag1 nsaid1 postpart1 headache1 nails2|hb-3 mcv-3 fer-3 plt+1||Ferritin; রক্তক্ষরণের উৎস: মাসিক, পাকস্থলী, কৃমি; ৫০-এর উপরে endoscopy/colonoscopy।||972|ida,idef
+ida|Iron deficiency anaemia|আয়রন ঘাটতির রক্তশূন্যতা|5|pallor3 fatigue3 pica2 exdysp2 palpit2 tongue2 menorr2 hairloss1 dizzy2 melaena1 dysphag1 nsaid1 postpart1 headache1 nails2|hb-3 mcv-3 fer-3 plt+1||Ferritin; রক্তক্ষরণের উৎস: মাসিক, পাকস্থলী, কৃমি; ৫০-এর উপরে endoscopy/colonoscopy।||972|ida,idef
 mega|Megaloblastic anaemia (B12 / folate deficiency)|B12 / ফোলেট ঘাটতির রক্তশূন্যতা|2|pallor3 fatigue3 tongue3 numb2 unsteady2 memory1 diarrhoea1 wtloss1 jaundice1 anorexia1 pigment1 redtongue1 lowmood1|hb-3 mcv+3 b12-3 ldh+2 bil+1 wbc-1 plt-1||B12, folate, blood film; স্নায়ুর লক্ষণ থাকলে আগে B12 দিন।||974|b12,fol,macro
 thal|β-thalassaemia / HbE disease|থ্যালাসেমিয়া|3|pallor3 spleen3 transf3 jaundice2 famhx3 sleepfly2 bonepain1 fatigue2 liverbig2 birth1|hb-3 mcv-3 bil+2 ret+2 fer+2|<40|Hb electrophoresis/HPLC; পরিবারের সবার পরীক্ষা; ferritin।||984|btm
 thaltrait|Thalassaemia or HbE trait|থ্যালাসেমিয়া/HbE বাহক|3|famhx2 pallor1 fatigue1|mcv-3 hb-1||Hb electrophoresis; বিয়ের আগে সঙ্গীর পরীক্ষা; অকারণে আয়রন নয়।||984|btt,thal
@@ -520,7 +520,7 @@ aih|Autoimmune hepatitis|অটোইমিউন হেপাটাইটিস
 pbc|Primary biliary cholangitis|প্রাইমারি বিলিয়ারি কোল্যাঞ্জাইটিস|1|itch3 fatigue3 dryeye2 jaundice1 pigment1 ruqpain1 bonepain1 xanth1|alp+3 chol+2 bil+1|f>35|AMA, IgM, USG।||917|chol
 psc|Primary sclerosing cholangitis|প্রাইমারি স্ক্লেরোজিং কোল্যাঞ্জাইটিস|1|itch3 jaundice2 fatigue2 blooddiar2 ruqpain2 fever1 wtloss1|alp+3 bil+2|m>15|MRCP; colonoscopy।||919|chol
 hcc|Hepatocellular carcinoma|লিভার ক্যান্সার (HCC)|2|wtloss3 ruqpain3 abdmass3 liverbig3 anorexia3 ascites2 jaundice1 fever1|alp+2 alt+2 hbsag+2 alb-2 plt-1 ca+1|>35|AFP, triphasic CT/MRI।||920|
-livmets|Liver metastases|লিভারে ছড়ানো ক্যান্সার|2|wtloss3 liverbig3 anorexia3 ruqpain2 jaundice1 ascites1 hiccup1 knowca3|alp+3 ldh+2 hb-2 alb-1|>45|USG/CT, মূল ক্যান্সার খুঁজুন।||923|
+livmets|Liver metastases|লিভারে ছড়ানো ক্যান্সার|2|wtloss3 liverbig3 anorexia1 ruqpain3 jaundice2 ascites1 hiccup1 knowca3|alp+3 ldh+2 hb-2 alb-1|>45|USG/CT, মূল ক্যান্সার খুঁজুন।||923|
 pyoabs|Pyogenic liver abscess|লিভারে পুঁজ|2|fever3 chills3 ruqpain3 liverbig2 wtloss2 jaundice1 diabhx2 anorexia2 pleurit1|neut+3 wbc+3 alp+3 infl+3 alb-2||USG/CT, blood culture, drainage।|!|910|
 haemochr|Haemochromatosis|হিমোক্রোম্যাটোসিস|1|pigment3 fatigue2 jointpain2 diabhx2 libido2 liverbig2|fer+3 alt+1 glu+2|m>35|Transferrin saturation, HFE, MRI।||926|iron
 wilson|Wilson disease|উইলসন রোগ|1|tremor3 jaundice2 slurred2 memory1 lowmood1 chorea2 famhx2 ascites1 restrem1|alt+2 hb-1 bil+1 alp-1|>4<40|Ceruloplasmin, ২৪ ঘণ্টার urine copper, KF ring।||926|
@@ -591,14 +591,14 @@ addison|Adrenal insufficiency (Addison)|অ্যাডিসন রোগ|1|fat
 conn|Primary aldosteronism|প্রাইমারি অ্যালডোস্টেরনিজম|1|hightbp3 cramps2 proxweak2 polyuria1 headache1|k-3 na+1 hco3+2|>18|Aldosterone:renin ratio।||729|hypok
 phaeo|Phaeochromocytoma|ফিওক্রোমোসাইটোমা|1|paroxbp3 hightbp3 headache2 sweat3 palpit3 anxiety2 wtloss1 famhx1|glu+1|>8|Plasma/urine metanephrine; আগে β-blocker নয়।||730|
 hpt|Primary hyperparathyroidism / hypercalcaemia|প্যারাথাইরয়েড বেশি / ক্যালসিয়াম বেশি|1|thirst2 polyuria2 constip2 bonepain2 coliclo2 fatigue2 lowmood2 nausea2 confusion1 fracture1 epigpain1|ca+3 pth+3 phos-2 alp+1|>20|PTH, Ca আবার, vitamin D; PTH কম হলে ক্যান্সার খুঁজুন।||720|hpt,hyca
-hypocal|Hypocalcaemia / hypoparathyroidism|ক্যালসিয়াম কম / হাইপোপ্যারাথাইরয়েড|2|spasm3 numb3 cramps3 seizure1 anxiety1 stridor1 twitch1|ca-3 phos+2 mg-1 pth-1||Mg, PTH, vitamin D; tetany হলে IV calcium; ECG QT।|!|719|hypoca
+hypocal|Hypocalcaemia / hypoparathyroidism|ক্যালসিয়াম কম / হাইপোপ্যারাথাইরয়েড|2|spasm3 numb3 cramps2 seizure1 anxiety1 stridor1 twitch1|ca-3 phos+2 mg-1 pth-1||Mg, PTH, vitamin D; tetany হলে IV calcium; ECG QT।|!|719|hypoca
 vitdd|Vitamin D deficiency / osteomalacia or rickets|ভিটামিন D কমা / অস্টিওম্যালেসিয়া|4|bonepain3 proxweak3 myalgia2 backpain2 fatigue2 fracture1 sleepfly1|vitd-3 alp+3 ca-2 phos-2 pth+2||25-OH vitamin D, Ca, phosphate, ALP, PTH।||1082|vitd
 acromeg|Acromegaly|অ্যাক্রোমেগালি|1|acral3 headache2 sweat2 hightbp2 jointpain2 snore2 diabhx1 numb1 bitemp1|glu+2 phos+1|>15|IGF-1, glucose-GH test, pituitary MRI।||739|
 prolact|Hyperprolactinaemia / prolactinoma|প্রোল্যাকটিন বেশি|2|galact3 amenorr3 infert3 libido3 headache1 bitemp1 drughx1||>12|Prolactin, TSH, pregnancy test, MRI।||738|
 hypopit|Hypopituitarism|পিটুইটারি কম কাজ (Sheehan-সহ)|1|fatigue3 amenorr3 libido3 cold2 postpart3 pallor2 lowbp2 wtloss1 headache1 bitemp1 hairloss1|na-3 ft4-3 glu-2 hb-2 tsh-1||Cortisol, FT4, LH/FSH, MRI; আগে steroid, পরে thyroxine।||735|sec
 di|AVP deficiency or resistance (diabetes insipidus)|ডায়াবেটিস ইনসিপিডাস|1|polyuria3 thirst3 fatigue1 drymouth1|na+3 ca+1||Urine ও serum osmolality, water deprivation test।||740|hyperna
 siadh|Hyponatraemia / SIADH|সোডিয়াম কম (SIADH)|2|confusion3 nausea2 headache2 seizure2 drughx2 fatigue2 smoker1 hiccup1|na-3||Urine Na ও osmolality; ওষুধ, ফুসফুস ও মস্তিষ্কের কারণ; ধীরে ঠিক করুন।|!|664|hypona
-hypokal|Hypokalaemia / periodic paralysis|পটাশিয়াম কম|2|legweak3 proxweak3 cramps3 palpit2 constip2 diarrhoea2 drughx1 ascweak1|k-3 mg-1||ECG, Mg; diuretic, বমি, ডায়রিয়া, thyroid (TSH)।|!|669|hypok
+hypokal|Hypokalaemia / periodic paralysis|পটাশিয়াম কম|2|legweak3 proxweak3 cramps1 fatigue2 palpit2 constip2 diarrhoea2 drughx1 ascweak1|k-3 mg-1||ECG, Mg; diuretic, বমি, ডায়রিয়া, thyroid (TSH)।|!|669|hypok
 pcos|Polycystic ovary syndrome|PCOS|4|amenorr3 hirsut3 wtgain3 infert2 pigment1 hairloss1 darkfold2|glu+1 tg+1|F>11<45|Testosterone, LH/FSH, prolactin, TSH, pelvic USG, OGTT।||715|
 menop|Menopause|মেনোপজ|4|flushing3 sweat2 amenorr3 insomnia2 lowmood1 libido1 palpit1 nsweat2||F>42|৪৫-এর উপরে লক্ষণই যথেষ্ট; অস্বাভাবিক রক্তপাত হলে পরীক্ষা।||712|
 hypogon|Male hypogonadism / Klinefelter syndrome|পুরুষ হরমোন কম|1|libido3 infert3 gynaeco2 fatigue2 sleepfly2 lowmood1|hb-1|M>12|সকালের testosterone, LH, FSH; karyotype।||712|
@@ -754,7 +754,7 @@ miccol|Microscopic colitis / bile acid diarrhoea|মাইক্রোস্ক�
 gbca|Gallbladder cancer|পিত্তথলির ক্যান্সার|1|ruqpain3 wtloss3 jaundice3 abdmass2 anorexia2|alp+3 bil+2 hb-1|>50|USG, CT, surgery পরামর্শ।|!|937|
 avnec|Osteonecrosis (avascular necrosis)|হাড়ের রক্ত চলাচল বন্ধ (AVN)|1|onejoint1 jointpain3 steroiduse3 alcohol2 hippain3||>18<60|হিপ ব্যথায় MRI।||1086|
 hyperkal|Hyperkalaemia|পটাশিয়াম বেশি|1|proxweak2 palpit2 oliguria2 drughx2 acei2|k+3 cr+2||এখনই ECG; IV calcium, insulin-glucose; ওষুধ বন্ধ।|!|672|hyperk
-hypomgd|Hypomagnesaemia|ম্যাগনেসিয়াম কম|1|spasm2 cramps3 tremor2 diarlong2 alcohol2 palpit2 seizure1 twitch1|mg-3 k-2 ca-2||PPI, diuretic, ডায়রিয়া খুঁজুন; Mg দিন, তারপর K ও Ca।||676|hypomg
+hypomgd|Hypomagnesaemia|ম্যাগনেসিয়াম কম|1|spasm3 cramps2 tremor2 diarlong2 alcohol2 palpit2 seizure1 twitch1|mg-3 k-2 ca-2||PPI, diuretic, ডায়রিয়া খুঁজুন; Mg দিন, তারপর K ও Ca।||676|hypomg
 hypophosd|Hypophosphataemia|ফসফেট কম|1|proxweak2 bonepain2 wtloss1 alcohol2 confusion1|phos-3||Refeeding, vitamin D, alcohol, DKA চিকিৎসা।||677|hypophos
 lactac|Metabolic acidosis (lactic, toxic)|মেটাবলিক অ্যাসিডোসিস|1|dyspnoea3 confusion2 nausea2 lowbp2 alcohol1|hco3-3 k+1||Venous gas, lactate, anion gap; বিষক্রিয়া ভাবুন।|!|674|acid
 copois|Carbon monoxide or other poisoning|কার্বন মনোক্সাইড বা অন্য বিষক্রিয়া|0|headache2 confusion3 nausea2 dizzy2 seizure2 poison2|hco3-1||উৎস থেকে সরান, oxygen, ECG, carboxyhaemoglobin।|!|269|
@@ -913,7 +913,7 @@ csa|Central sleep apnoea or obesity hypoventilation|সেন্ট্রাল 
 lpalsy|Laryngeal (vocal cord) paralysis|ভোকাল কর্ডের পক্ষাঘাত|1|hoarse3 choke2 cough1 stridor1||>15|Laryngoscopy, CT neck-chest।||592|
 lobst|Laryngeal or tracheal obstruction|শ্বাসনালী বন্ধ|1|stridor3 suddysp3 choke2 cyanosis2 hoarse1|||Heimlich / জরুরি airway।|!|592|
 tof|Tracheo-oesophageal fistula|শ্বাসনালী-খাদ্যনালী ফিস্টুলা|0|choke3 recinf2 cough2 dysphag1 knowca2|||Contrast swallow, bronchoscopy।||593|
-diaph|Diaphragm paralysis or hernia|ডায়াফ্রামের রোগ|0|orthop3 exdysp2|||এক্স-রে, fluoroscopy/USG sniff test।||594|
+diaph|Diaphragm paralysis or hernia|ডায়াফ্রামের রোগ|0|orthop2 exdysp2|||এক্স-রে, fluoroscopy/USG sniff test।||594|
 kypho|Thoracic kyphoscoliosis|মেরুদণ্ড বাঁকায় শ্বাসকষ্ট|1|curve3 exdysp3 backpain1|hco3+1 hb+1||Spirometry, ABG।||595|
 svco|Superior vena cava obstruction|SVC বন্ধ|0|facepuff3 jvp3 dyspnoea2 knowca2 headache1 stridor1||>20|CT chest, জরুরি।|!|170|
 mcd|Minimal change nephropathy|মিনিমাল চেঞ্জ রোগ|1|facepuff3 swellall3 frothy3|alb-3 chol+2||২৪ ঘণ্টার প্রোটিন / uPCR; বড়দের biopsy।||613|
@@ -938,7 +938,7 @@ respalk|Hyperventilation / respiratory alkalosis|দ্রুত শ্বাস
 hypermg|Hypermagnesaemia|ম্যাগনেসিয়াম বেশি|0|fatigue2 lowbp2 confusion2 dyspnoea1|mg+3 cr+2||ECG, ম্যাগনেসিয়ামযুক্ত ওষুধ বন্ধ।|!|676|
 hyperpho|Hyperphosphataemia|ফসফেট বেশি|1|itch2 spasm1|phos+3 cr+2 ca-1||কিডনি, PTH।||677|
 pku|Inherited amino acid or urea cycle disorder (phenylketonuria, homocystinuria)|জন্মগত অ্যামিনো অ্যাসিড / ইউরিয়া সাইকেল রোগ|0|birth3 seizure2 behav2 confusion2 nausea1 clot1||<30|Ammonia, plasma amino acid।||685|
-galac|Galactosaemia|গ্যালাক্টোসেমিয়া|0|birth3 jaundice3 nausea2 diarrhoea1 liverbig1|bil+2 alt+2 glu-1|<1|দুধ বন্ধ, প্রস্রাবে reducing sugar।|!|685|
+galac|Galactosaemia|গ্যালাক্টোসেমিয়া|0|birth3 jaundice3 nausea2 diarrhoea2 liverbig1|bil+2 alt+2 glu-1|<1|দুধ বন্ধ, প্রস্রাবে reducing sugar।|!|685|
 gsd|Glycogen or lysosomal storage disease (Gaucher, Fabry, Pompe)|গ্লাইকোজেন / লাইসোসোমাল জমার রোগ|0|birth2 liverbig3 spleen3 famhx2 bonepain2 cramps1 sleepfly1|glu-2 plt-2 hb-1 ck+1|<30|Enzyme assay, gene।||686|
 pct|Cutaneous porphyria (porphyria cutanea tarda)|চামড়ার পরফাইরিয়া|0|photosens3 vesicle3 pigment2 hirsut1 alcohol2|fer+2 alt+1 hcv+1|>25|প্রস্রাব ও plasma porphyrin।||1137|
 thystorm|Thyrotoxic crisis (thyroid storm)|থাইরয়েড স্টর্ম|0|fever3 palpit3 confusion3 heat2 diarrhoea2 eyebulge1 irregpul2 neckswell1|ft4+3 tsh-3||আজই হাসপাতালে; সংক্রমণ খোঁজা।|!|696|
@@ -974,7 +974,7 @@ parotb|Parotitis or salivary stone|লালাগ্রন্থির সং�
 hiatus|Hiatus hernia|হায়াটাস হার্নিয়া|2|heartburn3 regurg2 chestpain1 epigpain1||>35|Endoscopy / barium।||824|
 barrett|Barrett oesophagus|ব্যারেট ইসোফেগাস|1|heartburn3 smoker1||m>45|Endoscopy ও biopsy।||825|
 strict|Benign oesophageal stricture|খাদ্যনালী সরু (peptic stricture)|1|dysphag3 heartburn2 regurg1|hb-1|>45|Endoscopy ও biopsy।||826|
-gvolv|Gastric volvulus|পাকস্থলী মোচড়|0|epigpain3 nausea2 chestpain2 regurg1||>40|CT, জরুরি সার্জারি।|!|826|
+gvolv|Gastric volvulus|পাকস্থলী মোচড়|0|chestpain3 nausea3 dysphag3 epigpain2 regurg1||>40|CT, জরুরি সার্জারি।|!|826|
 eoe|Eosinophilic oesophagitis|ইওসিনোফিলিক ইসোফ্যাজাইটিস|0|dysphag3 regurg2 chestpain1|eos+2|<50|Endoscopy ও biopsy।||827|
 oesperf|Oesophageal perforation|খাদ্যনালী ছিদ্র|0|chestpain3 nausea3 fever1 lowbp1 dyspnoea2 tearing1|wbc+1 infl+1|>20|CT (contrast), বুকের এক্স-রে।|!|829|
 pouch|Pharyngeal pouch|গলার থলি|0|regurg3 dysphag3 choke2||m>60|Barium swallow (আগে endoscopy নয়)।||829|
