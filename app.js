@@ -103,7 +103,8 @@ function finding(tag,info,p,strong,note){ const f=el(tag,'f'), t=el('div','t'); 
 // score on a common scale: 0.5 = suspicion threshold, 0.8 = strong threshold
 const scale=(p,[lo,hi])=>p<lo?.5*p/lo:p<hi?.5+.3*(p-lo)/(hi-lo):.8+.2*(p-hi)/(1-hi+1e-6);
 // a name in both languages on one line
-const two=(b,e)=>e&&e!==b?`${e} (${b})`:b;
+// no bracket inside the bracket: an ending one becomes a dash, one in the middle is left out
+const flat=b=>b.replace(/ \(([^()]*)\)$/,' – $1').replace(/ \([^()]*\)/g,''), two=(b,e)=>e&&e!==b?`${e} (${flat(b)})`:b;
 // labels of the copied report, English first like the names
 const SURE={y:'Likely (সম্ভাবনা বেশি)',m:'Possible (সন্দেহ)',x:'To exclude (বাদ দেওয়া দরকার)'}, AIR='AI-assisted, needs physician review (চিকিৎসক মিলিয়ে দেখবেন)', NONE='No major abnormality flagged (বড় কোনো অস্বাভাবিকতা ধরা পড়েনি)';
 const syn=s=>two(Clinic.SY[s].bn,Clinic.SY[s].en);
@@ -365,8 +366,8 @@ function findDz(q){ const n=q.toLowerCase().trim(), L=[]; if(n.length<2) return 
 function treat(out,R){
   const top=[...new Set(R.top.flatMap(d=>[d.id,...(d.sub||[]).map(x=>x.id)]).map(dzOf).filter(Boolean))], box=el('div','rx'), pl=el('div'), ch=el('div','chips'); box.id='rx';
   const set=id=>{ if(BL.dx!==id){ BL.dx=id; BL.rx=[]; } if(BL.pid) save(); draw(); };
-  const draw=()=>{ const L=[...top]; if(BL.dx&&DZI[BL.dx]&&!L.includes(DZI[BL.dx])) L.push(DZI[BL.dx]); ch.replaceChildren(...L.map(d=>{ const b=el('button','chip dz'); b.append(el('span','',d.en),el('small','',d.bn)); b.setAttribute('aria-pressed',BL.dx===d.id); b.onclick=()=>set(BL.dx===d.id?'':d.id); return b; })); pl.replaceChildren(); if(DZI[BL.dx]) plan(pl,DZI[BL.dx],R,!top.length||top.includes(DZI[BL.dx])); };
-  const s=el('div','rxs'), l=el('label','','অন্য রোগ হলে লিখে খুঁজুন'), i=el('input'), g=el('div','sug'); i.type='text'; i.id='rxq'; l.htmlFor='rxq'; i.autocomplete='off'; i.placeholder='যেমন: gout, গেঁটে বাত'; i.oninput=()=>{ const q=i.value.trim(), F=findDz(q); g.replaceChildren(...F.map(d=>{ const b=el('button'); b.type='button'; b.append(el('span','',d.en),el('small','',d.bn)); b.onclick=()=>{ i.value=''; g.replaceChildren(); set(d.id); }; return b; })); if(q.length>1&&!F.length) g.append(el('p','hint','এই নামে পাওয়া যায়নি। ইংরেজি নামে লিখে দেখুন।')); }; s.append(l,i,g);
+  const draw=()=>{ const L=[...top]; if(BL.dx&&DZI[BL.dx]&&!L.includes(DZI[BL.dx])) L.push(DZI[BL.dx]); ch.replaceChildren(...L.map(d=>{ const b=el('button','chip dz'); b.append(el('span','',two(d.bn,d.en))); b.setAttribute('aria-pressed',BL.dx===d.id); b.onclick=()=>set(BL.dx===d.id?'':d.id); return b; })); pl.replaceChildren(); if(DZI[BL.dx]) plan(pl,DZI[BL.dx],R,!top.length||top.includes(DZI[BL.dx])); };
+  const s=el('div','rxs'), l=el('label','','অন্য রোগ হলে লিখে খুঁজুন'), i=el('input'), g=el('div','sug'); i.type='text'; i.id='rxq'; l.htmlFor='rxq'; i.autocomplete='off'; i.placeholder='যেমন: gout, গেঁটে বাত'; i.oninput=()=>{ const q=i.value.trim(), F=findDz(q); g.replaceChildren(...F.map(d=>{ const b=el('button'); b.type='button'; b.append(el('span','',two(d.bn,d.en))); b.onclick=()=>{ i.value=''; g.replaceChildren(); set(d.id); }; return b; })); if(q.length>1&&!F.length) g.append(el('p','hint','এই নামে পাওয়া যায়নি। ইংরেজি নামে লিখে দেখুন।')); }; s.append(l,i,g);
   box.append(el('h2','','চিকিৎসা'),el('p','hint',top.length?'চূড়ান্তভাবে যে রোগ ধরছেন সেটি চাপুন। তার প্রথম ধাপের চিকিৎসা আসবে।':'চূড়ান্ত রোগটি লিখুন। তার প্রথম ধাপের চিকিৎসা আসবে।'),ch,s,pl); draw(); out.append(box);
 }
 function plan(box,d,R,known){
