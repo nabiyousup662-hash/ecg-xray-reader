@@ -1,0 +1,78 @@
+// Symptoms + blood values -> likely diseases. Plain probability: how common, how often each symptom and each abnormal value goes with it.
+const Clinic=(()=>{
+const kb=typeof KB!=='undefined'?KB:require('./kb.js'), BL=typeof Blood!=='undefined'?Blood:require('./blood.js');
+const P=[.02,.15,.45,.8], LP=[.03,.3,.55,.88], lg=Math.log;
+const SY={}, DZ=[];
+for(const l of kb.SY.split('\n')){ const [id,en,bn,al,up]=l.split('|'); SY[id]={id,en,bn,al:al||'',up:up||''}; }
+const split=s=>Object.fromEntries((s||'').split(' ').filter(Boolean).map(t=>[t.slice(0,-1),+t.slice(-1)]));
+for(const l of kb.DZ.split('\n')){ const [id,en,bn,pr,s,lab,lim,next,u,pg,b]=l.split('|'); DZ.push({id,en,bn,pr:+pr,s:split(s),l:split(lab),lim,next,urgent:!!u,pg,b:b?b.split(','):[]}); }
+const isUp=(a,b)=>{ for(let x=SY[a];x&&x.up;x=SY[x.up]) if(x.up===b) return true; return false; }, kids={}; for(const s in SY) if(SY[s].up) (kids[SY[s].up]=kids[SY[s].up]||[]).push(s);
+// chance of symptom s in disease d; 0 = the book text does not list it
+function raw(d,s){ let v=d.s[s]?P[d.s[s]]:0; for(const k of kids[s]||[]) v=Math.max(v,raw(d,k)); if(!v&&SY[s].up){ const u=d.s[SY[s].up]; if(u) v=P[u]*.22; } return v; }
+const wt=d=>Math.exp(.8*d.pr), W=DZ.reduce((a,d)=>a+wt(d),0), bg={}; for(const s in SY) bg[s]=Math.min(.14,Math.max(.006,DZ.reduce((a,d)=>a+wt(d)*raw(d,s),0)/W*.45));
+const ps=(d,s)=>Math.max(raw(d,s),bg[s]);
+// blood values grouped so that one finding is counted once
+const G={hb:['hb','hct','rbc'],mcv:['mcv','mch'],wbc:['wbc'],neut:['neutA','neut'],lym:['lymA','lym'],eos:['eosA','eos'],mono:['monoA','mono'],plt:['plt'],infl:['crp','esr'],ret:['ret'],glu:['a1c','fbs','ppg','rbs'],cr:['cr','urea','bun'],ua:['ua'],na:['na'],k:['k'],hco3:['hco3'],ca:['ca'],phos:['phos'],mg:['mg'],alb:['alb'],glob:['glob'],bil:['bil','dbil'],alt:['alt','ast'],alp:['alp','ggt'],ldh:['ldh'],inr:['inr'],amy:['lip','amy'],ck:['ck'],trop:['trop'],bnp:['bnp'],chol:['chol','ldl'],tg:['tg'],tsh:['tsh'],ft4:['ft4','ft3','t4','t3'],fer:['fer','tsat'],b12:['b12','fol'],vitd:['vitd'],pth:['pth'],acr:['acr'],ccp:['ccp'],ra:['ra']};
+const QL={hbsag:['hbsag'],hcv:['hcv'],ns1:['ns1'],dengm:['dengm'],mp:['mp'],hiv:['hiv'],ana:['ana'],hev:['hev'],hav:['hav']};
+function labs(vals,qual,who){ const o={};
+  for(const g in G){ const h=G[g].filter(k=>vals[k]&&!vals[k].why); if(!h.length) continue; let st=0,key=h[0],big=0; for(const k of h){ const s=BL.state(vals[k],who.sex); if(s&&!st){st=s;key=k;} }
+    if(st){ const [lo,hi]=BL.limits(vals[key],who.sex), v=vals[key].v, r=st>0?v/hi:lo/v; big=r>1.03?r>1.1?1:.7:.35; if(g==='hb'&&st>0) big=Math.min(1,big); } o[g]={st,key,big}; }
+  for(const q in QL) if(qual[q]) o[q]={st:qual[q].pos?1:0,key:q,big:1,q:1}; return o; }
+const okWho=(d,w)=>{ let m=1, l=d.lim||''; if(!l) return d.pr>=0&&w.age>110?0:1; if(l[0]==='P') return w.preg?6:0; if(/^[MF]/.test(l)){ if(w.sex&&w.sex!==l[0]) return 0; l=l.slice(1); } const a=l.match(/([<>])(\d+)/); if(a&&w.age!==undefined){ const n=+a[2], out=a[1]==='>'?n-w.age:w.age-n; if(out>0) m=Math.max(.03,Math.exp(-out/9)); } return m; };
+// strong single clues: a symptom or test that nearly proves the disease when present
+const HARD={ns1:['dengue'],dengm:['dengue'],mp:['malaria'],hiv:['hivinf','pcp']};
+function rank(sel,no,vals,qual,who){
+  const S=sel.filter(s=>SY[s]&&!sel.some(t=>t!==s&&isUp(t,s))), N=no.filter(s=>SY[s]), L=labs(vals,qual,who), B=BL.diagnose(vals,qual,who), bd=Object.fromEntries(B.all.map(d=>[d.id,d])), out=[], used=new Set();
+  for(const d of DZ){ const w=okWho(d,who); if(!w) continue; let z=.8*d.pr+lg(w); const es=[], el=[];
+    for(const s of S){ const p=ps(d,s), r=raw(d,s); z+=lg(p); if(r>=.09) es.push(s); }
+    for(const s of N){ const p=Math.min(.92,ps(d,s)); z+=lg(1-p)-lg(1-bg[s]); }
+    for(const g in L){ const x=L[g], up=d.l[g+'+'], dn=d.l[g+'-']; const a=up?LP[up]:0, b=dn?LP[dn]:0, base=x.q?.03:.07;
+      if(x.st){ const hit=x.st>0?a:b; if(hit){ z+=x.big*lg(hit/(x.q?.03:.16)); el.push(x.key); } else z+=x.big*lg(base/.16)*(x.q?.3:.6); }
+      else if(a||b) z+=.85*lg((1-Math.min(.92,a+b))/.84)*(x.q?.5:1); }
+    let bp=0, bx=null; for(const b of d.b) if(bd[b]&&bd[b].p>bp){ bp=bd[b].p; bx=bd[b]; } if(bp){ z+=Math.max(0,lg(bp/(1-bp))*.75+.5); }
+    for(const q in HARD) if(L[q]&&L[q].st&&HARD[q].includes(d.id)) z+=2;
+    out.push({id:d.id,en:d.en,bn:d.bn,next:d.next,urgent:d.urgent,pg:d.pg,z,es,el:[...new Set([...el,...(bx?bx.ks:[])])],bp,d}); if(bp) used.add(bx.id); }
+  const mx=Math.max(...out.map(o=>o.z)); let t=0; for(const o of out){ o.w=Math.exp(o.z-mx); t+=o.w; } for(const o of out) o.p=o.w/t; out.sort((a,b)=>b.p-a.p); return {all:out,B,S,L};
+}
+const near=(a,b)=>a.d.b.some(x=>b.d.b.includes(x));
+// final list: at most three. A disease the blood alone proves is never pushed out by symptoms.
+function diagnose(sel,no,vals,qual,who,skip=[]){
+  const R=rank(sel,no,vals,qual,who), A=R.all, {B}=R, need=R.S.length>=3?2:1, good=A.filter(o=>o.es.length>=Math.min(need,R.S.length)||o.bp>=.6&&o.es.length);
+  let top=[]; for(const o of good){ if(top.length>=3) break; if(top.length&&o.p<Math.max(.03,top[0].p*.06)) break; if(top.some(t=>near(t,o)&&t.el.join()===o.el.join()&&t.d.b[0]===o.d.b[0])) continue; top.push(o); }
+  if(!top.length&&A[0]&&A[0].es.length) top=[A[0]];
+  const have=new Set(top.flatMap(o=>o.d.b)), proof=B.all.filter(d=>d.p>=.8&&!have.has(d.id)&&!/^(acd|esr|eos|lym|neutro|bact|micro|macro|pan|renalan|et|lipid|vitd|pre|gout|acr)/.test(d.id));
+  // one serious disease worth excluding, if none made the list
+  if(!top.some(o=>o.urgent)){ const u=good.find(o=>o.urgent&&o.p>=.035&&!top.includes(o)); if(u){ if(top.length>=3) top.pop(); u.watch=true; top.push(u); } }
+  const e=top.map(o=>({id:o.id,en:o.en,bn:o.bn,next:o.next,urgent:o.urgent,pg:o.pg,watch:o.watch,p:Math.min(.95,Math.max(.12,o.p)),sure:o.p>=.5&&o.es.length+Math.min(2,o.el.length)>=3||o.bp>=.85&&o.es.length>0,es:R.S.filter(s=>o.es.includes(s)),ks:o.el.slice(0,6)}));
+  for(const d of proof.slice(0,2)){ const x={id:d.id,en:d.en,bn:d.bn,next:d.next,urgent:d.urgent,p:d.p,sure:true,es:[],ks:d.ks,lab:true}; if(e.length>=3){ const i=e.map(q=>!!q.lab).lastIndexOf(false); if(i<1) break; e.splice(i,1); } e.push(x); }
+  e.sort((a,b)=>(b.urgent&&b.p>=.2)-(a.urgent&&a.p>=.2)||b.p-a.p);
+  const seen=new Set(e.flatMap(x=>x.ks)), miss=R.S.filter(s=>!e.some(x=>x.es.includes(s)));
+  return {top:e,miss,left:Object.keys(vals).filter(k=>BL.state(vals[k],who.sex)&&!seen.has(k)&&!Object.values(G).some(g=>g.includes(k)&&g.some(x=>seen.has(x)))),red:B.red,egfr:B.egfr,ask:ask(R,sel,no,skip),B};
+}
+const ent=p=>{ let t=0,h=0; for(const x of p) t+=x; for(const x of p) if(x>0) h-=x/t*lg(x/t); return t?h:0; };
+// what to ask next: the symptoms, and the blood tests, that best separate the leading diseases. Nothing if the answer is already clear.
+function ask(R,sel,no,skip){
+  const C=R.all.filter(o=>o.p>=.02).slice(0,9); if(C.length<2||C[0].p>=.8) return {sy:[],lab:[]}; const w=C.map(o=>o.p), H=ent(w), sc=(f)=>{ const y=C.map((o,i)=>w[i]*f(o.d)), n=C.map((o,i)=>w[i]*(1-f(o.d))), ty=y.reduce((a,b)=>a+b,0), tn=n.reduce((a,b)=>a+b,0); return H-(ty*ent(y)+tn*ent(n))/(ty+tn); };
+  const done=new Set([...sel,...no,...skip]), cand=[]; for(const s in SY){ if(done.has(s)||sel.some(t=>isUp(t,s))||no.some(t=>isUp(s,t))) continue; const g=sc(d=>Math.min(.92,ps(d,s))); if(g>.035) cand.push([g,s]); } cand.sort((a,b)=>b[0]-a[0]);
+  const sy=[]; for(const [,s] of cand){ if(sy.length>=4) break; if(sy.some(t=>isUp(t,s)||isUp(s,t))) continue; sy.push(s); }
+  const lb=[]; for(const g of[...Object.keys(G),...Object.keys(QL)]){ if(R.L[g]) continue; const h=sc(d=>{ const a=d.l[g+'+'],b=d.l[g+'-']; return Math.min(.92,Math.max(a?LP[a]:0,b?LP[b]:0,.06)); }); if(h>.07) lb.push([h,g]); } lb.sort((a,b)=>b[0]-a[0]);
+  return {sy,lab:[...new Set(lb.slice(0,5).map(x=>labName(x[1])))].slice(0,3)};
+}
+// typing help: Bangla, English or Banglish, first letters are enough
+const norm=s=>s.toLowerCase().normalize('NFC').replace(/[‌‍]/g,'').replace(/[ঃ,()\/.\-–]/g,' ').replace(/ী/g,'ি').replace(/ূ/g,'ু').replace(/ণ/g,'ন').replace(/[শষ]/g,'স').replace(/্[বয]/g,'').replace(/য়/g,'য়').replace(/\s+/g,' ').trim();
+const lat=s=>s.replace(/(.)\1+/g,'$1').replace(/ph/g,'f').replace(/sh|ch/g,m=>m[0]).replace(/z/g,'j').replace(/w/g,'o').replace(/ee/g,'i').replace(/oo/g,'u').replace(/[aeiou]+(?=\b)/g,'');
+const IX=Object.values(SY).map(s=>({s,bn:norm(s.bn),en:norm(s.en),al:norm(s.al)}));
+const com=Object.fromEntries(Object.keys(SY).map(s=>[s,DZ.reduce((a,d)=>a+(d.s[s]?P[d.s[s]]*wt(d):0),0)])), cm=Math.max(...Object.values(com));
+const off1=(a,b)=>{ let i=0; while(i<a.length&&a[i]===b[i]) i++; return a.slice(i+1)===b.slice(i+1,a.length)||a.slice(i+1)===b.slice(i,a.length-1)||a.slice(i)===b.slice(i+1,a.length+1)||a.slice(i+2)===b.slice(i+2,a.length)&&a[i]===b[i+1]&&a[i+1]===b[i]; }; // one wrong, extra, missing or swapped letter
+function find(q,skip=[]){ q=norm(q); if(!q) return []; const ws=q.split(' '), cq=q.replace(/ /g,''), rom=/[a-z]/.test(q), out=[];
+  for(const x of IX){ if(skip.includes(x.s.id)) continue; let t=0; const all=[[x.bn,1.2],[x.en,1],[x.al,.9]];
+    for(const [h,m] of all){ if(h.startsWith(q)) t=Math.max(t,10*m); const W=h.split(' '); if(ws.every(w=>W.some(v=>v.startsWith(w)))) t=Math.max(t,(W.includes(q)?8.5:7)*m); else if(cq.length>3&&W.some((v,i)=>W.slice(i).join('').startsWith(cq))) t=Math.max(t,6*m); else if(q.length>2&&h.includes(q)) t=Math.max(t,3*m);
+      if(!t&&cq.length>3&&ws.every(w=>W.some(v=>v.startsWith(w)||w.length>3&&v[0]===w[0]&&off1(w,v)))) t=2.2*m; }
+    if(!t&&rom&&q.length>2){ const l=ws.map(lat).filter(Boolean), W=(x.al+' '+x.en).split(' ').map(lat); const lc=l.join(''); if(l.length&&l.every(w=>w.length>1&&W.some(v=>v.startsWith(w)))||lc.length>3&&W.some((v,i)=>{const z=W.slice(i).join(''); return z.startsWith(lc)||off1(lc,z.slice(0,lc.length+1));})) t=2; }
+    if(t) out.push([t+3*com[x.s.id]/cm,x.s]); }
+  return out.sort((a,b)=>b[0]-a[0]).slice(0,8).map(x=>x[1]); }
+const LN={infl:'CRP / ESR',neut:'CBC',lym:'CBC',eos:'CBC',mono:'CBC',glu:'Glucose / HbA1c',cr:'Creatinine',alt:'ALT / AST',amy:'Lipase / amylase',fer:'Ferritin',b12:'B12 / folate',hb:'CBC',plt:'CBC',wbc:'CBC',mcv:'CBC',acr:'Urine albumin/protein',ft4:'FT4',alp:'ALP'};
+const labName=g=>LN[g]||(BL.Q[g]?BL.Q[g][0]:BL.T[g]?BL.T[g][0]:g);
+return {SY,DZ,rank,diagnose,find,labName,bg};
+})();
+if(typeof module!=='undefined') module.exports=Clinic;
