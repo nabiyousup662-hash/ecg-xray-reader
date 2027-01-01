@@ -104,6 +104,8 @@ function finding(tag,info,p,strong,note){ const f=el(tag,'f'), t=el('div','t'); 
 const scale=(p,[lo,hi])=>p<lo?.5*p/lo:p<hi?.5+.3*(p-lo)/(hi-lo):.8+.2*(p-hi)/(1-hi+1e-6);
 // a name in both languages on one line
 const two=(b,e)=>e&&e!==b?`${e} (${b})`:b;
+// labels of the copied report, English first like the names
+const SURE={y:'Likely (সম্ভাবনা বেশি)',m:'Possible (সন্দেহ)',x:'To exclude (বাদ দেওয়া দরকার)'}, AIR='AI-assisted, needs physician review (চিকিৎসক মিলিয়ে দেখবেন)', NONE='No major abnormality flagged (বড় কোনো অস্বাভাবিকতা ধরা পড়েনি)';
 const syn=s=>two(Clinic.SY[s].bn,Clinic.SY[s].en);
 function others(list){ const d=el('details'); d.append(el('summary','','যা যা খোঁজা হয়েছে কিন্তু পাওয়া যায়নি')); d.append(el('p','hint',list.map(x=>two(x[1],x[0])).join(', ')||'নেই')); return d; }
 function copyBtn(){ const b=el('button','b s','রিপোর্ট কপি করুন'); b.onclick=()=>navigator.clipboard.writeText(rep).then(()=>b.textContent='কপি হয়েছে',()=>b.textContent='কপি করা গেল না'); return b; }
@@ -130,7 +132,7 @@ async function runECG(my){
   out.append(el('h3','','ছবি থেকে যে রেখা পড়া হয়েছে'),el('p','hint','লাল রেখা কালো দাগের উপর না বসলে কোণ ঠিক করে আবার চালান।'));
   const c=el('canvas'); c.width=r.W; c.height=r.H; c.style.cssText='width:100%;border-radius:8px'; const g=c.getContext('2d'), im=g.createImageData(r.W,r.H); for(let i=0;i<r.W*r.H;i++){for(let j=0;j<3;j++)im.data[i*4+j]=r.P[j][i];im.data[i*4+3]=255;} g.putImageData(im,0,0);
   g.strokeStyle='#e00030'; g.lineWidth=3; r.trace.forEach(t=>{g.beginPath();t.y.forEach((y,i)=>i?g.lineTo(t.x0+i,y):g.moveTo(t.x0,y));g.stroke();}); out.append(c);
-  rep=['ECG (AI-assisted, needs physician review)',`Rate: ${m.hr??'-'} /min, ${m.irr===null?'':m.irr>.15?'irregular':'regular'}, axis: ${m.axis??'-'}°`,...hit.map(([n,c])=>`${c>=.8?'Likely':'Possible'}: ${ECG[n][0]}`),hit.length?'':'No major abnormality flagged'].filter(Boolean).join('\n');
+  rep=['ECG (ইসিজি)',AIR,`Rate (হার্ট রেট): ${m.hr??'-'} /min, ${m.irr===null?'':m.irr>.15?'irregular (অনিয়মিত)':'regular (নিয়মিত)'}, axis (এক্সিস): ${m.axis??'-'}°`,...hit.map(([n,c])=>`${c>=.8?SURE.y:SURE.m}: ${two(ECG[n][1],ECG[n][0])}`),hit.length?'':NONE].filter(Boolean).join('\n');
   const w=el('div','row'); w.append(copyBtn()); out.append(w);
 }
 
@@ -154,7 +156,7 @@ async function runCXR(my){
   draw(hit.length?hit[0][2]:-1); out.append(c); if(hit.length) out.append(el('p','hint','লাল অংশ: মডেল যেখানে দেখে সিদ্ধান্ত নিয়েছে। অন্য ফলের জায়গা দেখতে সেটিতে চাপুন।'));
   const bs=hit.map(([k,v,i],j)=>{ const f=finding('button',CXR[k],v,v>=.8); f.setAttribute('aria-pressed',j===0); f.onclick=()=>{bs.forEach(b=>b.setAttribute('aria-pressed',b===f));draw(i);}; return f; }); out.append(...bs); if(all>hit.length) out.append(more(all-hit.length));
   out.append(el('div','note'+(BL.me.age<18?' r':''),'মডেলটি মূলত বড়দের এক্স-রে দিয়ে শেখানো। শিশুর এক্স-রেতে হার্ট ও থাইমাস বড় দেখায়, তাই ১৮ বছরের কম হলে ফল ভরসা করবেন না।'),el('div','note','এই অ্যাপ নিউমোথোরাক্স (ফুসফুসের বাইরে বাতাস), ফুসফুসে পানি জমা, হাড় ভাঙা ও ছোট ক্যান্সার ধরে না, আর যক্ষ্মা আলাদা করে চেনে না। হঠাৎ শ্বাসকষ্ট হলে এখনই হাসপাতালে যান। দুই সপ্তাহের বেশি কাশি থাকলে ফল যাই হোক কফ পরীক্ষা করান।'), others(miss.map(x=>CXR[x[0]])));
-  rep=['Chest X-ray (AI-assisted, needs physician review)',...hit.map(([k,v])=>`${v>=.8?'Likely':'Possible'}: ${CXR[k][0]}`),hit.length?'':'No major abnormality flagged'].filter(Boolean).join('\n');
+  rep=['Chest X-ray (বুকের এক্স-রে)',AIR,...hit.map(([k,v])=>`${v>=.8?SURE.y:SURE.m}: ${two(CXR[k][1],CXR[k][0])}`),hit.length?'':NONE].filter(Boolean).join('\n');
   const w=el('div','row'); w.append(copyBtn()); out.append(w);
 }
 // ---- blood report: read, let the doctor check, then diagnose ----
@@ -263,7 +265,10 @@ function verdict(still){
   out.append(el('div','note',S?(nv.length||fd?'উপসর্গ ও রিপোর্ট মিলিয়ে':'শুধু উপসর্গ দেখে')+' এই তালিকা তৈরি। শারীরিক পরীক্ষা ও ইতিহাসের বাকি অংশ অ্যাপ জানে না, তাই চূড়ান্ত diagnosis চিকিৎসকের।':'শুধু রক্তের মান দেখে এই তালিকা তৈরি। উপসর্গ যোগ করলে ফল আরও নির্দিষ্ট হবে। চূড়ান্ত diagnosis চিকিৎসকের।'));
   const used=BL.pages.filter(p=>p.read); if(used.length>1) out.append(el('p','hint',`${bn(used.length)}টি রিপোর্ট মিলিয়ে এই ফল।`));
   const un=BL.pages.length-used.length; if(un) out.append(el('div','note r',`${bn(un)}টি রিপোর্ট পড়া হয়নি, তাই এই ফলে ধরা হয়নি।`));
-  rep=[(S&&!nv.length?'Clinical assessment':'Blood report')+' (AI-assisted, needs physician review)',`Patient: ${W.preg?'pregnant female':W.sex==='F'?'female':'male'}, ${ageE(W.age)}`,S?'Symptoms: '+SL.map(s=>Clinic.SY[s].en).join('; ')+(BL.no.length?'. Absent: '+BL.no.map(s=>Clinic.SY[s].en).join('; '):''):'',...R.top.map(d=>`${d.watch?'To exclude':(S?d.sure:d.p>=.8)?'Likely':'Possible'}: ${d.en}${d.sub&&d.sub.length?' (consider '+d.sub.map(x=>x.en).join('; ')+')':''}${d.sign?' ('+d.sign[1]+')':''} [${[...(d.es||[]).map(s=>Clinic.SY[s].en),...d.ks.filter(k=>BL.vals[k]).map(arrow),...(d.ef||[]).map(f=>`${Invest.T[Clinic.FD[f].t].name}: ${Clinic.FD[f].en}`)].join('; ')}]`),R.top.length?'':'No recognised disease pattern'].filter(Boolean).join('\n');
+  const names=A=>A.map(syn).join('; ');
+  rep=[S&&!nv.length?'Clinical assessment (উপসর্গ দেখে ফল)':'Blood report (রক্তের রিপোর্ট)',AIR,`Patient (রোগী): ${W.preg?'pregnant female (গর্ভবতী নারী)':W.sex==='F'?'female (নারী)':'male (পুরুষ)'}, ${ageE(W.age)}`,S?'Symptoms (উপসর্গ): '+names(SL):'',S&&BL.no.length?'Absent (নেই): '+names(BL.no):'',
+    ...R.top.flatMap((d,i)=>{ const ev=[...(d.es||[]).map(syn),...d.ks.filter(k=>BL.vals[k]).map(arrow),...(d.ef||[]).map(fname)]; return [`${i+1}. ${d.watch?SURE.x:(S?d.sure:d.p>=.8)?SURE.y:SURE.m}: ${two(d.bn,d.en)}`,d.sub&&d.sub.length?'   Consider (এর মধ্যে ভাবুন): '+d.sub.map(x=>two(x.bn,x.en)).join('; '):'',d.sign?'   Blood pattern (রক্তের ধরন): '+two(...d.sign):'',ev.length?'   Because (যে কারণে): '+ev.join('; '):'']; }),
+    R.top.length?'':'No recognised disease pattern (চেনা কোনো রোগের ধরন মেলেনি)'].filter(Boolean).join('\n');
   const w=el('div','row'), e=el('button','b s','মান বদলান'); e.onclick=()=>{ check(); $('rout').scrollIntoView({block:'start'}); }; w.append(copyBtn()); if(nv.length||Object.keys(BL.qual).length) w.append(e); if(BL.pid) keep(R); out.append(w); treat(out,R); if(BL.pid) ticks(R); else $('rtick').replaceChildren(); if(innerWidth<=820&&!still) out.scrollIntoView({block:'start'});
 }
 // ask only when the answer would change the list, twice at most
@@ -375,7 +380,7 @@ function plan(box,d,R,known){
   list('অন্য ব্যবস্থা ও পরামর্শ',p.care); list('সতর্কতা ও কখন আবার দেখবেন',p.warn);
   box.append(el('p','hint',(k=>{ const pg=p.src.slice(1)||d.pg, at=pg?`, পৃষ্ঠা ${bnd(pg)}`:''; return k==='W'?'Davidson ২৫তম সংস্করণে এই রোগের চিকিৎসা পাওয়া যায়নি। নিচের উৎসের সাথে মেলানো। উৎসে যে ওষুধ বা ডোজ নেই তা সাধারণ চিকিৎসা-জ্ঞান থেকে।':k==='G'?'Davidson ২৫তম সংস্করণে এই রোগের চিকিৎসা পাওয়া যায়নি। সাধারণ চিকিৎসা-জ্ঞান থেকে লেখা, কোনো নির্দেশিকার সাথে যাচাই হয়নি।':k==='R'?`Davidson ২৫তম সংস্করণে এই রোগের আলাদা চিকিৎসা নেই। কাছাকাছি রোগের চিকিৎসা (Davidson${at}) আর প্রচলিত নির্দেশিকা মিলিয়ে লেখা।`:`উৎস: Davidson ২৫তম সংস্করণ${at}${k==='M'?'। বইয়ে যে ওষুধ বা ডোজ নেই তা প্রচলিত নির্দেশিকা থেকে':''}।`; })(p.src[0])+' ডোজ প্রাপ্তবয়স্কের। দেওয়ার আগে ওষুধে allergy, Asthma (হাঁপানি), Ulcer (আলসার), কিডনি-লিভারের রোগ ও চলমান ওষুধ জিজ্ঞেস করুন। চূড়ান্ত সিদ্ধান্ত চিকিৎসকের।'));
   if(p.src[0]==='W'){ const n=el('p','hint','উৎস: '); p.src.slice(1).split('~~').forEach((x,i)=>{ const [name,u]=x.split('~'), a=el('a','',name); a.href=u; a.target='_blank'; a.rel='noopener noreferrer'; if(i) n.append(', '); n.append(a); }); box.append(n); }
-  const w=el('div','row'); cb.onclick=async()=>{ const t=[`No. ${BL.sl||''}   ${W.sex==='F'?'F':'M'}, ${ageE(W.age)}   ${new Date().toLocaleDateString('en-GB')}`,`Diagnosis: ${d.en}`,...(BL.rx.length?['Rx:',...BL.rx.map((x,i)=>`${i+1}. ${x.replace(/^or /,"")}`)]:[]),...(p.care.length?['পরামর্শ:',...p.care.map(x=>'- '+x)]:[])].join('\n'); try{ await navigator.clipboard.writeText(t); }catch{ const a=el('textarea'); a.value=t; document.body.append(a); a.select(); document.execCommand('copy'); a.remove(); } cb.textContent='কপি হয়েছে'; setTimeout(lab,1500); }; w.append(cb); box.append(w); lab();
+  const w=el('div','row'); cb.onclick=async()=>{ const t=[`No. ${BL.sl||''}   ${W.sex==='F'?'F':'M'}, ${ageE(W.age)}   ${new Date().toLocaleDateString('en-GB')}`,`Diagnosis: ${two(d.bn,d.en)}`,...(BL.rx.length?['Rx:',...BL.rx.map((x,i)=>`${i+1}. ${x.replace(/^or /,"")}`)]:[]),...(p.care.length?['Advice (পরামর্শ):',...p.care.map(x=>'- '+x)]:[])].join('\n'); try{ await navigator.clipboard.writeText(t); }catch{ const a=el('textarea'); a.value=t; document.body.append(a); a.select(); document.execCommand('copy'); a.remove(); } cb.textContent='কপি হয়েছে'; setTimeout(lab,1500); }; w.append(cb); box.append(w); lab();
 }
 // one test of the return visit: the doctor ticks what the report says
 function result(t,ok){ const F=Invest.F[t], n=Invest.label(t,BL.who), d=el('details','res'), now=BL.fnd[t]||[], s=el('summary'); s.append(el('span','',n),el('small',ok?'hot':'',now.length?now.map(f=>f==='ok'?'স্বাভাবিক':Clinic.FD[f].en||Clinic.FD[f].bn).join(', '):ok?'মান পাওয়া গেছে':'বাকি')); d.append(s);
