@@ -630,7 +630,7 @@ chd|Congenital heart disease|জন্মগত হৃদরোগ|1|murmur3 cya
 perica|Acute pericarditis|পেরিকার্ডাইটিস|2|posichest3 pleurit3 fever2 dyspnoea1 chestpain3 knowca1|infl+2 trop+1||ECG, echo; TB ও uraemia দেখুন।||513|
 tampon|Cardiac tamponade / pericardial effusion|হার্টের চারপাশে পানি|1|jvp3 lowbp3 dyspnoea3 oedema1 tbcontact1|infl+1 alt+1||এখনই echo ও pericardiocentesis।|!|515|
 constrict|Constrictive pericarditis|কনস্ট্রিক্টিভ পেরিকার্ডাইটিস|1|ascites3 jvp3 liverbig3 oedema3 fatigue2 tbcontact2|alp+1 alb-1|>8|Echo, CT (calcification)।||514|
-myocard|Myocarditis|মায়োকার্ডাইটিস|1|chestpain2 dyspnoea3 fever2 palpit2 fatigue2 runny1|trop+3 infl+2 bnp+2|<50|ECG, echo, cardiac MRI।|!|509|mi
+myocard|Myocarditis|মায়োকার্ডাইটিস|1|chestpain2 dyspnoea3 fever2 palpit2 fatigue2 runny1|trop+3 infl+2 bnp+2|<50|ECG, echo, cardiac MRI।|!|509|mi,myoc
 cardiomyo|Cardiomyopathy (dilated, hypertrophic, peripartum)|কার্ডিওমায়োপ্যাথি|2|exdysp3 orthop2 syncope2 oedema2 famhx2 palpit2 murmur1 postpart2 syncex2 famsud1|bnp+3 trop+1||Echo, ECG, cardiac MRI; পরিবার পরীক্ষা।||510|hf
 vvs|Vasovagal (reflex) syncope|ভ্যাসোভেগাল অজ্ঞান|4|syncope3 sweat2 nausea2 dizzy2 pallor1 stressev1||>8<50|ECG, দাঁড়িয়ে-শুয়ে BP; Hb।||220|
 orthohypo|Postural hypotension|দাঁড়ালে রক্তচাপ কমা|3|posthypo3 dizzy3 syncope2 drughx2 diabhx1 falls2||>50|দাঁড়িয়ে-শুয়ে BP; ওষুধ, পানিশূন্যতা, Addison।||220|
@@ -740,8 +740,8 @@ alcwd|Alcohol withdrawal / dependence|মদ ছাড়ার প্রতি�
 opp|Organophosphate poisoning|কীটনাশকের বিষক্রিয়া (OPC)|1|sweat3 diarrhoea2 nausea3 wheeze2 confusion3 dyspnoea3 seizure1 proxweak1 twitch2 poison3 saliva3 smallpup3|||এখনই atropine, শ্বাসনালি; গা ধোয়া।|!|270|
 paracet|Paracetamol poisoning|প্যারাসিটামল বিষক্রিয়া|1|nausea3 ruqpain2 drughx3 jaundice2 confusion1 poison3|alt+3 inr+3||Paracetamol level, N-acetylcysteine।|!|262|alf
 snake|Snake bite envenoming|সাপের কামড়|1|fatigab3 bleedgum2 oliguria2 flood2 skinulcer1 dysphag2|inr+3 plt-2 ck+2 cr+1||এখনই antivenom সেন্টার; ২০ মিনিট clotting test।|!|285|
-preecl|Pre-eclampsia / HELLP|প্রি-এক্লাম্পসিয়া|3|hightbp3 headache3 oedema2 vision2 epigpain2 ruqpain2 frothy2 facepuff2 seizure1 nausea1|plt-2 alt+2 acr+3 ua+2 cr+1 ldh+1|P|আজই ভর্তি: BP, urine protein, LFT, platelet; magnesium sulphate।|!|1306|
-aflp|Acute fatty liver of pregnancy / obstetric cholestasis|গর্ভাবস্থার লিভার রোগ|2|itch3 jaundice2 nausea2 ruqpain2 confusion1|alt+3 bil+2 alp+1 inr+1 glu-1|P|Bile acid, INR, glucose; HEV পরীক্ষা।|!|1313|
+preecl|Pre-eclampsia / HELLP|প্রি-এক্লাম্পসিয়া|3|hightbp3 headache3 oedema2 vision2 epigpain2 ruqpain2 frothy2 facepuff2 seizure1 nausea1|plt-2 alt+2 acr+3 ua+2 cr+1 ldh+1|P|আজই ভর্তি: BP, urine protein, LFT, platelet; magnesium sulphate।|!|1306|hellp
+aflp|Acute fatty liver of pregnancy / obstetric cholestasis|গর্ভাবস্থার লিভার রোগ|2|itch3 jaundice2 nausea2 ruqpain2 confusion1|alt+3 bil+2 alp+1 inr+1 glu-1|P|Bile acid, INR, glucose; HEV পরীক্ষা।|!|1313|hellp
 hyperem|Hyperemesis gravidarum|গর্ভাবস্থায় অতিরিক্ত বমি|3|nausea3 wtloss2 lowbp1 oliguria1|k-2 tsh-1 na-1|P|Ketone, K, TSH, USG; thiamine।||1307|
 pid|Pelvic inflammatory disease|তলপেটের সংক্রমণ (PID)|3|lowabd3 discharge3 fever2 menorr1 sexrisk2 suddlow1 dysmen1 pmb1|neut+2 infl+2|F>13<50|Pregnancy test আগে; swab, pelvic USG।|!|415|
 immdef|Primary immunodeficiency|জন্মগত রোগপ্রতিরোধ কমা|1|recinf3 diarlong1 sleepfly1 famhx1 sputum1|glob-3 lym-1|<50|IgG, IgA, IgM; HIV, sugar।||71|
@@ -1390,5 +1390,5 @@ miscar|Miscarriage (threatened or complete)|গর্ভপাত বা গর�
 perthes|Perthes disease or slipped upper femoral epiphysis|শিশুর কুঁচকির হাড়ের রোগ (Perthes / SUFE)|2|hippain3 kneepain2||>3<17|দুই কুঁচকির X-ray (AP + frog-leg); হাঁটতে না দিয়ে দ্রুত অর্থোপেডিকসে।|!||
 intuss|Intussusception|অন্ত্রে অন্ত্র ঢুকে যাওয়া (intussusception)|2|blooddiar3 abdpain3 nausea2 abdmass2 rectbleed2||<4|আজই পেটের USG; সার্জারিতে পাঠান।|!||
 ihps|Infantile hypertrophic pyloric stenosis|নবজাতকের পাইলোরাস সরু (IHPS)|2|nausea3 wtloss2 constip1|k-2 hco3+2|<1|পেটের USG, electrolytes; পানি ও লবণ ঠিক করে সার্জারি।|!||
-neojaun|Neonatal jaundice|নবজাতকের জন্ডিস|5|jaundice3|bil+3|<1|Total ও direct bilirubin, রক্তের গ্রুপ, Coombs; direct বেশি বা মল সাদা হলে biliary atresia ভাবুন।|!||`};
+neojaun|Neonatal jaundice|নবজাতকের জন্ডিস|5|jaundice3|bil+3|<1|Total ও direct bilirubin, রক্তের গ্রুপ, Coombs; direct বেশি বা মল সাদা হলে biliary atresia ভাবুন।|!||neoj`};
 if(typeof module!=="undefined") module.exports=KB;

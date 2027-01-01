@@ -13,10 +13,13 @@ const LV={cbc:['hb','wbc','plt'],crp:['crp','esr'],glu:['rbs','fbs','ppg','a1c']
 const LQ={ns1:['ns1'],dengm:['dengm'],malp:['mp'],hbs:['hbsag'],hcvt:['hcv'],hivt:['hiv'],ana:['ana'],hepv:['hev','hav']};
 const done=(t,vals,qual,fnd={})=>!!(fnd[t]&&fnd[t].length||(LV[t]||[]).some(k=>vals[k])||(LQ[t]||[]).some(k=>qual[k]));
 // vital signs: symptoms they prove, and the ones that cannot wait
-function vital(v,who){ const sy=[], bad=[], adult=!(who.age<13);
-  if(v.temp>=100.4) sy.push('fever'); if(v.temp>=104) bad.push('জ্বর খুব বেশি'); if(v.temp&&v.temp<95) bad.push('শরীর খুব ঠান্ডা');
+function vital(v,who){ const sy=[], bad=[], a=who.age, kid=a<13, yr=Math.floor(a);
+  if(v.temp>=100.4){ sy.push('fever'); if(a>0&&a<.25) bad.push('তিন মাসের কম শিশুর জ্বর'); } if(v.temp>=104) bad.push('জ্বর খুব বেশি'); if(v.temp&&v.temp<(a<.25?96.8:95)) bad.push('শরীর খুব ঠান্ডা');
   if(v.spo2&&v.spo2<92) bad.push('অক্সিজেন কম');
-  if(adult){ if(v.sys>=140||v.dia>=90) sy.push('hightbp'); if(v.sys&&v.sys<90){ sy.push('lowbp'); bad.push('রক্তচাপ খুব কম'); } if(v.sys>=180||v.dia>=120) bad.push('রক্তচাপ খুব বেশি'); if(v.pulse>=130) bad.push('পালস খুব দ্রুত'); if(v.pulse&&v.pulse<45) bad.push('পালস খুব ধীর'); }
+  // children: upper limit of systolic about 100 + 2 x age, lower 70 + 2 x age
+  const hiS=kid?Math.max(105,105+2*yr):140, hiD=kid?yr>10?72+yr:Math.max(62,62+2*yr):90, loS=a>=10||!kid?90:a<1?a>0&&a<.07?60:70:70+2*yr, vS=kid?hiS+25:who.preg?160:180, vD=kid?hiD+25:who.preg?110:120;
+  const fast=!kid?130:a<1?180:a<3?165:a<6?150:140, slow=!kid?45:a<1?85:a<6?65:55;
+  if(v.sys>=hiS||v.dia>=hiD) sy.push('hightbp'); if(v.sys&&v.sys<loS){ sy.push('lowbp'); bad.push('রক্তচাপ খুব কম'); } if(v.sys>=vS||v.dia>=vD) bad.push(who.preg&&v.sys<180&&v.dia<120?'গর্ভাবস্থায় রক্তচাপ বিপজ্জনক':'রক্তচাপ খুব বেশি'); if(v.pulse>=fast) bad.push('পালস খুব দ্রুত'); if(v.pulse&&v.pulse<slow) bad.push('পালস খুব ধীর');
   return {sy,bad}; }
 // how long the symptoms of one family (fever, cough...) have lasted; the longest counts
 const w4=x=>typeof x==='object'?{dur:x}:{span:x}, fam=(sel,x,s)=>Math.max(0,...sel.filter(a=>has([a],s)).map(a=>C.long(w4(x),a)));
@@ -32,8 +35,12 @@ function odd(sel,who){ const r=[], nm=a=>a.map(x=>C.SY[x].bn).join(', '), on=k=>
   if(rest.length) r.push(`এই রোগীর বয়স বা অবস্থার সাথে "${nm(rest)}" সাধারণত মেলে না। তথ্যটা আবার দেখুন।`);
   return r; }
 // a test that cannot or should not be done for this patient
-const allow=(t,w)=>!(w.sex==='M'&&(T[t].w||t==='usobs'||t==='pap'||t==='upreg')||w.sex==='F'&&(t==='psa'||t==='usscr')||t==='psa'&&w.age<40||t==='pap'&&(w.age<21)||t==='upreg'&&(w.preg||w.age<11||w.age>55)||t==='bhcg'&&w.sex==='F'&&(w.age<11||w.age>55)||t==='usobs'&&!(w.preg||w.age>11&&w.age<=55)||t==='semen'&&w.age<16||(t==='spiro'||t==='pef')&&w.age<6||(t==='mmse'||t==='phq'||t==='ett')&&w.age<12||t==='lipid'&&w.age<10);
-const label=(t,w)=>t==='uskub'&&w.sex==='F'?'USG of KUB, PVR':T[t].name;
+const allow=(t,w)=>!(w.sex==='M'&&(T[t].w||t==='usobs'||t==='pap'||t==='upreg')||w.sex==='F'&&(t==='psa'||t==='usscr')||t==='psa'&&w.age<40||t==='pap'&&(w.age<21)||t==='upreg'&&(w.preg||w.age<11||w.age>55)||t==='bhcg'&&w.sex==='F'&&(w.age<11||w.age>55)||t==='usobs'&&!(w.preg||w.age>11&&w.age<=55)||t==='semen'&&w.age<16||(t==='spiro'||t==='pef')&&w.age<6||(t==='mmse'||t==='phq'||t==='ett')&&w.age<12||t==='lipid'&&w.age<10||t==='spcs'&&w.age<5||t==='cag'&&w.age<18||t==='dexa'&&w.age<18||t==='hvs'&&w.age<11||t==='fobt'&&w.age<18||t==='ogtt'&&w.age<10);
+// a result that this patient cannot have is not offered
+const fitF=(f,w)=>!(/^bprost/.test(f)&&(w.sex==='F'||w.age<35)||f==='aneur'&&w.age<35||f==='xdeg'&&w.age<25||f==='ddhi'&&w.age<1);
+const label=(t,w)=>t==='uskub'&&(w.sex==='F'||w.age<35)?'USG of KUB, PVR':t==='usbr'&&w.age<35?'USG of breast ± core biopsy':t==='afb'&&w.age<8?'GeneXpert (gastric aspirate or stool)':t==='cxr'&&w.age<5?'Chest X-ray AP view':T[t].name;
+// how to read a result in this patient
+const hint=(t,w)=>t==='ddim'?w.preg?'গর্ভাবস্থায় D-dimer এমনিতেই বাড়ে, শুধু এর উপর ভরসা নয়।':w.age>50?`এই বয়সে সীমা ধরুন ${w.age*10} ng/mL (FEU): বয়স × ১০।`:'':t==='mt'&&w.age<5?'শিশুর BCG দেওয়া থাকলে ১০ mm-এর কম ধরবেন না।':t==='lft'&&w.age<18?'শিশুর ALP হাড় বাড়ার কারণে বেশি থাকে।':t==='ecg'&&w.age<16?'শিশুর ECG-তে V1–V3-এ T উল্টো থাকা স্বাভাবিক হতে পারে।':t==='psa'&&w.age>=40?`এই বয়সে মোটামুটি সীমা ${w.age<50?'২.৫':w.age<60?'৩.৫':w.age<70?'৪.৫':'৬.৫'} ng/mL।`:t==='spiro'&&w.age>=70?'৭০-এর পরে FEV1/FVC ০.৭০-এর একটু নিচেও স্বাভাবিক হতে পারে, LLN দেখুন।':'';
 // symptoms as typed + how long + vital signs -> what the ranking uses. span: one number for all, or {symptom: n}; 1 = up to 5 days, 2 = 6-14 days, 3 = 2-4 weeks, 4 = longer
 function full(sel,span,v,who){ const s=late(sel,who), add=x=>{ if(!has(s,x)) s.push(x); }; vital(v||{},who).sy.forEach(add); for(const [x,y,n] of [['fever','feverlong',3],['cough','coughlong',3],['diarrhoea','diarlong',4]]) if(fam(sel,span||0,x)>=n) add(y); if((typeof span==='number')&&span>=3&&has(s,'fever')) add('feverlong'); return s; }
 // does a complaint rule apply: s<3 how long, a>55 age, +x,y with any of these, -x,y with none
@@ -59,6 +66,6 @@ function plan(sel,top,who,o={}){
   return out; }
 // how each of the first-visit diseases moved
 function compare(before,pm){ const r=[]; for(const d of before){ const a=d.p, b=pm[d.id]||0; r.push({...d,now:b,dir:b>=Math.min(.95,a*1.25)&&b-a>.04?1:b<=a*.7&&a-b>.03?-1:0}); } return r; }
-return {odd,allow,label,T,F,D,P,plan,vital,full,done,compare,has};
+return {odd,allow,label,fitF,hint,T,F,D,P,plan,vital,full,done,compare,has};
 })();
 if(typeof module!=='undefined') module.exports=Invest;

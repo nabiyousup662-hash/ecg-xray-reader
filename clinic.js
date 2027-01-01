@@ -17,8 +17,8 @@ const ps=(d,s)=>Math.max(raw(d,s),bg[s]);
 const G={hb:['hb','hct','rbc'],mcv:['mcv','mch'],wbc:['wbc'],neut:['neutA','neut'],lym:['lymA','lym'],eos:['eosA','eos'],mono:['monoA','mono'],plt:['plt'],infl:['crp','esr'],ret:['ret'],glu:['a1c','fbs','ppg','rbs'],cr:['cr','urea','bun'],ua:['ua'],na:['na'],k:['k'],hco3:['hco3'],ca:['ca'],phos:['phos'],mg:['mg'],alb:['alb'],glob:['glob'],bil:['bil','dbil'],alt:['alt','ast'],alp:['alp','ggt'],ldh:['ldh'],inr:['inr'],amy:['lip','amy'],ck:['ck'],trop:['trop'],bnp:['bnp'],chol:['chol','ldl'],tg:['tg'],tsh:['tsh'],ft4:['ft4','ft3','t4','t3'],fer:['fer','tsat'],b12:['b12','fol'],vitd:['vitd'],pth:['pth'],acr:['acr'],ccp:['ccp'],ra:['ra']};
 const QL={hbsag:['hbsag'],hcv:['hcv'],ns1:['ns1'],dengm:['dengm'],mp:['mp'],hiv:['hiv'],ana:['ana'],hev:['hev'],hav:['hav']};
 function labs(vals,qual,who){ const o={};
-  for(const g in G){ const h=G[g].filter(k=>vals[k]&&!vals[k].why); if(!h.length) continue; let st=0,key=h[0],big=0; for(const k of h){ const s=BL.state(vals[k],who.sex); if(s&&!st){st=s;key=k;} }
-    if(st){ const [lo,hi]=BL.limits(vals[key],who.sex), v=vals[key].v, r=st>0?v/hi:lo/v; big=r>1.03?r>1.1?1:.7:.35; if(g==='hb'&&st>0) big=Math.min(1,big); } o[g]={st,key,big}; }
+  for(const g in G){ const h=G[g].filter(k=>vals[k]&&!vals[k].why); if(!h.length) continue; let st=0,key=h[0],big=0; for(const k of h){ const s=BL.state(vals[k],who); if(s&&!st){st=s;key=k;} }
+    if(st){ const [lo,hi]=BL.limits(vals[key],who), v=vals[key].v, r=st>0?v/hi:lo/v; big=r>1.03?r>1.1?1:.7:.35; if(g==='hb'&&st>0) big=Math.min(1,big); } o[g]={st,key,big}; }
   for(const q in QL) if(qual[q]) o[q]={st:qual[q].pos?1:0,key:q,big:1,q:1}; return o; }
 // who gets it. lim: M F P = only men, women, pregnant; m f = mostly, the other sex less often; <40 >12 = usual ages, fading outside them and nearly nil far outside
 const NP=new Set('menop povf pcos pregn pdysm pmsx asherm atrovag ovhyper'.split(' '));
@@ -93,7 +93,7 @@ function diagnose(sel,no,vals,qual,who,skip=[],fnd={}){
   for(const d of proof.slice(0,2)){ const x={id:d.id,en:d.en,bn:d.bn,next:d.next,urgent:d.urgent,p:d.p,sure:true,es:[],ks:d.ks,lab:true}; if(e.length>=3){ const i=e.map(q=>!!q.lab).lastIndexOf(false); if(i<1) break; e.splice(i,1); } e.push(x); }
   e.sort((a,b)=>(b.urgent&&b.p>=.2)-(a.urgent&&a.p>=.2)||b.p-a.p);
   const seen=new Set(e.flatMap(x=>x.ks)), miss=R.S.filter(s=>!e.some(x=>x.es.includes(s)));
-  return {top:e,miss,left:Object.keys(vals).filter(k=>BL.state(vals[k],who.sex)&&!seen.has(k)&&!Object.values(G).some(g=>g.includes(k)&&g.some(x=>seen.has(x)))),red:B.red,egfr:B.egfr,ask:ask(R,sel,no,skip),B,pm};
+  return {top:e,miss,left:Object.keys(vals).filter(k=>BL.state(vals[k],who)&&!seen.has(k)&&!Object.values(G).some(g=>g.includes(k)&&g.some(x=>seen.has(x)))),red:B.red,egfr:B.egfr,ask:ask(R,sel,no,skip),B,pm};
 }
 const ent=p=>{ let t=0,h=0; for(const x of p) t+=x; for(const x of p) if(x>0) h-=x/t*lg(x/t); return t?h:0; };
 // what to ask next: the symptoms, and the blood tests, that best separate the leading diseases. Nothing if the answer is already clear.
