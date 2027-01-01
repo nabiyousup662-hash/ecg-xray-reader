@@ -20,8 +20,17 @@ function vital(v,who){ const sy=[], bad=[], adult=!(who.age<13);
   return {sy,bad}; }
 // how long the symptoms of one family (fever, cough...) have lasted; the longest counts
 const w4=x=>typeof x==='object'?{dur:x}:{span:x}, fam=(sel,x,s)=>Math.max(0,...sel.filter(a=>has([a],s)).map(a=>C.long(w4(x),a)));
+// complaints that do not fit the age or sex: tell the doctor, and after menopause read period trouble as bleeding
+const PER='dysmen menorr'.split(' '), FEM='dysmen menorr pmb amenorr bleedpreg postpart pregrash hirsut vlump'.split(' '), MAL='testis testsudd scrswell gynaeco'.split(' ');
+const late=(sel,who)=>who.sex==='F'&&who.age>=56?[...new Set(sel.flatMap(x=>x==='dysmen'?['pmb','lowabd']:x==='menorr'?['pmb']:x==='amenorr'?[]:[x]))]:[...sel];
+function odd(sel,who){ const r=[], nm=a=>a.map(x=>C.SY[x].bn).join(', '), f=sel.filter(x=>FEM.includes(x)), m=sel.filter(x=>MAL.includes(x));
+  if(who.sex==='M'&&f.length) r.push(`রোগী পুরুষ, কিন্তু সমস্যা "${nm(f)}"। রোগীর ঘরটি ঠিক আছে কি না দেখুন।`);
+  if(who.sex==='F'&&m.length) r.push(`রোগী নারী, কিন্তু সমস্যা "${nm(m)}"। রোগীর ঘরটি ঠিক আছে কি না দেখুন।`);
+  const p=sel.filter(x=>PER.includes(x)); if(who.sex==='F'&&who.age>=56&&p.length) r.push('এই বয়সে মাসিক থাকার কথা নয়। বয়স ঠিক আছে কি না দেখুন। ঠিক থাকলে এটি মেনোপজের পরের রক্তপাত: জরায়ুর ক্যান্সার আগে বাদ দিতে হবে।');
+  if(who.sex==='F'&&who.age<9&&f.length) r.push(`এত কম বয়সে "${nm(f)}" স্বাভাবিক নয়। বয়স ঠিক আছে কি না দেখুন।`);
+  return r; }
 // symptoms as typed + how long + vital signs -> what the ranking uses. span: one number for all, or {symptom: n}; 1 = up to 5 days, 2 = 6-14 days, 3 = 2-4 weeks, 4 = longer
-function full(sel,span,v,who){ const s=[...sel], add=x=>{ if(!has(s,x)) s.push(x); }; vital(v||{},who).sy.forEach(add); for(const [x,y,n] of [['fever','feverlong',3],['cough','coughlong',3],['diarrhoea','diarlong',4]]) if(fam(sel,span||0,x)>=n) add(y); if((typeof span==='number')&&span>=3&&has(s,'fever')) add('feverlong'); return s; }
+function full(sel,span,v,who){ const s=late(sel,who), add=x=>{ if(!has(s,x)) s.push(x); }; vital(v||{},who).sy.forEach(add); for(const [x,y,n] of [['fever','feverlong',3],['cough','coughlong',3],['diarrhoea','diarlong',4]]) if(fam(sel,span||0,x)>=n) add(y); if((typeof span==='number')&&span>=3&&has(s,'fever')) add('feverlong'); return s; }
 // does a complaint rule apply: s<3 how long, a>55 age, +x,y with any of these, -x,y with none
 const fits=(c,sel,who,sp)=>c.every(t=>{ if(t[0]==='+'||t[0]==='-') return t.slice(1).split(',').some(x=>has(sel,x))===(t[0]==='+'); const v=t[0]==='s'?sp||0:who.age, n=+t.slice(2); if(t[0]==='s'&&!v) return t==='s=0'||t==='s<3'; return t[1]==='<'?v<n:t[1]==='>'?v>n:v===n; });
 // the list: weight of each test over the shown diseases and the complaint itself; few and cheap first
@@ -45,6 +54,6 @@ function plan(sel,top,who,o={}){
   return out; }
 // how each of the first-visit diseases moved
 function compare(before,pm){ const r=[]; for(const d of before){ const a=d.p, b=pm[d.id]||0; r.push({...d,now:b,dir:b>=Math.min(.95,a*1.25)&&b-a>.04?1:b<=a*.7&&a-b>.03?-1:0}); } return r; }
-return {T,F,D,P,plan,vital,full,done,compare,has};
+return {odd,T,F,D,P,plan,vital,full,done,compare,has};
 })();
 if(typeof module!=='undefined') module.exports=Invest;

@@ -600,7 +600,7 @@ di|AVP deficiency or resistance (diabetes insipidus)|ডায়াবেটি
 siadh|Hyponatraemia / SIADH|সোডিয়াম কম (SIADH)|2|confusion3 nausea2 headache2 seizure2 drughx2 fatigue2 smoker1 hiccup1|na-3||Urine Na ও osmolality; ওষুধ, ফুসফুস ও মস্তিষ্কের কারণ; ধীরে ঠিক করুন।|!|664|hypona
 hypokal|Hypokalaemia / periodic paralysis|পটাশিয়াম কম|2|legweak3 proxweak3 cramps3 palpit2 constip2 diarrhoea2 drughx1 ascweak1|k-3 mg-1||ECG, Mg; diuretic, বমি, ডায়রিয়া, thyroid (TSH)।|!|669|hypok
 pcos|Polycystic ovary syndrome|PCOS|4|amenorr3 hirsut3 wtgain3 infert2 pigment1 hairloss1 darkfold2|glu+1 tg+1|F<45|Testosterone, LH/FSH, prolactin, TSH, pelvic USG, OGTT।||715|
-menop|Menopause|মেনোপজ|3|flushing3 sweat2 amenorr3 insomnia2 lowmood1 libido1 palpit1||F>42|৪৫-এর উপরে লক্ষণই যথেষ্ট; অস্বাভাবিক রক্তপাত হলে পরীক্ষা।||712|
+menop|Menopause|মেনোপজ|4|flushing3 sweat2 amenorr3 insomnia2 lowmood1 libido1 palpit1 nsweat2||F>42|৪৫-এর উপরে লক্ষণই যথেষ্ট; অস্বাভাবিক রক্তপাত হলে পরীক্ষা।||712|
 hypogon|Male hypogonadism / Klinefelter syndrome|পুরুষ হরমোন কম|1|libido3 infert3 gynaeco2 fatigue2 sleepfly2 lowmood1|hb-1|M|সকালের testosterone, LH, FSH; karyotype।||712|
 turner|Turner syndrome or delayed puberty|টার্নার সিনড্রোম / বয়ঃসন্ধি দেরি|1|sleepfly3 amenorr3 infert2 hightbp1 birth1||F<30|FSH, LH, karyotype।||716|
 insulinoma|Insulinoma / spontaneous hypoglycaemia|ইনসুলিনোমা|0|sweat3 confusion3 wtgain2 appetiteup2 seizure1|glu-3||লক্ষণের সময় glucose, insulin, C-peptide; cortisol।||731|hypog
@@ -773,8 +773,8 @@ otitis|Otitis (ear infection)|কানের সংক্রমণ|4|earpain3 f
 psych|Schizophrenia or other psychosis|সাইকোসিস / সিজোফ্রেনিয়া|2|halluc3 behav3 insomnia2 anxiety1 halluc3 behav3 mania1 drugabuse1 selfharm1|||আগে শারীরিক কারণ ও মাদক বাদ দিন; মনোরোগ বিশেষজ্ঞ।||1281|
 bipolar|Bipolar disorder|বাইপোলার ডিসঅর্ডার|1|mania3 insomnia2 lowmood2 behav2 mania3 selfharm1|||TSH; মনোরোগ বিশেষজ্ঞ।||1283|
 vita|Vitamin A deficiency|ভিটামিন A ঘাটতি|1|nightblind3 dryeye2 dryskin1 nightblind3||<40|চোখ পরীক্ষা; vitamin A দিন।||1247|
-gynae|Fibroid, endometriosis or hormonal bleeding|ফাইব্রয়েড / এন্ডোমেট্রিওসিস|4|menorr3 dysmen3 lowabd2 pmb2 abdmass1 infert2 pallor2 dysmen3 pmb3|hb-2 mcv-1 fer-2|F<54|Pelvic USG, pregnancy test, CBC।|||
-cervca|Cervical or endometrial cancer|জরায়ুর ক্যান্সার|2|pmb3 discharge2 wtloss1 lowabd1 pmb3|hb-2 cr+1|F>35|Speculum পরীক্ষা, VIA/Pap, biopsy।|!||
+gynae|Fibroid, endometriosis or hormonal bleeding|ফাইব্রয়েড / এন্ডোমেট্রিওসিস|4|menorr3 dysmen3 lowabd2 pmb2 abdmass1 infert2 pallor2 backpain2 dysmen3 pmb3|hb-2 mcv-1 fer-2|F<50|Pelvic USG, pregnancy test, CBC।|||
+cervca|Cervical or endometrial cancer|জরায়ুর ক্যান্সার|3|pmb3 discharge2 wtloss1 lowabd1 backpain1 pmb3|hb-2 cr+1|F>35|Speculum পরীক্ষা, VIA/Pap, biopsy।|!||
 breastca|Breast cancer|স্তন ক্যান্সার|2|breastl3 nodes2 wtloss1 bonepain1 breastl3|alp+1|F>30|Triple assessment: পরীক্ষা, imaging, biopsy।|!|183|
 hydro|Hydrocele or hernia|হাইড্রোসিল / হার্নিয়া|3|scrswell3 testis2 scrswell3||M|Transillumination, USG; হঠাৎ ব্যথা হলে জরুরি।|||
 venous|Chronic venous insufficiency / varicose veins|পায়ের শিরার রোগ|3|legulc3 oedema2 pigment1 eveswell3 legulc3||>30|Duplex; compression (আগে ABPI)।||1105|
@@ -1002,7 +1002,7 @@ cvs|Cyclical or functional vomiting|সাইক্লিক্যাল ভম�
 iscol|Ischaemic colitis|ইস্কেমিক কোলাইটিস|1|blooddiar2 rectbleed3 lowabd3 abdpain2 irregpul1|wbc+2|>55|CT, sigmoidoscopy।|!|868|
 chrmes|Chronic mesenteric ischaemia|দীর্ঘমেয়াদি অন্ত্রে রক্ত কম|0|mealpain3 wtloss3 claudic1 smoker1||>50|CT angiogram।||868|
 aip|Autoimmune pancreatitis or IgG4-related disease|অটোইমিউন প্যানক্রিয়াটাইটিস / IgG4|0|jaundice3 wtloss2 parotid2 facepuff1 epigpain1|bil+2 alp+3 glob+2 eos+1 glu+1|M>45|IgG4, CT/MRCP, biopsy।||872|
-endomb|Endometriosis|এন্ডোমেট্রিওসিস|2|dysmen3 lowabd2 infert2 rectbleed1||F<50|USG/MRI, laparoscopy।||875|
+endomb|Endometriosis|এন্ডোমেট্রিওসিস|2|dysmen3 lowabd2 infert2 rectbleed1 backpain2||F<50|USG/MRI, laparoscopy।||875|
 varic|Variceal bleeding|খাদ্যনালীর শিরা ফেটে রক্তবমি|2|haemat3 melaena3 ascites2 spleen2 jaundice1 lowbp2 alcohol1|hb-3 plt-3 inr+2 alb-2||জরুরি endoscopy, terlipressin, রক্ত।|!|897|
 hevh|Hepatitis E or hepatitis D infection|হেপাটাইটিস ই / ডি|2|jaundice3 nausea2 anorexia2 darkurine3 fever1 fatigue2 ruqpain1|alt+3 bil+3 hev+3 inr+1 hbsag+1||Anti-HEV IgM, INR; গর্ভাবস্থায় বিপজ্জনক।||909|
 alchep|Alcoholic hepatitis|অ্যালকোহলজনিত হেপাটাইটিস|1|alcohol3 jaundice3 liverbig2 fever1 ascites1 anorexia1|bil+3 alt+1 inr+2 wbc+2 mcv+2 alb-1||Maddrey স্কোর, সংক্রমণ খোঁজা।|!|914|
@@ -1379,10 +1379,11 @@ viralfev|Viral fever (non-specific)|ভাইরাল জ্বর|5|fever3 mya
 acecough|Dry cough from ACE inhibitor|প্রেসারের ওষুধের (-pril) কারণে কাশি|2|acei3 cough3 coughlong3|||ওষুধটি বদলানোর কথা ভাবুন; কাশি যেতে ৬ মাস পর্যন্ত লাগতে পারে।||527|
 upcough|Upper airway cough (post-nasal drip, sinusitis)|নাক-সাইনাসের কারণে কাশি|4|postnas3 cough3 coughlong2 runny2 nightcough1 sorethr1 headache1|||নাক ও সাইনাস দেখুন; X-ray ভালো থাকলে নাকের চিকিৎসা দিয়ে দেখুন।||528|
 pregn|Pregnancy|গর্ভধারণ|5|amenorr3 nausea3 fatigue2 frequency1 backpain1 bloat1|hb-1|F<47|আগে urine pregnancy test; positive হলে USG ও গর্ভকালীন পরীক্ষা।|||
-menop|Menopause|মেনোপজ (মাসিক স্থায়ী বন্ধ)|4|amenorr3 flushing3 nsweat2 insomnia2 lowmood1 palpit1||F>42|৪৫ বছরের কমে হলে FSH; এক বছর পর আবার রক্ত গেলে pelvic USG ও biopsy।|||
 testtor|Testicular torsion|অণ্ডকোষ পেঁচিয়ে যাওয়া (torsion)|2|testsudd3 testis3 nausea2 scrswell2 lowabd1||M<35|৬ ঘণ্টার মধ্যে অপারেশন লাগে; Doppler-এর জন্য দেরি নয়, এখনই surgeon।|!||
 cspond|Cervical spondylosis or muscular neck pain|ঘাড়ের হাড় বা মাংসপেশির ব্যথা|4|neckpain3 neckarm2 shoulder1 headache1 numb1|||হাত-পা দুর্বল হলে বা ব্যথা হাতে নামলে X-ray ও MRI; নাহলে সাধারণত নিজে সারে।||1030|
 ccboed|Leg swelling from amlodipine-type medicine|প্রেসারের ওষুধে (amlodipine) পা ফোলা|2|ccb3 oedema3 eveswell2|||প্রস্রাব ও কিডনি ভালো থাকলে ওষুধের মাত্রা বা ধরন বদলানোর কথা ভাবুন।||608|
 reacnode|Reactive lymph node (nearby infection)|কাছের সংক্রমণে গ্রন্থি ফোলা|4|nodes3 sorethr2 fever1 toothgum1 boil1||<45|গলা, দাঁত, মাথার ত্বক দেখুন; ৪ সপ্তাহে না কমলে বা ২ সেমির বেশি হলে FNAC।|||
-insom|Insomnia|ঘুম না হওয়া (insomnia)|3|insomnia3 fatigue2 anxiety1|||মন খারাপ, চা-কফি, রাতে মোবাইল ও ওষুধের কথা জিজ্ঞেস করুন।||1159|`};
+insom|Insomnia|ঘুম না হওয়া (insomnia)|3|insomnia3 fatigue2 anxiety1|||মন খারাপ, চা-কফি, রাতে মোবাইল ও ওষুধের কথা জিজ্ঞেস করুন।||1159|
+pdysm|Primary dysmenorrhoea (period pain without disease)|সাধারণ মাসিকের ব্যথা|4|dysmen3 lowabd3 backpain2 nausea2 headache1 fatigue1 diarrhoea1||F<40|সাধারণত ভয়ের নয়; ২৫-এর পর নতুন শুরু হলে, বাড়তে থাকলে বা রক্ত বেশি গেলে pelvic USG।|||
+atrovag|Atrophic vaginitis (after menopause)|মেনোপজের পর যোনিপথ শুকানো|3|pmb3 vulva3 dysuria2 frequency1 discharge1||F>50|ক্যান্সার বাদ দিয়ে তবেই এটা ধরুন।|||`};
 if(typeof module!=="undefined") module.exports=KB;

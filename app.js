@@ -245,6 +245,7 @@ function verdict(still){
   const nv=Object.values(BL.vals), okn=nv.filter(o=>!Blood.state(o,W.sex)).length, fd=Object.values(BL.fnd).some(a=>a.length), calm=!R.top.length&&!R.red.length&&nv.length>=5&&okn/nv.length>=.8;
   out.replaceChildren(el('h2','',R.top.length?(BL.pid?(BL.base&&(nv.length||fd||Object.keys(BL.qual).length)?'রিপোর্ট মিলিয়ে সম্ভাব্য রোগ':'সম্ভাব্য রোগ'):'সম্ভাব্য diagnosis'):S&&!nv.length?'এই উপসর্গে নির্দিষ্ট রোগ মেলেনি':calm?'রোগের কোনো ধরন মেলেনি, প্রায় সব মান স্বাভাবিক':'নির্দিষ্ট কোনো রোগের ধরন মেলেনি'));
   if(R.red.length) out.append(el('div','note r','বিপজ্জনক মান, আজই ব্যবস্থা দরকার: '+R.red.join(', ')+'।'));
+  if(S) Invest.odd(BL.sy,W).forEach(x=>out.append(el('div','note r',x)));
   if(V.bad.length) out.append(el('div','note r',V.bad.join(', ')+'। পরীক্ষার জন্য অপেক্ষা না করে এখনই ব্যবস্থা নিন।'));
   if(W.age<18&&!nv.length) out.append(el('p','hint','রোগীর বয়স ১৮-এর কম। এই হিসাব মূলত বড়দের জন্য, সতর্ক থাকুন।'));
   if(W.age<18&&nv.length) out.append(el('div','note r','রোগীর বয়স ১৮-এর কম। শিশুদের স্বাভাবিক মান আলাদা, এই নিয়মগুলো বড়দের জন্য। ফল ভরসা করবেন না।'));
@@ -274,7 +275,7 @@ function followup(out,R){
 const KEY='ecg-pts', book=()=>{ try{ return JSON.parse(localStorage.getItem(KEY))||[]; }catch{ return []; } }, put=L=>{ try{ localStorage.setItem(KEY,JSON.stringify(L.slice(0,400))); return true; }catch{ return false; } };
 const day=t=>{ const d=new Date(t); return bnd(`${d.getDate()}/${d.getMonth()+1}/${d.getFullYear()}`); }, WHO=w=>`${w.preg?'গর্ভবতী নারী':w.sex==='F'?'নারী':'পুরুষ'}, ${bn(w.age)} বছর`, fname=f=>`${Invest.T[Clinic.FD[f].t].name}: ${Clinic.FD[f].bn}`;
 // history and exposure: "how long" makes no sense for these
-const NOTIME=new Set('famhx famsud smoker alcohol diabhx drughx nsaid acei ccb transf tbcontact flood sexrisk animal datejuice hilltr postpart immob steroiduse clot recinf birth transpl duringtx tick chemo knowca plant battery asplen bitean antibio hospital immsup rawfood samemeal coldexp altitude diving drown headinj twist recmi stressev dust drugabuse afterstom needle icu refeed antipsy poison sting puffer mushr burnx eyechem eyetrau anaesth odface kneckulc hightbp lowbp'.split(' '));
+const NOTIME=new Set([...Clinic.HIST,'dysmen']); // period pain: days per cycle say nothing about how old the problem is
 const SPAN=[['','কতদিন?'],['1','১–৫ দিন'],['2','৬–১৪ দিন'],['3','২–৪ সপ্তাহ'],['4','৪ সপ্তাহের বেশি']];
 function ptbox(){
   const a=$('pt1'), b=$('pt2'); a.replaceChildren(); b.replaceChildren(); a.hidden=!(mode==='pt'||BL.pid); b.hidden=mode!=='pt'; $('step').hidden=mode==='pt'&&!!BL.base;
