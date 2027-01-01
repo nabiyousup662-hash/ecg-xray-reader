@@ -8,7 +8,7 @@ const split=s=>Object.fromEntries((s||'').split(' ').filter(Boolean).map(t=>[t.s
 for(const l of kb.DZ.split('\n')){ const [id,en,bn,pr,s,lab,lim,next,u,pg,b]=l.split('|'); DZ.push({id,en,bn,pr:+pr,s:split(s),l:split(lab),lim,next,urgent:!!u,pg,b:b?b.split(','):[]}); }
 const isUp=(a,b)=>{ for(let x=SY[a];x&&x.up;x=SY[x.up]) if(x.up===b) return true; return false; }, kids={}; for(const s in SY) if(SY[s].up) (kids[SY[s].up]=kids[SY[s].up]||[]).push(s);
 // descriptions so particular that a disease not listing them rarely has them
-const SP=new Set('tearing posichest dermatome rigid nostool stoolease wallpain backload shiftpain suddlow radarm inflback posvert suddpalp testsudd handnight morninghead bandhead aura hungerpain woolsput pinkfroth epigback ricewater retch thunder calfpain temphead rashbutter barkc deepwound targetr redall floaters distort transvis cyclvom'.split(' '));
+const SP=new Set('tearing posichest dermatome rigid nostool stoolease wallpain backload shiftpain suddlow radarm inflback posvert suddpalp testsudd handnight morninghead bandhead aura hungerpain woolsput pinkfroth epigback ricewater retch thunder calfpain temphead rashbutter barkc deepwound targetr redall floaters distort transvis cyclvom snakeb'.split(' '));
 // chance of symptom s in disease d; 0 = the book text does not list it
 function raw(d,s){ let v=d.s[s]?P[d.s[s]]:0; for(const k of kids[s]||[]) v=Math.max(v,raw(d,k)); if(!v&&SY[s].up){ const u=d.s[SY[s].up]; if(u) v=P[u]*(SP.has(s)?.04:.22); } return v; }
 const wt=d=>Math.exp(.8*d.pr), W=DZ.reduce((a,d)=>a+wt(d),0), bg={}; for(const s in SY) bg[s]=Math.min(.14,Math.max(.006,DZ.reduce((a,d)=>a+wt(d)*raw(d,s),0)/W*.45));
@@ -41,7 +41,7 @@ function time(id,es,w){ if(!w.dur) return span(id,w.span); const a=es.map(s=>lon
 const TELL=new Set('fever cough sputum dyspnoea wheeze chestpain diarrhoea nausea jaundice dysuria loinpain headache sorethr runny rash seizure weakside jointpain abdpain epigpain ruqpain rlqpain haemat melaena haemopt oedema dysphag constip fatigue pallor wtloss anxiety cellul rectbleed vertigo neckswell itch'.split(' '));
 // these cannot be without their cause
 // history and exposure: not complaints that need an explanation of their own
-const HIST=new Set('famhx famsud smoker alcohol diabhx drughx nsaid acei ccb transf tbcontact flood sexrisk animal datejuice hilltr postpart immob steroiduse clot recinf birth transpl duringtx tick chemo knowca plant battery asplen bitean antibio hospital immsup rawfood samemeal coldexp altitude diving drown headinj twist recmi stressev dust drugabuse afterstom needle icu refeed antipsy poison sting puffer mushr burnx eyechem eyetrau anaesth odface kneckulc hightbp lowbp'.split(' '));
+const HIST=new Set('famhx famsud smoker alcohol diabhx drughx nsaid acei ccb transf tbcontact flood sexrisk animal datejuice hilltr postpart immob steroiduse clot recinf birth transpl duringtx tick chemo knowca plant battery asplen bitean antibio hospital immsup rawfood samemeal coldexp altitude diving drown headinj twist recmi snakeb stressev dust drugabuse afterstom needle icu refeed antipsy poison sting puffer mushr burnx eyechem eyetrau anaesth odface kneckulc hightbp lowbp'.split(' '));
 const NEED={pdysm:'dysmen',acecough:'acei',dressl:'recmi',stimul:'drugabuse',ccboed:'ccb',methan:'poison',dress:'drughx antibio',drownx:'drown',fishpo:'puffer',tetrod:'puffer',scorp:'sting',corros:'poison mouthburn',nsf:'oliguria oedema swellall',opsi:'asplen',headx:'headinj falls',strumo:'bleedpreg pmb'}, SOFT={miscar:'bleedpreg',stone:'loinpain abdpain',pyelo:'fever loinpain',nephritic:'oedema facepuff hightbp oliguria swellall',cellulit:'cellul fever',benzop:'poison',hepenc:'jaundice ascites alcohol',cannab:'drugabuse',datura:'plant poison bigpup',anthrax:'animal',cordcomp:'legweak numb incont suddret unsteady',hydro:'scrswell',pneum:'fever dyspnoea pleurit sputum haemopt',scrub:'eschar hilltr headache myalgia',piles:'rectbleed analpain analitch'};
 // strong single clues: a symptom or test that nearly proves the disease when present
 const HARD={ns1:['dengue'],dengm:['dengue'],mp:['malaria'],hiv:['hivinf','pcp']};
@@ -55,6 +55,7 @@ function rank(sel,no,vals,qual,who,fnd={}){
     if(d.id==='gynae') z-=who.age>=56?2.5:who.age<20?1.2:0; // fibroids settle after menopause and are rare in the teens
     if(d.id==='pdysm'&&who.age>25) z-=.7;
     if(d.id==='cervca'&&who.age>=50&&S.includes('pmb')) z+=1;
+    if(d.id==='snake') z+=S.includes('snakeb')?9:-.9; // a told snake bite comes first; an unnoticed krait bite stays possible
     const fa=l=>l.split(' ').some(x=>S.some(s=>s===x||isUp(s,x))); if(NEED[d.id]&&!fa(NEED[d.id])) z-=2; if(SOFT[d.id]&&!fa(SOFT[d.id])) z-=.9;
     if(S.length&&(who.dur||who.span!==undefined)) z+=Math.max(-1,lg(.72)*Object.keys(d.s).filter(s=>d.s[s]===3&&TELL.has(s)&&!S.includes(s)&&!S.some(t=>isUp(t,s))&&!N.includes(s)).length);
     for(const s of N){ const p=Math.min(.92,ps(d,s)); z+=lg(1-p)-lg(1-bg[s]); }
@@ -79,7 +80,7 @@ const near=(a,b)=>a.d.b.some(x=>b.d.b.includes(x));
 // final list: at most three. A disease the blood alone proves is never pushed out by symptoms.
 function diagnose(sel,no,vals,qual,who,skip=[],fnd={}){
   if(who.sex==='F'&&!who.preg&&sel.some(x=>x==='bleedpreg'||x==='pregrash')) who={...who,preg:true};
-  const R=rank(sel,no,vals,qual,who,fnd); R.who=who; R.all=fold(R.all); const pm={}; for(const o of R.all){ pm[o.id]=o.p; for(const x of o.sub||[]) pm[x.id]=o.p; } for(const c in UMB) if(pm[c]&&!pm[UMB[c]]) pm[UMB[c]]=pm[c]; const A=R.all, {B}=R, need=R.S.length>=3?2:1, fits=o=>o.wh>=.05||o.bp>=.6||o.ef.some(f=>FD[f].d[o.id]===3), good=A.filter(o=>fits(o)&&(o.es.length>=Math.min(need,R.S.length)||o.bp>=.6&&o.es.length||o.ef.some(f=>FD[f].d[o.id]===3)));
+  const R=rank(sel,no,vals,qual,who,fnd); R.who=who; R.all=fold(R.all); const pm={}; for(const o of R.all){ pm[o.id]=o.p; for(const x of o.sub||[]) pm[x.id]=o.p; } for(const c in UMB) if(pm[c]&&!pm[UMB[c]]) pm[UMB[c]]=pm[c]; const A=R.all, {B}=R, need=R.S.length>=3?2:1, fits=o=>o.wh>=.05||o.bp>=.6||o.ef.some(f=>FD[f].d[o.id]===3), good=A.filter(o=>fits(o)&&(o.id==='snake'&&R.S.includes('snakeb')||o.es.length>=Math.min(need,R.S.length)||o.bp>=.6&&o.es.length||o.ef.some(f=>FD[f].d[o.id]===3)));
   let top=[]; for(const o of good){ if(top.length>=3) break; if(top.length&&o.p<Math.max(.03,top[0].p*.06)) break; if(top.some(t=>near(t,o)&&t.el.join()===o.el.join()&&t.d.b[0]===o.d.b[0])) continue; top.push(o); }
   if(!top.length){ const c=A.find(o=>fits(o)&&o.es.length); if(c) top=[c]; }
   // a complaint that none of them explains gets its own best explanation: two problems can exist together
