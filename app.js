@@ -99,7 +99,7 @@ const say=(t,red)=>ro().replaceChildren(el('div','note'+(red?' r':''),t));
 async function file(f){ if(!f) return; const u=URL.createObjectURL(f); try{await load(u);}catch{say('ছবিটি খোলা গেল না। JPG বা PNG ছবি দিয়ে আবার চেষ্টা করুন।',1);} URL.revokeObjectURL(u); }
 
 // ---- results ----
-function finding(tag,info,p,strong,note){ const f=el(tag,'f'), t=el('div','t'); t.append(el('span','n',info[0]),el('span','',strong?'সম্ভাবনা বেশি':'সন্দেহ')); const b=el('div','bar'), i=el('i'); i.style.width=Math.round(p*100)+'%'; b.append(i); f.append(t,el('small','',info[1]),b,el('small','',note||info[2])); return f; }
+function finding(tag,info,p,strong,note){ const f=el(tag,'f'), t=el('div','t'); t.append(el('span','n',two(info[1],info[0])),el('span','',strong?'সম্ভাবনা বেশি':'সন্দেহ')); const b=el('div','bar'), i=el('i'); i.style.width=Math.round(p*100)+'%'; b.append(i); f.append(t,b,el('small','',note||info[2])); return f; }
 // score on a common scale: 0.5 = suspicion threshold, 0.8 = strong threshold
 const scale=(p,[lo,hi])=>p<lo?.5*p/lo:p<hi?.5+.3*(p-lo)/(hi-lo):.8+.2*(p-hi)/(1-hi+1e-6);
 // a name in both languages on one line
@@ -122,8 +122,8 @@ async function runECG(my){
   hit=joinMI(hit); const all=hit.length; hit=top3(hit,n=>ECG[n][3]); const strong=hit.filter(h=>h[1]>=.8), weak=hit.filter(h=>h[1]<.8);
   const bad=!r.gridOk||r.quality<.85||m.beats.length<3;
   out.replaceChildren();
-  const head=strong.length?ECG[strong[0][0]][0]+(strong.length>1?` ও আরও ${bn(strong.length-1)}টি`:''):weak.length?'নিশ্চিত কিছু নয়, সন্দেহ আছে':norm>=.5?'বড় কোনো অস্বাভাবিকতা ধরা পড়েনি':'পরিষ্কার সিদ্ধান্ত দেওয়া যাচ্ছে না';
-  out.append(el('h2','',head)); if(strong.length) out.append(el('p','hint',ECG[strong[0][0]][1]));
+  const head=strong.length?two(ECG[strong[0][0]][1],ECG[strong[0][0]][0])+(strong.length>1?` ও আরও ${bn(strong.length-1)}টি`:''):weak.length?'নিশ্চিত কিছু নয়, সন্দেহ আছে':norm>=.5?'বড় কোনো অস্বাভাবিকতা ধরা পড়েনি':'পরিষ্কার সিদ্ধান্ত দেওয়া যাচ্ছে না';
+  out.append(el('h2','',head));
   if(bad) out.append(el('div','note r','ছবিটি ভালোভাবে পড়া যায়নি, তাই এই ফল ভরসা করবেন না। চার কোণ ও লিড সাজানো ঠিক করে, বা সোজা করে নতুন ছবি তুলে আবার দিন।'));
   if(strong.concat(weak).some(h=>ECG[h[0]][3])) out.append(el('div','note r','বুকে ব্যথা, শ্বাসকষ্ট, ঘাম বা অজ্ঞান হওয়ার লক্ষণ থাকলে এখনই হাসপাতালে যান।'));
   const ax=m.axis===null?'–':bn(m.axis)+'°', axn=m.axis===null?'এক্সিস':m.axis<-30?'এক্সিস, বাঁয়ে সরা':m.axis>90?'এক্সিস, ডানে সরা':'এক্সিস, স্বাভাবিক';
@@ -148,7 +148,7 @@ async function runCXR(my){
   const P=[...o.logit.data].map(sig), cam=o.cam.data, nm=cfg.cxr.labels, miss=[], out=$('out'); let hit=[]; out.replaceChildren();
   Object.keys(CXR).forEach(k=>{ let i=nm.indexOf(k); let c=scale(P[i],cfg.cxr.thr[k]); if(k==='Nodule'){const j=nm.indexOf('Mass'),d=scale(P[j],cfg.cxr.thr.Mass); if(d>c){c=d;i=j;}} (c>=.5?hit:miss).push([k,c,i]); });
   const all=hit.length; hit=top3(hit,()=>0); const strong=hit.filter(h=>h[1]>=.8);
-  out.append(el('h2','',strong.length?CXR[strong[0][0]][0]+(strong.length>1?` ও আরও ${bn(strong.length-1)}টি`:''):hit.length?'নিশ্চিত কিছু নয়, সন্দেহ আছে':'বড় কোনো অস্বাভাবিকতা ধরা পড়েনি')); if(strong.length) out.append(el('p','hint',CXR[strong[0][0]][1]));
+  out.append(el('h2','',strong.length?two(CXR[strong[0][0]][1],CXR[strong[0][0]][0])+(strong.length>1?` ও আরও ${bn(strong.length-1)}টি`:''):hit.length?'নিশ্চিত কিছু নয়, সন্দেহ আছে':'বড় কোনো অস্বাভাবিকতা ধরা পড়েনি'));
   if(sat>30) out.append(el('div','note r','এটি বুকের এক্স-রে বলে মনে হচ্ছে না, বা ছবিতে রঙ বেশি। ফল ভরসা করবেন না।'));
   const c=el('canvas'); c.width=c.height=side; c.style.cssText='width:100%;max-width:460px;border-radius:8px;display:block'; const g=c.getContext('2d');
   const draw=i=>{ const im=g.createImageData(side,side); let mx=1e-6; if(i>=0) for(let k=0;k<49;k++) mx=Math.max(mx,cam[i*49+k]);
@@ -187,11 +187,11 @@ function drop(p){ if($('go').disabled) return; const i=BL.pages.indexOf(p), wasR
 function symbox(){
   const box=$('sym'); box.hidden=!withSy(); box.replaceChildren(); if(!withSy()) return;
   const l=el('label','sl',mode==='pt'?'রোগী কী সমস্যা বলছেন? (৩–৪টি দিলে ফল ভালো হয়)':'রোগীর উপসর্গ (৩–৪টি দিলে ফল ভালো হয়)'), i=el('input'), ls=el('div','sug'), ch=el('div','srs'), no=el('p','hint'); i.id='symi'; l.htmlFor='symi'; i.type='text'; i.autocomplete='off'; i.setAttribute('autocorrect','off'); i.setAttribute('autocapitalize','off'); i.spellcheck=false; i.enterKeyHint='done'; i.placeholder='যেমন: fever, জ্বর বা jor'; i.setAttribute('role','combobox'); i.setAttribute('aria-autocomplete','list'); i.setAttribute('aria-expanded','false'); i.setAttribute('aria-controls','sugl'); ls.id='sugl'; ls.setAttribute('role','listbox'); ls.setAttribute('aria-label','উপসর্গের তালিকা'); no.setAttribute('role','status'); let at=0, cur=[];
-  const chips=()=>{ ch.replaceChildren(...BL.sy.map(s=>{ const r=el('div','sr'), nm=Clinic.SY[s].bn, b=el('button','rm'); const sp=el('span','',Clinic.SY[s].en); sp.append(el('small','en',nm)); r.append(sp); b.append(el('span','','×')); b.setAttribute('aria-label',nm+' বাদ দিন'); b.onclick=()=>{BL.sy=BL.sy.filter(x=>x!==s);delete BL.dur[s];chips();fresh2();};
+  const chips=()=>{ ch.replaceChildren(...BL.sy.map(s=>{ const r=el('div','sr'), nm=Clinic.SY[s].bn, b=el('button','rm'); r.append(el('span','',syn(s))); b.append(el('span','','×')); b.setAttribute('aria-label',nm+' বাদ দিন'); b.onclick=()=>{BL.sy=BL.sy.filter(x=>x!==s);delete BL.dur[s];chips();fresh2();};
     if(!NOTIME.has(s)){ const q=el('select'), min=s==='diarlong'?4:/^(feverlong|coughlong)$/.test(s)?3:0; if(min&&!BL.dur[s]) BL.dur[s]=min; q.setAttribute('aria-label',nm+' কতদিন ধরে'); SPAN.filter(x=>min?+x[0]>=min:1).forEach(([v,x])=>{ const o=el('option','',x); o.value=v; q.append(o); }); q.value=BL.dur[s]||''; q.className=BL.dur[s]?'':'un0'; q.onchange=()=>{ if(q.value) BL.dur[s]=+q.value; else delete BL.dur[s]; q.className=q.value?'':'un0'; if(BL.on==='v'){ gather(); verdict(1); } }; r.append(q); } r.append(b); return r; })); ch.hidden=!BL.sy.length; };
   const close=()=>{ ls.replaceChildren(); cur=[]; at=0; i.setAttribute('aria-expanded','false'); i.removeAttribute('aria-activedescendant'); }, take=s=>{ BL.sy.push(s.id); BL.no=BL.no.filter(x=>x!==s.id); i.value=''; no.textContent=''; close(); chips(); i.focus(); fresh2(); };
   const mark=()=>{ [...ls.children].forEach((b,n)=>b.setAttribute('aria-selected',n===at)); if(cur[at]) i.setAttribute('aria-activedescendant','sg'+at); };
-  const show2=()=>{ close(); const q=i.value.trim(); no.textContent=''; if(!q) return; cur=Clinic.find(q,BL.sy).slice(0,6); if(!cur.length){ no.textContent='তালিকায় পাওয়া যায়নি। অন্য শব্দে বা ইংরেজিতে লিখে দেখুন।'; return; } cur.forEach((s,n)=>{ const b=el('button'); b.type='button'; b.id='sg'+n; b.tabIndex=-1; b.setAttribute('role','option'); b.append(el('span','',s.en),el('small','',s.bn)); b.onpointerdown=e=>e.preventDefault(); b.onclick=()=>take(s); ls.append(b); }); i.setAttribute('aria-expanded','true'); mark(); };
+  const show2=()=>{ close(); const q=i.value.trim(); no.textContent=''; if(!q) return; cur=Clinic.find(q,BL.sy).slice(0,6); if(!cur.length){ no.textContent='তালিকায় পাওয়া যায়নি। অন্য শব্দে বা ইংরেজিতে লিখে দেখুন।'; return; } cur.forEach((s,n)=>{ const b=el('button'); b.type='button'; b.id='sg'+n; b.tabIndex=-1; b.setAttribute('role','option'); b.append(el('span','',two(s.bn,s.en))); b.onpointerdown=e=>e.preventDefault(); b.onclick=()=>take(s); ls.append(b); }); i.setAttribute('aria-expanded','true'); mark(); };
   i.oninput=show2; i.onkeydown=e=>{ if(e.isComposing) return; if(e.key==='Enter'){ e.preventDefault(); if(cur[at]) take(cur[at]); } else if(e.key==='ArrowDown'&&cur.length){ e.preventDefault(); at=(at+1)%cur.length; mark(); } else if(e.key==='ArrowUp'&&cur.length){ e.preventDefault(); at=(at+cur.length-1)%cur.length; mark(); } else if(e.key==='Escape') close(); else if(e.key==='Backspace'&&!i.value&&BL.sy.length){ delete BL.dur[BL.sy.pop()]; chips(); fresh2(); } }; i.onblur=()=>setTimeout(close,150); i.onfocus=()=>{ if(i.value) show2(); if(innerWidth<=820) setTimeout(()=>l.scrollIntoView({block:'start'}),250); };
   box.append(l,i,ls,no,ch); chips();
 }
@@ -278,7 +278,7 @@ function followup(out,R){
   const q=R.ask.sy, lab=R.ask.lab; if(!q.length&&(!lab.length||BL.pid)||BL.ask>=2) return;
   const d=el('div','ask'); d.append(el('h3','','আরেকটু তথ্য দিলে ফল নির্দিষ্ট হবে'));
   if(q.length){ const a={}; d.append(el('p','hint','রোগীর কি এগুলো আছে?')); const b=el('button','b','আবার মেলান'); b.disabled=true;
-    q.forEach(s=>{ const r=el('div','q'), t=el('span','',Clinic.SY[s].en), g=el('div','yn'); t.append(el('small','en',Clinic.SY[s].bn)); g.setAttribute('role','group'); g.setAttribute('aria-label',Clinic.SY[s].bn); [['1','আছে'],['0','নেই'],['','জানি না']].forEach(([v,x])=>{ const k=el('button','',x); k.setAttribute('aria-pressed','false'); k.onclick=()=>{ a[s]=v; [...g.children].forEach(z=>z.setAttribute('aria-pressed',z===k)); b.disabled=false; }; g.append(k); }); r.append(t,g); d.append(r); });
+    q.forEach(s=>{ const r=el('div','q'), t=el('span','',syn(s)), g=el('div','yn'); g.setAttribute('role','group'); g.setAttribute('aria-label',Clinic.SY[s].bn); [['1','আছে'],['0','নেই'],['','জানি না']].forEach(([v,x])=>{ const k=el('button','',x); k.setAttribute('aria-pressed','false'); k.onclick=()=>{ a[s]=v; [...g.children].forEach(z=>z.setAttribute('aria-pressed',z===k)); b.disabled=false; }; g.append(k); }); r.append(t,g); d.append(r); });
     b.onclick=()=>{ const n=BL.ask+1; for(const s of q){ if(a[s]==='1') BL.sy.push(s); else if(a[s]==='0') BL.no.push(s); else BL.skip.push(s); } symbox(); BL.ask=n; verdict(); }; d.append(el('div','row')); d.lastChild.append(b); }
   if(lab.length&&!BL.pid){ d.append(el('p','','এই পরীক্ষার রিপোর্ট থাকলে যোগ করুন: '+lab.join(', ')+'।')); }
   out.append(d);
@@ -400,7 +400,7 @@ async function acc(){ // accuracy table, straight from the test results
   const out=$('out'), my=job; if(mode==='pt'){ ptlist(); how(); return; } try{ if(!cfg) cfg=await (await fetch('config.json')).json(); }catch{return;} if(my!==job||src||BL.on) return;
   const a=cfg[mode].acc, d=el('div'); d.append(el('h2','','কতটা নির্ভুল?'),el('p','hint',mode==='ecg'?cfg.ecg.about:cfg.cxr.about));
   const s=el('div','scroll'), t=el('table'), h=el('tr'); ['ফল','রোগ থাকলে ধরে','না থাকলে ঠিক বলে'].forEach(x=>h.append(el('th','',x))); t.append(h);
-  a.forEach(r=>{const q=el('tr'); const n=(mode==='ecg'?ECG:CXR)[r[0]], c=el('td','',n[0]); c.append(el('small','en',n[1])); q.append(c,el('td','',pc(r[1])),el('td','',pc(r[2]))); t.append(q);}); s.append(t); d.append(s); out.replaceChildren(d);
+  a.forEach(r=>{const q=el('tr'); const n=(mode==='ecg'?ECG:CXR)[r[0]], c=el('td','',two(n[1],n[0])); q.append(c,el('td','',pc(r[1])),el('td','',pc(r[2]))); t.append(q);}); s.append(t); d.append(s); out.replaceChildren(d);
 }
 const got=fs=>bm()?addPages(fs):file(fs[0]); $('file').onchange=e=>got(e.target.files); $('new').onclick=()=>tab(mode); $('go').onclick=go;
 $('demo').onclick=async()=>{ if(bm()){ src=null; job++; check(); if(innerWidth<=820) ro().scrollIntoView({block:'start'}); return; } try{ if(!cfg) cfg=await (await fetch('config.json')).json(); const d=cfg.demo[mode]; if(d.lay) $('lay').value=d.lay; $('spd').value='25'; $('gain').value='10'; await load(d.file,d.quad); go(); }catch{say('নমুনা ছবি আনা গেল না।',1);} };
