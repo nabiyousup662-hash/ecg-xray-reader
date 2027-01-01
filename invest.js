@@ -21,21 +21,26 @@ function vital(v,who){ const sy=[], bad=[], adult=!(who.age<13);
 // how long the symptoms of one family (fever, cough...) have lasted; the longest counts
 const w4=x=>typeof x==='object'?{dur:x}:{span:x}, fam=(sel,x,s)=>Math.max(0,...sel.filter(a=>has([a],s)).map(a=>C.long(w4(x),a)));
 // complaints that do not fit the age or sex: tell the doctor, and after menopause read period trouble as bleeding
-const PER='dysmen menorr'.split(' '), FEM='dysmen menorr pmb amenorr bleedpreg postpart pregrash hirsut vlump'.split(' '), MAL='testis testsudd scrswell gynaeco'.split(' ');
+const PER=['dysmen','menorr'];
 const late=(sel,who)=>who.sex==='F'&&who.age>=56?[...new Set(sel.flatMap(x=>x==='dysmen'?['pmb','lowabd']:x==='menorr'?['pmb']:x==='amenorr'?[]:[x]))]:[...sel];
-function odd(sel,who){ const r=[], nm=a=>a.map(x=>C.SY[x].bn).join(', '), f=sel.filter(x=>FEM.includes(x)), m=sel.filter(x=>MAL.includes(x));
+function odd(sel,who){ const r=[], nm=a=>a.map(x=>C.SY[x].bn).join(', '), on=k=>sel.filter(x=>C.ONLY[k].has(x)), f=on('F'), m=on('M'), a=who.age;
   if(who.sex==='M'&&f.length) r.push(`রোগী পুরুষ, কিন্তু সমস্যা "${nm(f)}"। রোগীর ঘরটি ঠিক আছে কি না দেখুন।`);
   if(who.sex==='F'&&m.length) r.push(`রোগী নারী, কিন্তু সমস্যা "${nm(m)}"। রোগীর ঘরটি ঠিক আছে কি না দেখুন।`);
-  const p=sel.filter(x=>PER.includes(x)); if(who.sex==='F'&&who.age>=56&&p.length) r.push('এই বয়সে মাসিক থাকার কথা নয়। বয়স ঠিক আছে কি না দেখুন। ঠিক থাকলে এটি মেনোপজের পরের রক্তপাত: জরায়ুর ক্যান্সার আগে বাদ দিতে হবে।');
-  if(who.sex==='F'&&who.age<9&&f.length) r.push(`এত কম বয়সে "${nm(f)}" স্বাভাবিক নয়। বয়স ঠিক আছে কি না দেখুন।`);
+  if(who.preg&&(a<11||a>=56)) r.push('এই বয়সে গর্ভধারণ স্বাভাবিক নয়। বয়স ঠিক আছে কি না দেখুন।');
+  if(who.sex==='F'&&a>=56){ if(sel.some(x=>PER.includes(x))) r.push('এই বয়সে মাসিক থাকার কথা নয়। বয়স ঠিক আছে কি না দেখুন। ঠিক থাকলে এটি মেনোপজের পরের রক্তপাত: জরায়ুর ক্যান্সার আগে বাদ দিতে হবে।'); if(sel.includes('amenorr')) r.push('এই বয়সে মাসিক বন্ধ থাকা স্বাভাবিক, তাই এটি হিসাবে ধরা হয়নি।'); }
+  const rest=sel.filter(x=>!C.fitSy(x,{...who,sex:undefined})&&!(who.sex==='F'&&a>=56&&(PER.includes(x)||x==='amenorr'))&&!(who.sex==='M'&&f.includes(x)));
+  if(rest.length) r.push(`এই রোগীর বয়স বা অবস্থার সাথে "${nm(rest)}" সাধারণত মেলে না। তথ্যটা আবার দেখুন।`);
   return r; }
+// a test that cannot or should not be done for this patient
+const allow=(t,w)=>!(w.sex==='M'&&(T[t].w||t==='usobs'||t==='pap'||t==='upreg')||w.sex==='F'&&(t==='psa'||t==='usscr')||t==='psa'&&w.age<40||t==='pap'&&(w.age<21)||t==='upreg'&&(w.preg||w.age<11||w.age>55)||t==='bhcg'&&w.sex==='F'&&(w.age<11||w.age>55)||t==='usobs'&&!(w.preg||w.age>11&&w.age<=55)||t==='semen'&&w.age<16||(t==='spiro'||t==='pef')&&w.age<6||(t==='mmse'||t==='phq'||t==='ett')&&w.age<12||t==='lipid'&&w.age<10);
+const label=(t,w)=>t==='uskub'&&w.sex==='F'?'USG of KUB, PVR':T[t].name;
 // symptoms as typed + how long + vital signs -> what the ranking uses. span: one number for all, or {symptom: n}; 1 = up to 5 days, 2 = 6-14 days, 3 = 2-4 weeks, 4 = longer
 function full(sel,span,v,who){ const s=late(sel,who), add=x=>{ if(!has(s,x)) s.push(x); }; vital(v||{},who).sy.forEach(add); for(const [x,y,n] of [['fever','feverlong',3],['cough','coughlong',3],['diarrhoea','diarlong',4]]) if(fam(sel,span||0,x)>=n) add(y); if((typeof span==='number')&&span>=3&&has(s,'fever')) add('feverlong'); return s; }
 // does a complaint rule apply: s<3 how long, a>55 age, +x,y with any of these, -x,y with none
 const fits=(c,sel,who,sp)=>c.every(t=>{ if(t[0]==='+'||t[0]==='-') return t.slice(1).split(',').some(x=>has(sel,x))===(t[0]==='+'); const v=t[0]==='s'?sp||0:who.age, n=+t.slice(2); if(t[0]==='s'&&!v) return t==='s=0'||t==='s<3'; return t[1]==='<'?v<n:t[1]==='>'?v>n:v===n; });
 // the list: weight of each test over the shown diseases and the complaint itself; few and cheap first
 function plan(sel,top,who,o={}){
-  const S={}, put=(t,v,k,why)=>{ if(!T[t]||T[t].w&&(who.sex==='M')) return; if(t==='upreg'&&(who.preg||who.age<12||who.age>50)) return; if(t==='pap'&&(who.age<30)) return; const x=S[t]=S[t]||{t,v:0,now:0,main:0,why:[]}; x.v+=v; if(k===2) x.now=Math.max(x.now,v); if(k) x.main+=v; if(why&&!x.why.some(y=>y.bn===why.bn)) x.why.push(why); };
+  const S={}, put=(t,v,k,why)=>{ if(!T[t]||!allow(t,who)) return; const x=S[t]=S[t]||{t,v:0,now:0,main:0,why:[]}; x.v+=v; if(k===2) x.now=Math.max(x.now,v); if(k) x.main+=v; if(why&&!x.why.some(y=>y.bn===why.bn)) x.why.push(why); };
   const list=top.flatMap(d=>[d,...(d.sub||[]).map(s=>({...s,p:d.p*.5}))]).filter(d=>D[d.id]), mx=Math.max(.01,...list.map(d=>d.p));
   for(const d of list){ const r=d.p/mx, w=Math.max(d.urgent?.5:.2,r)*Math.min(1,.55+mx); // a costly test waits unless its disease is a leading one
     for(const x of D[d.id]){ const k=T[x.t].cost>=3&&r<.5?0:x.k; put(x.t,w*[.3,1,1.15][k],k,{bn:d.bn,en:d.en}); } }
@@ -50,10 +55,10 @@ function plan(sel,top,who,o={}){
   const A=Object.values(S).map(x=>({...x,s:x.v/(1+.18*(T[x.t].cost-1))*(x.now>=.6?1.4:1)})).sort((a,b)=>b.s-a.s), out={now:[],first:[],later:[]}, B=A.filter(x=>T[x.t].bed);
   out.bed=B.filter(x=>x.main>=.3).slice(0,4);
   let c=0; for(const x of A){ if(T[x.t].bed) continue; if(x.main>=.42&&c<6&&!(T[x.t].cost>=3&&x.now<.75&&x.main<.8&&!x.f)){ out[x.now>=.6?'now':'first'].push(x); c++; } else if(x.v>=.12&&out.later.length<5) out.later.push(x); }
-  for(const k in out) out[k]=out[k].map(x=>({...T[x.t],why:x.why.slice(0,3)}));
+  for(const k in out) out[k]=out[k].map(x=>({...T[x.t],name:label(x.t,who),why:x.why.slice(0,3)}));
   return out; }
 // how each of the first-visit diseases moved
 function compare(before,pm){ const r=[]; for(const d of before){ const a=d.p, b=pm[d.id]||0; r.push({...d,now:b,dir:b>=Math.min(.95,a*1.25)&&b-a>.04?1:b<=a*.7&&a-b>.03?-1:0}); } return r; }
-return {odd,T,F,D,P,plan,vital,full,done,compare,has};
+return {odd,allow,label,T,F,D,P,plan,vital,full,done,compare,has};
 })();
 if(typeof module!=='undefined') module.exports=Invest;

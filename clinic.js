@@ -20,11 +20,17 @@ function labs(vals,qual,who){ const o={};
   for(const g in G){ const h=G[g].filter(k=>vals[k]&&!vals[k].why); if(!h.length) continue; let st=0,key=h[0],big=0; for(const k of h){ const s=BL.state(vals[k],who.sex); if(s&&!st){st=s;key=k;} }
     if(st){ const [lo,hi]=BL.limits(vals[key],who.sex), v=vals[key].v, r=st>0?v/hi:lo/v; big=r>1.03?r>1.1?1:.7:.35; if(g==='hb'&&st>0) big=Math.min(1,big); } o[g]={st,key,big}; }
   for(const q in QL) if(qual[q]) o[q]={st:qual[q].pos?1:0,key:q,big:1,q:1}; return o; }
-const okWho=(d,w)=>{ let m=1, l=d.lim||''; if(!l) return d.pr>=0&&w.age>110?0:1; if(l[0]==='P') return w.preg?6:0; if(/^[MF]/.test(l)){ if(w.sex&&w.sex!==l[0]) return 0; l=l.slice(1); } const a=l.match(/([<>])(\d+)/); if(a&&w.age!==undefined){ const n=+a[2], out=a[1]==='>'?n-w.age:w.age-n; if(out>0) m=Math.max(.03,Math.exp(-out/9)); } return m; };
+// who gets it. lim: M F P = only men, women, pregnant; m f = mostly, the other sex less often; <40 >12 = usual ages, fading outside them and nearly nil far outside
+const NP=new Set('menop povf pcos pregn pdysm pmsx asherm atrovag ovhyper'.split(' '));
+const okWho=(d,w)=>{ if(w.age>110) return 0; const l=d.lim||'', c=l[0]; let m=1; if(w.preg&&NP.has(d.id)) return 0; if(c==='P') m=w.preg?6:0; else if(c==='M'||c==='F'){ if(w.sex&&w.sex!==c) return 0; } else if((c==='m'||c==='f')&&w.sex&&w.sex!==c.toUpperCase()) m=.3;
+  if(w.age!==undefined) for(const a of l.matchAll(/([<>])(\d+)/g)){ const n=+a[2], up=a[1]==='>', out=up?n-w.age:w.age-n; if(out>0) m*=up&&w.age<n/3||!up&&w.age>=18&&w.age>n*2.5?.001:Math.max(.01,Math.exp(-out/(n<=20?up?1.5:5:up?7:9))); } return m; };
 // results of scans and other tests the doctor ticks: a finding supports some diseases, a normal report speaks against those it should have shown
 const KI=typeof KBI!=='undefined'?KBI:require('./kbi.js'), FD={}, FT={}; for(const l of KI.F.split('\n')){ const [t,id,en,bn,d]=l.split('|'); FD[id]={t,en,bn,d:split(d)}; const m=FT[t]=FT[t]||{}; for(const k in FD[id].d) m[k]=Math.max(m[k]||0,FD[id].d[k]); }
 const FP=[.04,.3,.55,.85];
 function seen(d,fnd){ let z=0; const ef=[]; for(const t in fnd){ const f=fnd[t]; if(!FT[t]||!f.length) continue; if(f.includes('ok')){ const w=FT[t][d.id]; if(w) z+=lg(1-[0,.2,.45,.8][w]); continue; } for(const id of f){ const w=FD[id]&&FD[id].d[d.id]; z+=lg(FP[w||0]/.12); if(w) ef.push(id); } } return {z,ef}; }
+// complaints only one sex, or only children, can have
+const ONLY={F:new Set('dysmen menorr pmb amenorr bleedpreg postpart pregrash hirsut vlump kneckulc'.split(' ')),M:new Set('testis testsudd scrswell gynaeco'.split(' ')),C:new Set('bedwet barkc whitepup delay social hyperact defiant'.split(' '))};
+const fitSy=(s,w)=>!(w.sex==='M'&&ONLY.F.has(s)||w.sex==='F'&&ONLY.M.has(s)||w.age>=18&&ONLY.C.has(s)||w.age>=56&&/^(dysmen|menorr|amenorr|bleedpreg|postpart|pregrash|infert)$/.test(s)||w.age<10&&/^(dysmen|menorr|pmb|amenorr|bleedpreg|postpart|pregrash|infert|kneckulc|libido|smoker|alcohol|sexrisk|claudic|exchest)$/.test(s)||w.age<40&&s==='temphead'||w.preg&&/^(amenorr|dysmen|menorr|infert)$/.test(s));
 // how long: who.dur {symptom: n} or one who.span for all. 1 = up to 5 days, 2 = 6-14 days, 3 = 2-4 weeks, 4 = longer, 0 = not told
 const long=(w,s)=>{ if(!w.dur) return w.span||0; for(let u=s;u;u=SY[u]&&SY[u].up) if(w.dur[u]) return w.dur[u]; return 0; };
 const SHORT=new Set('testtor ali ischbow mallory viralfev perfor perit ovcyst ectpreg dengue chikv malaria flu covid gastroent noro fpois cholera shigella campy append cholecys pneum atyp bronchitis hep hevh uti pyelo strepth mi pancr measles chickenp im conjx sepsis bactmen viralmen jev sah stroke dka hypovol viralarth septic pneumoth anaph scrub lepto croup mumps otitis'.split(' ')), LONG=new Set('menop venous insom still tbm lungabs leuk militb effusion upcough acecough ibs fibro ra oa osteop cirr masld chronhep ckd dkd copd tb eptb abdtb crc gastca oesca lungca ida hookw thal thaltrait dement park neurop hypothy graves acromeg cushing pcos obes vitdd malnut axspa sle bronchie ipf mm cml cll coeliac tropsp chrpanc fdysp kala hivinf celiac cts lymphoma'.split(' ')); SHORT.delete('stroke');
@@ -36,7 +42,7 @@ const TELL=new Set('fever cough sputum dyspnoea wheeze chestpain diarrhoea nause
 // these cannot be without their cause
 // history and exposure: not complaints that need an explanation of their own
 const HIST=new Set('famhx famsud smoker alcohol diabhx drughx nsaid acei ccb transf tbcontact flood sexrisk animal datejuice hilltr postpart immob steroiduse clot recinf birth transpl duringtx tick chemo knowca plant battery asplen bitean antibio hospital immsup rawfood samemeal coldexp altitude diving drown headinj twist recmi stressev dust drugabuse afterstom needle icu refeed antipsy poison sting puffer mushr burnx eyechem eyetrau anaesth odface kneckulc hightbp lowbp'.split(' '));
-const NEED={pdysm:'dysmen',acecough:'acei',dressl:'recmi',stimul:'drugabuse',ccboed:'ccb',methan:'poison',dress:'drughx antibio',headx:'headinj falls',strumo:'bleedpreg pmb'}, SOFT={stone:'loinpain abdpain',pyelo:'fever loinpain',nephritic:'oedema facepuff hightbp oliguria swellall',cellulit:'cellul fever',hepenc:'jaundice ascites alcohol',cordcomp:'legweak numb incont suddret unsteady',hydro:'scrswell',pneum:'fever dyspnoea pleurit sputum haemopt',scrub:'eschar hilltr headache myalgia',piles:'rectbleed analpain analitch'};
+const NEED={pdysm:'dysmen',acecough:'acei',dressl:'recmi',stimul:'drugabuse',ccboed:'ccb',methan:'poison',dress:'drughx antibio',headx:'headinj falls',strumo:'bleedpreg pmb'}, SOFT={miscar:'bleedpreg',stone:'loinpain abdpain',pyelo:'fever loinpain',nephritic:'oedema facepuff hightbp oliguria swellall',cellulit:'cellul fever',hepenc:'jaundice ascites alcohol',cordcomp:'legweak numb incont suddret unsteady',hydro:'scrswell',pneum:'fever dyspnoea pleurit sputum haemopt',scrub:'eschar hilltr headache myalgia',piles:'rectbleed analpain analitch'};
 // strong single clues: a symptom or test that nearly proves the disease when present
 const HARD={ns1:['dengue'],dengm:['dengue'],mp:['malaria'],hiv:['hivinf','pcp']};
 function rank(sel,no,vals,qual,who,fnd={}){
@@ -58,7 +64,7 @@ function rank(sel,no,vals,qual,who,fnd={}){
     let bp=0, bx=null; for(const b of d.b) if(bd[b]&&bd[b].p>bp){ bp=bd[b].p; bx=bd[b]; } if(bp){ z+=Math.max(0,lg(bp/(1-bp))*.75+.5); }
     const sf=seen(d,fnd); z+=sf.z;
     for(const q in HARD) if(L[q]&&L[q].st&&HARD[q].includes(d.id)) z+=2;
-    out.push({id:d.id,en:d.en,bn:d.bn,next:d.next,urgent:d.urgent,pg:d.pg,z,es,ef:sf.ef,el:[...new Set([...el,...(bx?bx.ks:[])])],bp,bx,d}); if(bp) used.add(bx.id); }
+    out.push({wh:w,id:d.id,en:d.en,bn:d.bn,next:d.next,urgent:d.urgent,pg:d.pg,z,es,ef:sf.ef,el:[...new Set([...el,...(bx?bx.ks:[])])],bp,bx,d}); if(bp) used.add(bx.id); }
   const mx=Math.max(...out.map(o=>o.z)); let t=0; for(const o of out){ o.w=Math.exp(o.z-mx); t+=o.w; } for(const o of out) o.p=o.w/t; out.sort((a,b)=>b.p-a.p); return {all:out,B,S,L};
 }
 // broad entry -> its specific forms: only one of the two takes a place in the list
@@ -66,17 +72,17 @@ const UMB={}; for(const f of 'neph:mcd fsgs,nephritic:mcgn alport,chd:asd fallot
 function fold(A){ const by=Object.fromEntries(A.map(o=>[o.id,o])), gone=new Set();
   for(const o of A){ const u=by[UMB[o.id]]; if(!u||gone.has(o)) continue; if(gone.has(u)){ continue; }
     const own=o.es.some(s=>o.d.s[s]===3&&raw(u.d,s)<.1);
-    if(o.es.length&&own&&o.p>=u.p*.05){ gone.add(u); o.p+=u.p; if(u.bp>o.bp){ o.bp=u.bp; o.bx=u.bx; o.el=[...new Set([...o.el,...u.bx.ks])]; } }
-    else { gone.add(o); u.p+=o.p; if(o.es.length&&o.es.length>=u.es.length||o.es.length>1&&o.p>=u.p*.03){ u.sub=u.sub||[]; if(u.sub.length<2) u.sub.push(o); } } }
+    if(o.es.length&&own&&(o.wh>=.05||u.wh<.05)&&o.p>=u.p*.05){ gone.add(u); o.p+=u.p; if(u.bp>o.bp){ o.bp=u.bp; o.bx=u.bx; o.el=[...new Set([...o.el,...u.bx.ks])]; } }
+    else { gone.add(o); u.p+=o.p; if(o.wh>=.05&&o.es.length&&o.es.length>=u.es.length||o.es.length>1&&o.p>=u.p*.03){ u.sub=u.sub||[]; if(u.sub.length<2) u.sub.push(o); } } }
   return A.filter(o=>!gone.has(o)).sort((a,b)=>b.p-a.p); }
 const near=(a,b)=>a.d.b.some(x=>b.d.b.includes(x));
 // final list: at most three. A disease the blood alone proves is never pushed out by symptoms.
 function diagnose(sel,no,vals,qual,who,skip=[],fnd={}){
-  const R=rank(sel,no,vals,qual,who,fnd); R.old=who.sex==='F'&&who.age>=56; R.all=fold(R.all); const pm={}; for(const o of R.all){ pm[o.id]=o.p; for(const x of o.sub||[]) pm[x.id]=o.p; } for(const c in UMB) if(pm[c]&&!pm[UMB[c]]) pm[UMB[c]]=pm[c]; const A=R.all, {B}=R, need=R.S.length>=3?2:1, good=A.filter(o=>o.es.length>=Math.min(need,R.S.length)||o.bp>=.6&&o.es.length||o.ef.some(f=>FD[f].d[o.id]===3));
+  const R=rank(sel,no,vals,qual,who,fnd); R.who=who; R.all=fold(R.all); const pm={}; for(const o of R.all){ pm[o.id]=o.p; for(const x of o.sub||[]) pm[x.id]=o.p; } for(const c in UMB) if(pm[c]&&!pm[UMB[c]]) pm[UMB[c]]=pm[c]; const A=R.all, {B}=R, need=R.S.length>=3?2:1, fits=o=>o.wh>=.05||o.bp>=.6||o.ef.some(f=>FD[f].d[o.id]===3), good=A.filter(o=>fits(o)&&(o.es.length>=Math.min(need,R.S.length)||o.bp>=.6&&o.es.length||o.ef.some(f=>FD[f].d[o.id]===3)));
   let top=[]; for(const o of good){ if(top.length>=3) break; if(top.length&&o.p<Math.max(.03,top[0].p*.06)) break; if(top.some(t=>near(t,o)&&t.el.join()===o.el.join()&&t.d.b[0]===o.d.b[0])) continue; top.push(o); }
-  if(!top.length&&A[0]&&A[0].es.length) top=[A[0]];
+  if(!top.length){ const c=A.find(o=>fits(o)&&o.es.length); if(c) top=[c]; }
   // a complaint that none of them explains gets its own best explanation: two problems can exist together
-  for(const s of R.S){ if(top.length>=3){ const x=top[2]; if(x.urgent||x.p>top[0].p*.6||x.es.some(e=>!top[0].es.includes(e)&&!top[1].es.includes(e))) break; } if(!top.length||HIST.has(s)||top.some(o=>o.es.includes(s))) continue; const c=A.find(o=>raw(o.d,s)>=.45&&!top.includes(o)&&!NEED[o.id]); if(c){ if(top.length>=3) top.pop(); top.push(c); } }
+  for(const s of R.S){ if(top.length>=3){ const x=top[2]; if(x.urgent||x.p>top[0].p*.6||x.es.some(e=>!top[0].es.includes(e)&&!top[1].es.includes(e))) break; } if(!top.length||HIST.has(s)||top.some(o=>o.es.includes(s))) continue; const c=A.find(o=>fits(o)&&raw(o.d,s)>=.45&&!top.includes(o)&&!NEED[o.id]); if(c){ if(top.length>=3) top.pop(); top.push(c); } }
   // bleeding after menopause: cancer stays on the list until it is ruled out
   if(who.sex==='F'&&who.age>=50&&R.S.includes('pmb')&&!top.some(o=>o.id==='cervca')){ const c=A.find(o=>o.id==='cervca'); if(c){ if(top.length>=3) top.pop(); c.watch=true; top.push(c); } }
   const have=new Set(top.flatMap(o=>o.d.b)), proof=B.all.filter(d=>d.p>=.8&&!have.has(d.id)&&!/^(acd|esr|eos|lym|neutro|bact|micro|macro|pan|renalan|et|lipid|vitd|pre|gout|acr)/.test(d.id));
@@ -92,7 +98,7 @@ const ent=p=>{ let t=0,h=0; for(const x of p) t+=x; for(const x of p) if(x>0) h-
 // what to ask next: the symptoms, and the blood tests, that best separate the leading diseases. Nothing if the answer is already clear.
 function ask(R,sel,no,skip){
   const C=R.all.filter(o=>o.p>=.02).slice(0,9); if(C.length<2||C[0].p>=.8) return {sy:[],lab:[]}; const w=C.map(o=>o.p), H=ent(w), sc=(f)=>{ const y=C.map((o,i)=>w[i]*f(o.d)), n=C.map((o,i)=>w[i]*(1-f(o.d))), ty=y.reduce((a,b)=>a+b,0), tn=n.reduce((a,b)=>a+b,0); return H-(ty*ent(y)+tn*ent(n))/(ty+tn); };
-  const done=new Set([...sel,...no,...skip,...(R.old?['dysmen','menorr','amenorr','bleedpreg','postpart']:[])]), cand=[]; for(const s in SY){ if(done.has(s)||sel.some(t=>isUp(t,s))||no.some(t=>isUp(s,t))) continue; const g=sc(d=>Math.min(.92,ps(d,s))); if(g>.035) cand.push([g,s]); } cand.sort((a,b)=>b[0]-a[0]);
+  const done=new Set([...sel,...no,...skip]), cand=[]; for(const s in SY){ if(done.has(s)||!fitSy(s,R.who||{})||sel.some(t=>isUp(t,s))||no.some(t=>isUp(s,t))) continue; const g=sc(d=>Math.min(.92,ps(d,s))); if(g>.035) cand.push([g,s]); } cand.sort((a,b)=>b[0]-a[0]);
   const sy=[]; for(const [,s] of cand){ if(sy.length>=4) break; if(sy.some(t=>isUp(t,s)||isUp(s,t))) continue; sy.push(s); }
   const lb=[]; for(const g of[...Object.keys(G),...Object.keys(QL)]){ if(R.L[g]) continue; const h=sc(d=>{ const a=d.l[g+'+'],b=d.l[g+'-']; return Math.min(.92,Math.max(a?LP[a]:0,b?LP[b]:0,.06)); }); if(h>.07) lb.push([h,g]); } lb.sort((a,b)=>b[0]-a[0]);
   return {sy,lab:[...new Set(lb.slice(0,5).map(x=>labName(x[1])))].slice(0,3)};
@@ -112,6 +118,6 @@ function find(q,skip=[]){ q=norm(q); if(!q) return []; const ws=q.split(' '), cq
   return out.sort((a,b)=>b[0]-a[0]).slice(0,8).map(x=>x[1]); }
 const LN={infl:'CRP / ESR',neut:'CBC',lym:'CBC',eos:'CBC',mono:'CBC',glu:'Glucose / HbA1c',cr:'Creatinine',alt:'ALT / AST',amy:'Lipase / amylase',fer:'Ferritin',b12:'B12 / folate',hb:'CBC',plt:'CBC',wbc:'CBC',mcv:'CBC',acr:'Urine albumin/protein',ft4:'FT4',alp:'ALP'};
 const labName=g=>LN[g]||(BL.Q[g]?BL.Q[g][0]:BL.T[g]?BL.T[g][0]:g);
-return {SY,DZ,FD,HIST,long,isUp,rank,diagnose,find,labName,bg};
+return {SY,DZ,FD,HIST,ONLY,fitSy,okWho,long,isUp,rank,diagnose,find,labName,bg};
 })();
 if(typeof module!=='undefined') module.exports=Clinic;
