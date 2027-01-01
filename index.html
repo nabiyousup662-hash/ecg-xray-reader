@@ -56,6 +56,7 @@ details{margin:12px 0}summary{cursor:pointer;font-weight:600;min-height:44px;dis
 .scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}td,th{padding:7px 8px 7px 0;border-bottom:1px solid var(--line);text-align:start}
 footer{border-top:1.5px solid var(--line);padding:20px 0 50px}
 a{color:var(--red)}[hidden]{display:none!important}
+.pgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:10px;margin:0 0 12px}.pg{position:relative}.pg .p{display:block;width:100%;background:none;border:2px solid var(--line);border-radius:10px;padding:5px;color:inherit;font:inherit;font-size:14.5px;line-height:1.35;cursor:pointer}.pg .p[aria-pressed=true]{border-color:var(--red)}.pg canvas{display:block;width:100%;height:96px;object-fit:cover;object-position:top;border-radius:6px;margin-bottom:4px}.pg .x{position:absolute;top:0;right:0;width:44px;height:44px;border:0;background:none;padding:0;cursor:pointer;font-size:20px;line-height:1}.pg .x span{display:block;width:30px;height:30px;line-height:30px;margin:0 0 14px 14px;border-radius:0 9px 0 9px;background:var(--red);color:var(--bg)}
 progress{width:100%;height:10px;accent-color:#c3163a}
 </style></head><body>
 <header><div class="w"><h1><span>ইসিজি, এক্স-রে ও রক্ত রিপোর্ট রিডার</span></h1>
@@ -67,6 +68,7 @@ progress{width:100%;height:10px;accent-color:#c3163a}
 <h2 id="step"></h2>
 <div class="drop" id="drop"><div id="dropt"></div><label class="b" for="file" style="color:var(--btni)">ছবি তুলুন বা বাছুন</label><input type="file" id="file" accept="image/*"><button class="b s" id="demo">নমুনা ছবি দিয়ে দেখুন</button></div>
 <div id="work" hidden>
+<div id="pages" hidden></div>
 <div class="stage" id="stage"><canvas id="cv"></canvas><svg id="ov" aria-hidden="true"></svg></div>
 <p class="hint" id="help"></p>
 <div class="opts" id="opts"><div><label for="lay">কাগজে লিড সাজানো</label><select id="lay"><option value="3x4r">৩ সারি × ৪ লিড + নিচে লম্বা II</option><option value="3x4">৩ সারি × ৪ লিড</option><option value="3x4r3">৩ সারি × ৪ লিড + V1, II, V5</option><option value="6x2">৬ সারি × ২ লিড</option><option value="12x1">১২ সারি × ১ লিড</option></select></div>

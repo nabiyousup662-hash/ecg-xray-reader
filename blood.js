@@ -112,7 +112,30 @@ const Blood=(()=>{
     // cross checks inside the blood count: these catch a misread digit
     const g=k=>out[k]&&out[k].v; if(g('hb')&&g('mcv')&&g('rbc')&&g('hct')){ const e=g('rbc')*g('mcv')/10; if(Math.abs(e/g('hct')-1)>.12) ['rbc','mcv','hct'].forEach(k=>out[k].why||(out[k].why='cross')); } if(g('hb')&&g('hct')){ const e=g('hct')/g('hb'); if(e<2.4||e>3.7) ['hb','hct'].forEach(k=>out[k].why||(out[k].why='cross')); }
     const five=['neut','lym','mono','eos','baso'].map(g); if(five.slice(0,4).every(x=>x!==undefined)){ const s=five.reduce((a,b)=>a+(b||0),0); if(s<94||s>106) ['neut','lym','mono','eos'].forEach(k=>out[k].why||(out[k].why='cross')); }
-    return {vals:out,qual,who,lost};
+    return {vals:out,qual,who:{...who,...named(R)},lost,date:dated(R,mdy)};
+  }
+  // patient name and the day of the report, used only to check that the pages belong together
+  function named(R){ for(const r of R){ const t=r.map(w=>w.t).join(' '), m=t.match(/(?:^|patient'?s?\W*|\W)name\W{0,4}([A-Za-z][A-Za-z. ]{2,40})/i)||t.match(/\bpatient\s*:\s*([A-Za-z][A-Za-z., ]{2,40})/i); if(!m||/(test|investigation|doctor|consultant|hospital|parameter|examination|father|husband)\W*name/i.test(t)) continue; const n=m[1].replace(/\b(age|sex|gender|id|ref|reg|date|dob|phone|mobile|bed|lab|invoice|male|female|sample|specimen|result|unit|value|reference|of)\b.*$/i,'').trim(); if(n.length>2) return {name:n}; } return {}; }
+  const MON='JANFEBMARAPRMAYJUNJULAUGSEPOCTNOVDEC';
+  function dated(R,mdy){ const now=new Date(), lim=now.getFullYear()*372+(now.getMonth()+1)*31+now.getDate()+2, good=[], any=[];
+    for(const r of R){ const t=r.map(w=>w.t).join(' '), c=when(t,mdy).slice(); for(const m of t.matchAll(/\b(\d{1,2})(?:st|nd|rd|th)?[ ,\-]+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*[ ,.\-]+(20\d\d)/gi)) c.push([+m[3]*372+(MON.indexOf(m[2].toUpperCase())/3+1)*31+ +m[1],m.index]); for(const m of t.matchAll(/\b(20\d\d)[\-\/](\d{1,2})[\-\/](\d{1,2})\b/g)) c.push([+m[1]*372+ +m[2]*31+ +m[3],m.index]);
+      for(const [n,i] of c){ if(n>lim||n<2000*372||/(birth|dob|d\.o\.b|expir|valid)[^\d]*$/i.test(t.slice(Math.max(0,i-22),i))) continue; (/collect|receiv|sampl|report|deliver|print|date|dt\b/i.test(t)?good:any).push(n); } }
+    const a=good.length?good:any; return a.length?Math.max(...a):undefined; }
+  const dayOf=n=>{ const d=(n-1)%31+1, x=(n-d)/31, mo=(x-1)%12+1, y=(x-mo)/12; return [d,mo,y]; }, days=n=>{ const [d,m,y]=dayOf(n); return Date.UTC(y,m-1,d)/864e5; };
+  // several reports of one patient -> one set of values. the newest report wins; equal or unknown dates with different numbers are left for the doctor
+  function merge(pages,choice={}){
+    const vals={}, qual={}, who={}, warn=[], near=(a,b)=>Math.abs(a-b)<=.02*Math.max(Math.abs(a),Math.abs(b))+1e-9;
+    const keys=new Set(pages.flatMap(p=>Object.keys(p.vals)));
+    for(const k of keys){ let c=pages.filter(p=>p.vals[k]).map(p=>({p,o:p.vals[k]})); const man=c.find(x=>x.p.manual); let best, two=false;
+      if(man) best=man; else if(choice[k]!==undefined&&c.some(x=>x.p.id===choice[k])) best=c.find(x=>x.p.id===choice[k]);
+      else { const top=Math.max(...c.map(x=>x.p.date||0)), fresh=c.filter(x=>!x.p.date||x.p.date===top); fresh.sort((a,b)=>(a.o.why?1:0)-(b.o.why?1:0)||(b.p.date||0)-(a.p.date||0)); best=fresh[0]; two=fresh.some(x=>!near(x.o.v,best.o.v)); }
+      vals[k]={...best.o,src:best.o,pg:best.p.id,date:best.p.date,why:best.o.why||(two?'two':''),others:c.filter(x=>x!==best&&!near(x.o.v,best.o.v)).map(x=>({o:x.o,pg:x.p.id,date:x.p.date}))}; }
+    const mq=(pages.find(p=>p.manual)||{qual:{}}).qual; for(const p of pages.slice().sort((a,b)=>(a.manual?1e9:a.date||0)-(b.manual?1e9:b.date||0))) for(const q in p.qual){ const old=qual[q]; if(old&&old.pos!==p.qual[q].pos&&!mq[q]&&(!old.date||!p.date||old.date===p.date)){ if(!warn.some(w=>w.t==='qual'&&w.q===q)) warn.push({t:'qual',q}); if(old.pos) continue; } qual[q]={...p.qual[q],date:p.date}; }
+    const R=pages.filter(p=>!p.manual); for(const p of R) for(const f of['sex','age','name']) if(p.who[f]!==undefined&&who[f]===undefined) who[f]=p.who[f];
+    const flat=n=>n.toUpperCase().replace(/\b(MR|MRS|MS|MD|MST|MISS|DR|MOST|MOHAMMAD|MUHAMMAD|MOHAMMED|BEGUM|KHATUN|AKTER)\b\.?/g,'').replace(/[^A-Z]/g,''), same=(a,b)=>{ a=flat(a);b=flat(b); if(a.length<3||b.length<3||a.includes(b)||b.includes(a)) return true; const g=s=>new Set([...s].slice(1).map((c,i)=>s[i]+c)), A=g(a),B=g(b); return 2*[...A].filter(x=>B.has(x)).length/(A.size+B.size)>=.4; };
+    for(const p of R){ const w=p.who; if(w.sex&&who.sex&&w.sex!==who.sex||w.age!==undefined&&who.age!==undefined&&Math.abs(w.age-who.age)>1||w.name&&who.name&&!same(w.name,who.name)) warn.push({t:'who',id:p.id}); }
+    const used=R.filter(p=>p.date&&(Object.values(vals).some(v=>v.pg===p.id)||Object.keys(p.qual).length)).map(p=>p.date); if(used.length>1&&days(Math.max(...used))-days(Math.min(...used))>30) warn.push({t:'old',n:Math.round(days(Math.max(...used))-days(Math.min(...used)))});
+    return {vals,qual,who,warn};
   }
   const limits=(o,sex)=>{ const t=T[o.k],f=sex==='F'?2:0; return [o.lo!==undefined?o.lo:t[2+f]||null, o.hi!==undefined?o.hi:(t[3+f]>=900?null:t[3+f])]; };
   const state=(o,sex)=>{ const [lo,hi]=limits(o,sex); return hi!==null&&hi!==undefined&&o.v>hi*1.0001?1:lo!==null&&lo!==undefined&&o.v<lo*.9999?-1:0; };
@@ -185,7 +208,9 @@ const Blood=(()=>{
     // kidney and salts
     const kid=H('cr')&&(eg===undefined||eg<75)||eg<60, ur=has('urea')&&has('cr')?V('urea')*1000/V('cr'):undefined;
     if(kid){ const chr=[hbLow&&!micro,H('phos'),L('ca'),H('pth')].filter(Boolean).length; const st=eg===undefined?'':eg>=60?'':eg>=45?' G3a':eg>=30?' G3b':eg>=15?' G4':' G5'; const s=(has('egfr')?'':eg!==undefined?` হিসাব করা eGFR ${Math.round(eg)}।`:'');
-      if(ur>110&&!chr) add('aki',.68,'Acute kidney injury, pre-renal pattern (fluid loss, GI bleed, heart failure)','কিডনিতে রক্ত কম যাওয়া (প্রি-রেনাল AKI)','পানিশূন্যতা, রক্তক্ষরণ, NSAID/ACE inhibitor দেখুন। ৪৮ ঘণ্টায় ক্রিয়েটিনিন আবার।'+s,w('cr','urea','egfr'),V('cr')>265||V('k')>6);
+      const was=(vals.cr&&vals.cr.date&&vals.cr.others||[]).filter(x=>x.date&&x.date<vals.cr.date).map(x=>({v:x.o.v,d:Math.round(days(vals.cr.date)-days(x.date))})).filter(x=>x.d<=90&&V('cr')>=1.5*x.v).sort((a,b)=>V('cr')/b.v-V('cr')/a.v)[0];
+      if(was) add('aki',.92,chr?'Acute-on-chronic kidney injury (rapid rise in creatinine)':'Acute kidney injury (rapid rise in creatinine)',chr?'পুরনো কিডনি রোগের উপর নতুন আঘাত (acute-on-chronic)':'কিডনির হঠাৎ ক্ষতি (AKI)',`ক্রিয়েটিনিন ${was.d} দিনে ${(V('cr')/was.v).toFixed(1)} গুণ হয়েছে। আজই: প্রস্রাবের পরিমাণ, K, পানিশূন্যতা, NSAID/ACE inhibitor, সংক্রমণ, আল্ট্রাসাউন্ডে বাধা।`+s,w('cr','urea','egfr','k','phos','hb'),1);
+      else if(ur>110&&!chr) add('aki',.68,'Acute kidney injury, pre-renal pattern (fluid loss, GI bleed, heart failure)','কিডনিতে রক্ত কম যাওয়া (প্রি-রেনাল AKI)','পানিশূন্যতা, রক্তক্ষরণ, NSAID/ACE inhibitor দেখুন। ৪৮ ঘণ্টায় ক্রিয়েটিনিন আবার।'+s,w('cr','urea','egfr'),V('cr')>265||V('k')>6);
       else add('ckd',chr>=2?.85:eg<45?.72:.58,chr?'Chronic kidney disease'+st+' likely; exclude acute injury':'Kidney impairment: acute injury or chronic kidney disease'+st,chr?'দীর্ঘস্থায়ী কিডনি রোগ (CKD) সম্ভাব্য':'কিডনির কাজ কম: নতুন (AKI) না পুরনো (CKD) দেখতে হবে','আগের ক্রিয়েটিনিনের সাথে মেলান (৩ মাসের বেশি হলে CKD)। আগের রিপোর্ট না থাকলে ২ সপ্তাহের মধ্যে আবার। প্রস্রাব, ACR, আল্ট্রাসাউন্ড (ছোট কিডনি = CKD), রক্তচাপ, ডায়াবেটিস।'+s,w('cr','urea','egfr','phos','ca','acr','hb'),V('cr')>500||eg<15||V('k')>6); }
     else if(H('acr')) add('acr',V('acr')>30?.75:.62,V('acr')>300?'Nephrotic-range albuminuria':'Albuminuria: early diabetic or hypertensive kidney disease',V('acr')>300?'প্রস্রাবে খুব বেশি অ্যালবুমিন (নেফ্রোটিক মাত্রা)':'প্রস্রাবে অ্যালবুমিন: ডায়াবেটিস/উচ্চ রক্তচাপে কিডনির শুরুর ক্ষতি','৩ মাসে ৩টির মধ্যে ২টি পজিটিভ হলে নিশ্চিত। ACE inhibitor/ARB ভাবুন।',w('acr'));
     if(has('alb')&&V('alb')<30&&(V('chol')>6.5||V('acr')>300)&&!D.some(d=>/cirr|alf/.test(d.id))) add('neph',V('alb')<25&&V('chol')>7.5||V('acr')>300?.8:.62,'Nephrotic syndrome','নেফ্রোটিক সিনড্রোম','পা/মুখ ফোলা দেখুন। প্রস্রাবের প্রোটিন (ACR/PCR বা ২৪ ঘণ্টা)।',w('alb','chol','ldl','acr'));
@@ -234,6 +259,6 @@ const Blood=(()=>{
     return {top,all:keep,more:keep.length-top.length,left,red,egfr:has('egfr')?undefined:eg};
   }
   function ckd(scr,age,sex){ const f=sex==='F',k=f?.7:.9,a=f?-.241:-.302; return 142*Math.min(scr/k,1)**a*Math.max(scr/k,1)**-1.2*.9938**age*(f?1.012:1); }
-  return {T,Q,parse,build,diagnose,state,limits,ckd};
+  return {T,Q,parse,merge,dayOf,build,diagnose,state,limits,ckd};
 })();
 if(typeof module!=='undefined') module.exports=Blood;
