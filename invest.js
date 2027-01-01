@@ -28,10 +28,10 @@ const fits=(c,sel,who,sp)=>c.every(t=>{ if(t[0]==='+'||t[0]==='-') return t.slic
 function plan(sel,top,who,o={}){
   const S={}, put=(t,v,k,why)=>{ if(!T[t]||T[t].w&&(who.sex==='M')) return; if(t==='upreg'&&(who.preg||who.age<12||who.age>50)) return; if(t==='pap'&&(who.age<30)) return; const x=S[t]=S[t]||{t,v:0,now:0,main:0,why:[]}; x.v+=v; if(k===2) x.now=Math.max(x.now,v); if(k) x.main+=v; if(why&&!x.why.some(y=>y.bn===why.bn)) x.why.push(why); };
   const list=top.flatMap(d=>[d,...(d.sub||[]).map(s=>({...s,p:d.p*.5}))]).filter(d=>D[d.id]), mx=Math.max(.01,...list.map(d=>d.p));
-  for(const d of list){ const r=d.p/mx, w=Math.max(d.urgent?.5:.2,r); // a costly test waits unless its disease is a leading one
+  for(const d of list){ const r=d.p/mx, w=Math.max(d.urgent?.5:.2,r)*Math.min(1,.55+mx); // a costly test waits unless its disease is a leading one
     for(const x of D[d.id]){ const k=T[x.t].cost>=3&&r<.5?0:x.k; put(x.t,w*[.3,1,1.15][k],k,{bn:d.bn,en:d.en}); } }
   const act=sel.filter(s=>!sel.some(u=>u!==s&&has([u],s))); // most specific only
-  const sp=o.dur||o.span||0; let n=0; for(const p of P){ const hit=p.s.find(s=>act.some(a=>has([a],s))); if(!hit) continue; if(![...new Set(act.filter(a=>p.s.some(s=>has([a],s))).map(a=>C.long(w4(sp),a)))].some(t=>fits(p.c,sel,who,t))) continue; if(['fever','cough','dyspnoea','headache','diarrhoea','chestpain','abdpain'].includes(hit)&&!act.includes(hit)&&P.some(q=>q!==p&&q.s.some(s=>act.includes(s)))) continue; const w=n++?.45:.6; for(const x of p.t){ put(x.t,w*[.3,1,1.1][x.k],x.k,{bn:C.SY[hit].bn,en:C.SY[hit].en,sy:1}); if(x.k&&S[x.t]) S[x.t].f=1; } }
+  const sp=o.dur||o.span||0; let n=0; for(const p of P){ const hit=p.s.find(s=>act.some(a=>has([a],s))); if(!hit) continue; if(![...new Set(act.filter(a=>p.s.some(s=>has([a],s))).map(a=>C.long(w4(sp),a)))].some(t=>fits(p.c,sel,who,t))) continue; if(['fever','cough','dyspnoea','headache','diarrhoea','chestpain','abdpain'].includes(hit)&&!act.includes(hit)&&P.some(q=>q!==p&&q.s.some(s=>act.includes(s)))) continue; const w=n++?.5:.7; for(const x of p.t){ put(x.t,w*[.3,1,1.1][x.k],x.k,{bn:C.SY[hit].bn,en:C.SY[hit].en,sy:1}); if(x.k&&S[x.t]) S[x.t].f=1; } }
   const fv=o.dur?(has(sel,'fever')?fam(sel,sp,'fever'):Math.max(0,...Object.values(o.dur))):sp, br=o.dur?Math.max(...['cough','wheeze','dyspnoea'].map(s=>fam(sel,sp,s))):sp;
   for(const [t,d] of [['bcs',fv],['spiro',br]]) if(d===1&&S[t]&&S[t].now<.3) S[t].main=Math.min(.4,S[t].main); // not on the first days unless serious
   // dengue: antigen early, antibody later
