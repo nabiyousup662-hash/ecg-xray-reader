@@ -7,8 +7,10 @@ for(const l of kb.SY.split('\n')){ const [id,en,bn,al,up]=l.split('|'); SY[id]={
 const split=s=>Object.fromEntries((s||'').split(' ').filter(Boolean).map(t=>[t.slice(0,-1),+t.slice(-1)]));
 for(const l of kb.DZ.split('\n')){ const [id,en,bn,pr,s,lab,lim,next,u,pg,b]=l.split('|'); DZ.push({id,en,bn,pr:+pr,s:split(s),l:split(lab),lim,next,urgent:!!u,pg,b:b?b.split(','):[]}); }
 const isUp=(a,b)=>{ for(let x=SY[a];x&&x.up;x=SY[x.up]) if(x.up===b) return true; return false; }, kids={}; for(const s in SY) if(SY[s].up) (kids[SY[s].up]=kids[SY[s].up]||[]).push(s);
+// descriptions so particular that a disease not listing them rarely has them
+const SP=new Set('tearing posichest dermatome rigid nostool stoolease wallpain shiftpain suddlow radarm hungerpain woolsput pinkfroth epigback ricewater retch'.split(' '));
 // chance of symptom s in disease d; 0 = the book text does not list it
-function raw(d,s){ let v=d.s[s]?P[d.s[s]]:0; for(const k of kids[s]||[]) v=Math.max(v,raw(d,k)); if(!v&&SY[s].up){ const u=d.s[SY[s].up]; if(u) v=P[u]*.22; } return v; }
+function raw(d,s){ let v=d.s[s]?P[d.s[s]]:0; for(const k of kids[s]||[]) v=Math.max(v,raw(d,k)); if(!v&&SY[s].up){ const u=d.s[SY[s].up]; if(u) v=P[u]*(SP.has(s)?.04:.22); } return v; }
 const wt=d=>Math.exp(.8*d.pr), W=DZ.reduce((a,d)=>a+wt(d),0), bg={}; for(const s in SY) bg[s]=Math.min(.14,Math.max(.006,DZ.reduce((a,d)=>a+wt(d)*raw(d,s),0)/W*.45));
 const ps=(d,s)=>Math.max(raw(d,s),bg[s]);
 // blood values grouped so that one finding is counted once
@@ -24,14 +26,20 @@ const KI=typeof KBI!=='undefined'?KBI:require('./kbi.js'), FD={}, FT={}; for(con
 const FP=[.04,.3,.55,.85];
 function seen(d,fnd){ let z=0; const ef=[]; for(const t in fnd){ const f=fnd[t]; if(!FT[t]||!f.length) continue; if(f.includes('ok')){ const w=FT[t][d.id]; if(w) z+=lg(1-[0,.2,.45,.8][w]); continue; } for(const id of f){ const w=FD[id]&&FD[id].d[d.id]; z+=lg(FP[w||0]/.12); if(w) ef.push(id); } } return {z,ef}; }
 // how long: who.span 1 = up to 5 days, 2 = 6-14 days, 3 = 2-4 weeks, 4 = longer
-const SHORT=new Set('dengue chikv malaria flu covid gastroent noro fpois cholera shigella campy append cholecys pneum atyp bronchitis hep hevh uti pyelo strepth mi pancr measles chickenp im conjx sepsis bactmen viralmen jev sah stroke dka hypovol viralarth septic pneumoth anaph scrub lepto croup mumps otitis'.split(' ')), LONG=new Set('ibs fibro ra oa osteop cirr masld chronhep ckd dkd copd tb eptb abdtb crc gastca oesca lungca ida hookw thal thaltrait dement park neurop hypothy graves acromeg cushing pcos obes vitdd malnut axspa sle bronchie ipf mm cml cll coeliac tropsp chrpanc fdysp kala hivinf celiac cts lymphoma'.split(' ')); SHORT.delete('stroke');
+const SHORT=new Set('ischbow mallory viralfev perfor perit ovcyst ectpreg dengue chikv malaria flu covid gastroent noro fpois cholera shigella campy append cholecys pneum atyp bronchitis hep hevh uti pyelo strepth mi pancr measles chickenp im conjx sepsis bactmen viralmen jev sah stroke dka hypovol viralarth septic pneumoth anaph scrub lepto croup mumps otitis'.split(' ')), LONG=new Set('still tbm lungabs leuk militb effusion upcough acecough ibs fibro ra oa osteop cirr masld chronhep ckd dkd copd tb eptb abdtb crc gastca oesca lungca ida hookw thal thaltrait dement park neurop hypothy graves acromeg cushing pcos obes vitdd malnut axspa sle bronchie ipf mm cml cll coeliac tropsp chrpanc fdysp kala hivinf celiac cts lymphoma'.split(' ')); SHORT.delete('stroke');
 const span=(d,n)=>!n?0:d==='typhoid'&&n===1?-.9:SHORT.has(d)?[0,0,0,-.9,-2][n]:LONG.has(d)?[0,-1.3,-.6,0,0][n]:0;
+// complaints a patient brings up unasked: a disease that nearly always has one of these is a little less likely when it was not mentioned
+const TELL=new Set('fever cough sputum dyspnoea wheeze chestpain diarrhoea nausea jaundice dysuria loinpain headache sorethr runny rash seizure weakside jointpain abdpain epigpain ruqpain rlqpain haemat melaena haemopt oedema dysphag constip'.split(' '));
+// these cannot be without their cause
+const NEED={acecough:'acei',dressl:'recmi',stimul:'drugabuse'};
 // strong single clues: a symptom or test that nearly proves the disease when present
 const HARD={ns1:['dengue'],dengm:['dengue'],mp:['malaria'],hiv:['hivinf','pcp']};
 function rank(sel,no,vals,qual,who,fnd={}){
   const S=sel.filter(s=>SY[s]&&!sel.some(t=>t!==s&&isUp(t,s))), N=no.filter(s=>SY[s]), L=labs(vals,qual,who), B=BL.diagnose(vals,qual,who), bd=Object.fromEntries(B.all.map(d=>[d.id,d])), out=[], used=new Set();
   for(const d of DZ){ const w=okWho(d,who); if(!w) continue; let z=.8*d.pr+lg(w)+span(d.id,who.span); const es=[], el=[];
     for(const s of S){ const p=ps(d,s), r=raw(d,s); z+=lg(p); if(r>=.09) es.push(s); }
+    if(NEED[d.id]&&!S.includes(NEED[d.id])) z-=2;
+    if(S.length&&who.span!==undefined) z+=Math.max(-1,lg(.72)*Object.keys(d.s).filter(s=>d.s[s]===3&&TELL.has(s)&&!S.includes(s)&&!S.some(t=>isUp(t,s))&&!N.includes(s)).length);
     for(const s of N){ const p=Math.min(.92,ps(d,s)); z+=lg(1-p)-lg(1-bg[s]); }
     for(const g in L){ const x=L[g], up=d.l[g+'+'], dn=d.l[g+'-']; const a=up?LP[up]:0, b=dn?LP[dn]:0, base=x.q?.03:.07;
       if(x.st){ const hit=x.st>0?a:b; if(hit){ z+=x.big*lg(hit/(x.q?.03:.16)); el.push(x.key); } else z+=x.big*lg(base/.16)*(x.q?.3:.6); }

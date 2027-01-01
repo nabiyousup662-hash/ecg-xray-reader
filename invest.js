@@ -4,7 +4,7 @@ const I=typeof KBI!=='undefined'?KBI:require('./kbi.js'), C=typeof Clinic!=='und
 const T={}, P=[], D={}, F={};
 for(const l of I.T.split('\n')){ const [id,name,note,cost,f]=l.split('|'); T[id]={id,name,note,cost:+cost,bed:f.includes('b'),w:f.includes('w'),x:f.includes('x')}; }
 const toks=s=>s.split(' ').filter(Boolean).map(t=>({t:t.replace(/[!~]$/,''),k:/!$/.test(t)?2:/~$/.test(t)?0:1}));
-for(const l of I.P.split('\n')){ const [s,t]=l.split('|'); P.push({s:s.split(','),t:toks(t)}); }
+for(const l of I.P.split('\n')){ const [s,t,c]=l.split('|'); P.push({s:s.split(','),t:toks(t),c:(c||'').split(' ').filter(Boolean)}); }
 for(const l of I.D.split('\n')){ const [id,t]=l.split('|'); D[id]=toks(t); }
 for(const l of I.F.split('\n')){ const [t,id,en,bn]=l.split('|'); (F[t]=F[t]||[]).push({id,en,bn}); }
 const has=(sel,s)=>sel.includes(s)||sel.some(x=>{ for(let u=C.SY[x];u&&u.up;u=C.SY[u.up]) if(u.up===s) return true; return false; });
@@ -20,6 +20,8 @@ function vital(v,who){ const sy=[], bad=[], adult=!(who.age<13);
   return {sy,bad}; }
 // symptoms as typed + how long + vital signs -> what the ranking uses. span: 1 = up to 5 days, 2 = 6-14 days, 3 = 2-4 weeks, 4 = longer
 function full(sel,span,v,who){ const s=[...sel], add=x=>{ if(!has(s,x)) s.push(x); }; vital(v||{},who).sy.forEach(add); if(span>=3){ if(has(s,'fever')) add('feverlong'); if(has(s,'cough')) add('coughlong'); } if(span>=4&&has(s,'diarrhoea')) add('diarlong'); return s; }
+// does a complaint rule apply: s<3 how long, a>55 age, +x,y with any of these, -x,y with none
+const fits=(c,sel,who,sp)=>c.every(t=>{ if(t[0]==='+'||t[0]==='-') return t.slice(1).split(',').some(x=>has(sel,x))===(t[0]==='+'); const v=t[0]==='s'?sp||0:who.age, n=+t.slice(2); if(t[0]==='s'&&!v) return t==='s=0'||t==='s<3'; return t[1]==='<'?v<n:t[1]==='>'?v>n:v===n; });
 // the list: weight of each test over the shown diseases and the complaint itself; few and cheap first
 function plan(sel,top,who,o={}){
   const S={}, put=(t,v,k,why)=>{ if(!T[t]||T[t].w&&(who.sex==='M')) return; if(t==='upreg'&&(who.preg||who.age<12||who.age>50)) return; if(t==='pap'&&(who.age<30)) return; const x=S[t]=S[t]||{t,v:0,now:0,main:0,why:[]}; x.v+=v; if(k===2) x.now=Math.max(x.now,v); if(k) x.main+=v; if(why&&!x.why.some(y=>y.bn===why.bn)) x.why.push(why); };
@@ -27,14 +29,15 @@ function plan(sel,top,who,o={}){
   for(const d of list){ const r=d.p/mx, w=Math.max(d.urgent?.5:.2,r); // a costly test waits unless its disease is a leading one
     for(const x of D[d.id]){ const k=T[x.t].cost>=3&&r<.5?0:x.k; put(x.t,w*[.3,1,1.15][k],k,{bn:d.bn,en:d.en}); } }
   const act=sel.filter(s=>!sel.some(u=>u!==s&&has([u],s))); // most specific only
-  let n=0; for(const p of P){ const hit=p.s.find(s=>act.some(a=>has([a],s))); if(!hit) continue; if(['fever','cough','dyspnoea','headache','diarrhoea','chestpain','abdpain'].includes(hit)&&!act.includes(hit)&&P.some(q=>q!==p&&q.s.some(s=>act.includes(s)))) continue; const w=n++?.45:.6; for(const x of p.t) put(x.t,w*[.3,1,1.1][x.k],x.k,{bn:C.SY[hit].bn,en:C.SY[hit].en,sy:1}); }
+  let n=0; for(const p of P){ if(!fits(p.c,sel,who,o.span)) continue; const hit=p.s.find(s=>act.some(a=>has([a],s))); if(!hit) continue; if(['fever','cough','dyspnoea','headache','diarrhoea','chestpain','abdpain'].includes(hit)&&!act.includes(hit)&&P.some(q=>q!==p&&q.s.some(s=>act.includes(s)))) continue; const w=n++?.45:.6; for(const x of p.t){ put(x.t,w*[.3,1,1.1][x.k],x.k,{bn:C.SY[hit].bn,en:C.SY[hit].en,sy:1}); if(x.k&&S[x.t]) S[x.t].f=1; } }
+  if(o.span===1) for(const t of ['bcs','spiro']) if(S[t]&&S[t].now<.3) S[t].main=Math.min(.4,S[t].main); // not on the first days unless serious
   // dengue: antigen early, antibody later
   if(S.ns1||S.dengm){ const a=S.ns1||S.dengm, late=o.span>=2; delete S.ns1; delete S.dengm; if(!(o.span>=3)){ const t=late?'dengm':'ns1'; S[t]={...a,t}; } }
   if(S.fbs&&S.glu&&!S.glu.now){ S.fbs.v+=S.glu.v; delete S.glu; } if(S.fbs&&(who.preg)){ S.ogtt={...S.fbs,t:'ogtt'}; delete S.fbs; }
   if(o.vit){ if(o.vit.spo2) delete S.spo2; }
-  const A=Object.values(S).map(x=>({...x,s:x.v/(1+.18*(T[x.t].cost-1))})).sort((a,b)=>b.s-a.s), out={now:[],first:[],later:[]}, B=A.filter(x=>T[x.t].bed);
+  const A=Object.values(S).map(x=>({...x,s:x.v/(1+.18*(T[x.t].cost-1))*(x.now>=.6?1.4:1)})).sort((a,b)=>b.s-a.s), out={now:[],first:[],later:[]}, B=A.filter(x=>T[x.t].bed);
   out.bed=B.filter(x=>x.main>=.3).slice(0,4);
-  let c=0; for(const x of A){ if(T[x.t].bed) continue; if(x.main>=.42&&c<6&&!(T[x.t].cost>=3&&x.now<.75&&x.main<.8)){ out[x.now>=.6?'now':'first'].push(x); c++; } else if(x.v>=.12&&out.later.length<5) out.later.push(x); }
+  let c=0; for(const x of A){ if(T[x.t].bed) continue; if(x.main>=.42&&c<6&&!(T[x.t].cost>=3&&x.now<.75&&x.main<.8&&!x.f)){ out[x.now>=.6?'now':'first'].push(x); c++; } else if(x.v>=.12&&out.later.length<5) out.later.push(x); }
   for(const k in out) out[k]=out[k].map(x=>({...T[x.t],why:x.why.slice(0,3)}));
   return out; }
 // how each of the first-visit diseases moved
