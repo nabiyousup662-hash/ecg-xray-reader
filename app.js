@@ -16,8 +16,8 @@ const ECG={
  ISC:['Ischaemic ST-T change','হার্টে রক্ত কম যাওয়ার (ইস্কেমিয়া) চিহ্ন','ST নামা বা T উল্টানো মিলিয়ে দেখুন। উপসর্গ থাকলে বারবার ইসিজি ও ট্রোপোনিন।',1],
  NST:['Non-specific ST-T change','অনির্দিষ্ট ST-T পরিবর্তন','একা দেখে রোগ বলা যায় না। ইলেক্ট্রোলাইট, ওষুধ ও উপসর্গ মিলিয়ে দেখুন।',0],
  AFIB:['Atrial fibrillation / flutter','এট্রিয়াল ফিব্রিলেশন বা ফ্লাটার','P তরঙ্গ নেই ও RR অনিয়মিত কি না দেখুন। স্ট্রোকের ঝুঁকি (CHA₂DS₂-VASc) হিসাব করুন।',1],
- STACH:['Sinus tachycardia','সাইনাস ট্যাকিকার্ডিয়া (দ্রুত গতি)','জ্বর, ব্যথা, রক্তশূন্যতা, পানিশূন্যতা, থাইরয়েড খুঁজুন।',0],
- SBRAD:['Sinus bradycardia','সাইনাস ব্র্যাডিকার্ডিয়া (ধীর গতি)','খেলোয়াড় বা বিটা-ব্লকারে স্বাভাবিক হতে পারে। মাথা ঘোরা বা অজ্ঞান হলে জরুরি।',0],
+ STACH:['Sinus tachycardia','হার্টের দ্রুত গতি','জ্বর, ব্যথা, রক্তশূন্যতা, পানিশূন্যতা, থাইরয়েড খুঁজুন।',0],
+ SBRAD:['Sinus bradycardia','হার্টের ধীর গতি','খেলোয়াড় বা বিটা-ব্লকারে স্বাভাবিক হতে পারে। মাথা ঘোরা বা অজ্ঞান হলে জরুরি।',0],
  PVC:['Ventricular ectopics (PVC)','ভেন্ট্রিকুলার এক্টোপিক','চওড়া, আগে আসা বিট খুঁজুন।',0],
  PAC:['Atrial ectopics (PAC)','এট্রিয়াল এক্টোপিক','সরু, আগে আসা বিট খুঁজুন।',0],
  PACE:['Paced rhythm','পেসমেকারের রিদম','পেসিং স্পাইক দেখুন। পেসড রিদমে অন্য ফলগুলো নির্ভরযোগ্য নয়।',0],
@@ -26,11 +26,11 @@ const ECG={
  IRBBB:['Incomplete RBBB','অসম্পূর্ণ রাইট বান্ডল ব্লক','অনেক সুস্থ মানুষেও থাকে।',0],
  LAFB:['Left anterior fascicular block','লেফট অ্যান্টেরিয়র ফ্যাসিকুলার ব্লক','এক্সিস বাঁয়ে সরা (−৪৫° বা আরও) কি না দেখুন।',0],
  AVB1:['First-degree AV block','ফার্স্ট ডিগ্রি AV ব্লক','PR > ২০০ ms (৫ ছোট ঘর) মেপে দেখুন।',0],
- LVH:['Left ventricular hypertrophy','বাম নিলয় মোটা (LVH)','S V1 + R V5/V6 > ৩৫ mm মেপে দেখুন। রক্তচাপ মাপুন, ইকো ভাবুন।',0]};
+ LVH:['Left ventricular hypertrophy','বাম নিলয় মোটা','S V1 + R V5/V6 > ৩৫ mm মেপে দেখুন। রক্তচাপ মাপুন, ইকো ভাবুন।',0]};
 const CXR={
  Cardiomegaly:['Cardiomegaly','হার্ট বড়','PA ফিল্মে CTR > ০.৫ মেপে দেখুন। AP ফিল্মে হার্ট এমনিতেই বড় দেখায়।'],
  Effusion:['Pleural effusion','ফুসফুসের পর্দায় পানি','কস্টোফ্রেনিক কোণ ভোঁতা কি না দেখুন। আল্ট্রাসাউন্ডে নিশ্চিত করুন।'],
- Consolidation:['Consolidation','কনসোলিডেশন (নিউমোনিয়া হতে পারে)','জ্বর-কাশি মিলিয়ে দেখুন। উপরের অংশে হলে বা দীর্ঘ কাশিতে কফে যক্ষ্মা পরীক্ষা (GeneXpert) করুন।'],
+ Consolidation:['Consolidation','ফুসফুসে সাদা দাগ, নিউমোনিয়া হতে পারে','জ্বর-কাশি মিলিয়ে দেখুন। উপরের অংশে হলে বা দীর্ঘ কাশিতে কফে যক্ষ্মা পরীক্ষা (GeneXpert) করুন।'],
  'Lung Opacity':['Lung opacity','ফুসফুসে সাদা ছায়া','সংক্রমণ, যক্ষ্মা, পানি বা টিউমার, সবই হতে পারে।'],
  Pleural_Thickening:['Pleural thickening','প্লুরা মোটা','পুরনো যক্ষ্মা বা সংক্রমণের দাগ হতে পারে।'],
  Nodule:['Nodule / mass','গোটা বা চাকা','সিটি স্ক্যান ও আগের ফিল্মের সাথে তুলনা দরকার।'],
@@ -383,9 +383,9 @@ function plan(box,d,R,known){
   const w=el('div','row'); cb.onclick=async()=>{ const t=[`No. ${BL.sl||''}   ${W.sex==='F'?'F':'M'}, ${ageE(W.age)}   ${new Date().toLocaleDateString('en-GB')}`,`Diagnosis: ${two(d.bn,d.en)}`,...(BL.rx.length?['Rx:',...BL.rx.map((x,i)=>`${i+1}. ${x.replace(/^or /,"")}`)]:[]),...(p.care.length?['Advice (পরামর্শ):',...p.care.map(x=>'- '+x)]:[])].join('\n'); try{ await navigator.clipboard.writeText(t); }catch{ const a=el('textarea'); a.value=t; document.body.append(a); a.select(); document.execCommand('copy'); a.remove(); } cb.textContent='কপি হয়েছে'; setTimeout(lab,1500); }; w.append(cb); box.append(w); lab();
 }
 // one test of the return visit: the doctor ticks what the report says
-function result(t,ok){ const F=Invest.F[t], n=Invest.label(t,BL.who), d=el('details','res'), now=BL.fnd[t]||[], s=el('summary'); s.append(el('span','',n),el('small',ok?'hot':'',now.length?now.map(f=>f==='ok'?'স্বাভাবিক':Clinic.FD[f].en||Clinic.FD[f].bn).join(', '):ok?'মান পাওয়া গেছে':'বাকি')); d.append(s);
+function result(t,ok){ const neg=/^(afb|upreg|vdrl|hivt|rk39|scrubt|leptt|covt|hpyl|mt|ttg|anca|dsdna|chikp)$/.test(t), ok0=neg?'Negative (নেগেটিভ)':'Normal (স্বাভাবিক)', F=Invest.F[t], n=Invest.label(t,BL.who), d=el('details','res'), now=BL.fnd[t]||[], s=el('summary'); s.append(el('span','',n),el('small',ok?'hot':'',now.length?now.map(f=>f==='ok'?ok0:two(Clinic.FD[f].bn,Clinic.FD[f].en)).join('; '):ok?'মান পাওয়া গেছে':'বাকি')); d.append(s);
   if(!F){ d.append(el('p','hint',Invest.done(t,{[({crp:'crp',cbc:'hb',glu:'rbs',fbs:'fbs',cr:'cr',ele:'na',lft:'alt',inr:'inr',lipid:'chol',tsh:'tsh',ferr:'fer',b12:'b12',vitd:'vitd',pth:'pth',uacr:'acr',ra:'ra',ua:'ua',ca:'ca',mg:'mg',ret:'ret',ck:'ck',bnp:'bnp'})[t]||'-']:1},{})||['ns1','dengm','malp','hbs','hcvt','ana','hepv'].includes(t)?'উপরে "রক্ত রিপোর্ট" অংশে ছবি বা মান দিন।':'এই পরীক্ষার ফল অ্যাপ হিসাবে নেয় না, নিজে মিলিয়ে দেখুন।')); return d; }
-  const g=el('div','chips'); [{id:'ok',bn:/^(afb|upreg|vdrl|hivt|rk39|scrubt|leptt|covt|hpyl|mt|ttg|anca|dsdna|chikp)$/.test(t)?'নেগেটিভ':'স্বাভাবিক'},...F.filter(f=>Invest.fitF(f.id,BL.who)||now.includes(f.id))].forEach(f=>{ const b=el('button','chip'+(f.en&&f.en!==f.bn?' dz':'')); b.append(el('span','',f.en||f.bn)); if(f.en&&f.en!==f.bn) b.append(el('small','',f.bn)); b.setAttribute('aria-pressed',now.includes(f.id)); b.onclick=()=>{ let a=BL.fnd[t]||[]; a=a.includes(f.id)?a.filter(x=>x!==f.id):f.id==='ok'?['ok']:[...a.filter(x=>x!=='ok'),f.id]; if(a.length) BL.fnd[t]=a; else delete BL.fnd[t]; const y=d.getBoundingClientRect().top; back2(); gather(); verdict(1); const e=[...document.querySelectorAll('.res')].find(z=>z.dataset.t===t); if(e){ e.open=true; const q=e.closest('.oth'); if(q) q.open=true; scrollBy(0,e.getBoundingClientRect().top-y); } }; g.append(b); }); d.dataset.t=t; d.append(g); const hi=Invest.hint(t,BL.who); if(hi) d.append(el('small','hint',hi)); return d; }
+  const g=el('div','chips'); [{id:'ok',bn:ok0},...F.filter(f=>Invest.fitF(f.id,BL.who)||now.includes(f.id))].forEach(f=>{ const b=el('button','chip'); b.append(el('span','',two(f.bn,f.en))); b.setAttribute('aria-pressed',now.includes(f.id)); b.onclick=()=>{ let a=BL.fnd[t]||[]; a=a.includes(f.id)?a.filter(x=>x!==f.id):f.id==='ok'?['ok']:[...a.filter(x=>x!=='ok'),f.id]; if(a.length) BL.fnd[t]=a; else delete BL.fnd[t]; const y=d.getBoundingClientRect().top; back2(); gather(); verdict(1); const e=[...document.querySelectorAll('.res')].find(z=>z.dataset.t===t); if(e){ e.open=true; const q=e.closest('.oth'); if(q) q.open=true; scrollBy(0,e.getBoundingClientRect().top-y); } }; g.append(b); }); d.dataset.t=t; d.append(g); const hi=Invest.hint(t,BL.who); if(hi) d.append(el('small','hint',hi)); return d; }
 async function go(){
   const my=++job; $('go').disabled=true; const d=el('div'); d.append(el('h2','','বিশ্লেষণ চলছে…')); const p=el('progress'); p.id='pg'; p.max=1; p.value=0; const pt=el('p','hint',''); pt.id='pgt'; d.append(p,pt,el('p','hint','প্রথমবার মডেল নামাতে কিছু সময় লাগবে।')); ro().replaceChildren(d); if(innerWidth<=820) d.scrollIntoView({block:'center'}); await paint();
   try{ await ({ecg:runECG,cxr:runCXR,blood:runBlood,pt:runBlood})[mode](my); if(my===job&&innerWidth<=820) ro().scrollIntoView({block:'start'}); }catch(e){ console.error(e); if(my===job) say('বিশ্লেষণ করা গেল না। ইন্টারনেট দেখে আবার চেষ্টা করুন। ('+String(e.message||e).slice(0,120)+')',1); }
