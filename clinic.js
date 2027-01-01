@@ -34,16 +34,24 @@ function rank(sel,no,vals,qual,who){
     out.push({id:d.id,en:d.en,bn:d.bn,next:d.next,urgent:d.urgent,pg:d.pg,z,es,el:[...new Set([...el,...(bx?bx.ks:[])])],bp,bx,d}); if(bp) used.add(bx.id); }
   const mx=Math.max(...out.map(o=>o.z)); let t=0; for(const o of out){ o.w=Math.exp(o.z-mx); t+=o.w; } for(const o of out) o.p=o.w/t; out.sort((a,b)=>b.p-a.p); return {all:out,B,S,L};
 }
+// broad entry -> its specific forms: only one of the two takes a place in the list
+const UMB={}; for(const f of 'neph:mcd fsgs,nephritic:mcgn alport,chd:asd fallot coarct eisen,cardiomyo:hocm arvc restcm ppcm takots,pneumoco:asbest,hypothy:myxcoma hashi iodef,graves:thystorm toxad ppthy,obstjaun:cholca,aiha:g6pd hsph cold_ag,cordcomp:tmyel cauda cermy mscc nmo speab,mechback:disch lstenos spondl,muscdys:sma,anxdis:ocd phobx ptsd healthax,depress:ppdep adjust,hypopit:sheeh,piles:fissure,skinca:bcc scc melan actk,alcliv:alchep,hep:hevh,cholang:rpc,gerd:hiatus barrett strict,stone:mspong,gallst:chchole postcc,tb:ntm,scrub:endtyph,mega:atrgast,gastca:gaslym,jev:adem,thal:alphat,htn:pgest,eczema:contd sebder gravec pomph lsimp,psori:pustps,acne:rosac,pemph:eba,thynod:thyca riedel,dement:ftd cjd,neurop:cmt cidp mmult,pneum:hap asppn,gastroent:fpois noro campy,immdef:phagd,iih:iihx brtum hydroc brmet,mm:plasmc,leuk:apml,pan_v:takay cryog kawas,osteomy:cno,dm:mody t3cdm,ckd:dkd cin,epilep:febsz statep pnes,meniere:vestn,opp:imsyn,strepth:scarlet,hivinf:phiv,vt:longqt,syphilis:consyph,crc:polyps,ischbow:iscol chrmes,gynae:endomb,lymphoma:gaslym ctcl,frozen:calcp,ugib:varic acgast,osa:csa,asthma:occast,ipf:nsip druglung,tinea:onych,hpt:hcalm fhh,myositis:ibm,vitdd:xlh,retrofib:pujo,af:flutter,mitral:mvp'.split(',')){ const [u,c]=f.split(':'); for(const x of c.split(' ')) UMB[x]=u; }
+function fold(A){ const by=Object.fromEntries(A.map(o=>[o.id,o])), gone=new Set();
+  for(const o of A){ const u=by[UMB[o.id]]; if(!u||gone.has(o)) continue; if(gone.has(u)){ continue; }
+    const own=o.es.some(s=>o.d.s[s]===3&&raw(u.d,s)<.1);
+    if(o.es.length&&own&&o.p>=u.p*.05){ gone.add(u); o.p+=u.p; if(u.bp>o.bp){ o.bp=u.bp; o.bx=u.bx; o.el=[...new Set([...o.el,...u.bx.ks])]; } }
+    else { gone.add(o); u.p+=o.p; if(o.es.length&&o.es.length>=u.es.length||o.es.length>1&&o.p>=u.p*.03){ u.sub=u.sub||[]; if(u.sub.length<2) u.sub.push(o); } } }
+  return A.filter(o=>!gone.has(o)).sort((a,b)=>b.p-a.p); }
 const near=(a,b)=>a.d.b.some(x=>b.d.b.includes(x));
 // final list: at most three. A disease the blood alone proves is never pushed out by symptoms.
 function diagnose(sel,no,vals,qual,who,skip=[]){
-  const R=rank(sel,no,vals,qual,who), A=R.all, {B}=R, need=R.S.length>=3?2:1, good=A.filter(o=>o.es.length>=Math.min(need,R.S.length)||o.bp>=.6&&o.es.length);
+  const R=rank(sel,no,vals,qual,who); R.all=fold(R.all); const A=R.all, {B}=R, need=R.S.length>=3?2:1, good=A.filter(o=>o.es.length>=Math.min(need,R.S.length)||o.bp>=.6&&o.es.length);
   let top=[]; for(const o of good){ if(top.length>=3) break; if(top.length&&o.p<Math.max(.03,top[0].p*.06)) break; if(top.some(t=>near(t,o)&&t.el.join()===o.el.join()&&t.d.b[0]===o.d.b[0])) continue; top.push(o); }
   if(!top.length&&A[0]&&A[0].es.length) top=[A[0]];
   const have=new Set(top.flatMap(o=>o.d.b)), proof=B.all.filter(d=>d.p>=.8&&!have.has(d.id)&&!/^(acd|esr|eos|lym|neutro|bact|micro|macro|pan|renalan|et|lipid|vitd|pre|gout|acr)/.test(d.id));
   // one serious disease worth excluding, if none made the list
   if(!top.some(o=>o.urgent)){ const u=good.find(o=>o.urgent&&o.p>=.035&&!top.includes(o)); if(u){ if(top.length>=3) top.pop(); u.watch=true; top.push(u); } }
-  const e=top.map(o=>({id:o.id,en:o.en,bn:o.bn,next:o.next,urgent:o.urgent,pg:o.pg,watch:o.watch,sign:o.bp>=.6&&o.bx.bn!==o.bn?[o.bx.bn,o.bx.en]:null,p:Math.min(.95,Math.max(.12,o.p)),sure:o.p>=.5&&o.es.length+Math.min(2,o.el.length)>=3||o.bp>=.85&&o.es.length>0,es:R.S.filter(s=>o.es.includes(s)),ks:o.el.slice(0,6)}));
+  const e=top.map(o=>({id:o.id,en:o.en,bn:o.bn,next:o.next,urgent:o.urgent,pg:o.pg,watch:o.watch,sub:(o.sub||[]).map(x=>({id:x.id,bn:x.bn,en:x.en,next:x.next,urgent:x.urgent})),sign:o.bp>=.6&&o.bx.bn!==o.bn?[o.bx.bn,o.bx.en]:null,p:Math.min(.95,Math.max(.12,o.p)),sure:o.p>=.5&&o.es.length+Math.min(2,o.el.length)>=3||o.bp>=.85&&o.es.length>0,es:R.S.filter(s=>o.es.includes(s)),ks:o.el.slice(0,6)}));
   for(const d of proof.slice(0,2)){ const x={id:d.id,en:d.en,bn:d.bn,next:d.next,urgent:d.urgent,p:d.p,sure:true,es:[],ks:d.ks,lab:true}; if(e.length>=3){ const i=e.map(q=>!!q.lab).lastIndexOf(false); if(i<1) break; e.splice(i,1); } e.push(x); }
   e.sort((a,b)=>(b.urgent&&b.p>=.2)-(a.urgent&&a.p>=.2)||b.p-a.p);
   const seen=new Set(e.flatMap(x=>x.ks)), miss=R.S.filter(s=>!e.some(x=>x.es.includes(s)));
