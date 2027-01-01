@@ -126,14 +126,14 @@ async function runECG(my){
   out.append(el('h2','',head));
   if(bad) out.append(el('div','note r','ছবিটি ভালোভাবে পড়া যায়নি, তাই এই ফল ভরসা করবেন না। চার কোণ ও লিড সাজানো ঠিক করে, বা সোজা করে নতুন ছবি তুলে আবার দিন।'));
   if(strong.concat(weak).some(h=>ECG[h[0]][3])) out.append(el('div','note r','বুকে ব্যথা, শ্বাসকষ্ট, ঘাম বা অজ্ঞান হওয়ার লক্ষণ থাকলে এখনই হাসপাতালে যান।'));
-  const ax=m.axis===null?'–':bn(m.axis)+'°', axn=m.axis===null?'এক্সিস':m.axis<-30?'এক্সিস, বাঁয়ে সরা':m.axis>90?'এক্সিস, ডানে সরা':'এক্সিস, স্বাভাবিক';
-  const N=el('div','nums'); [[m.hr===null?'–':bn(m.hr),'হার্ট রেট / মিনিট'],[m.irr===null?'–':m.irr>.15?'অনিয়মিত মনে হচ্ছে':'নিয়মিত','ছন্দ'],[ax,axn]].forEach(([a,b])=>{const d=el('div');d.append(el('b','',a),el('span','',b));N.append(d);}); out.append(N);
+  const ax=m.axis===null?'–':bn(m.axis)+'°', axn=m.axis===null?'':m.axis<-30?'Left deviation (বাঁয়ে সরা)':m.axis>90?'Right deviation (ডানে সরা)':'Normal (স্বাভাবিক)', rh=m.irr===null?'':m.irr>.15?'Irregular (অনিয়মিত)':'Regular (নিয়মিত)';
+  const N=el('div','nums'); [[m.hr===null?'–':bn(m.hr),'Heart rate (হার্ট রেট), /min'],[rh||'–','Rhythm (ছন্দ)'],[ax,'Axis (এক্সিস)'+(axn?': '+axn:'')]].forEach(([a,b])=>{const d=el('div');d.append(el('b','',a),el('span','',b));N.append(d);}); out.append(N);
   hit.forEach(([n,c])=>out.append(finding('div',ECG[n],c,c>=.8))); if(all>hit.length) out.append(more(all-hit.length));
   out.append(others(miss.map(x=>ECG[x[0]])),el('div','note'+(BL.me.age<18?' r':''),'মডেলটি বড়দের ECG দিয়ে শেখানো। ১৮ বছরের কম হলে ফল ভরসা করবেন না।'),el('div','note','এই অ্যাপ লম্বা QT, WPW, ব্রুগাডা, সেকেন্ড ও থার্ড ডিগ্রি ব্লক, VT এবং ইলেক্ট্রোলাইটের সমস্যা খোঁজে না। হার্ট অ্যাটাকের চিহ্ন প্রতি ৫ জনে প্রায় ১ জনে বাদ পড়তে পারে।'));
   out.append(el('h3','','ছবি থেকে যে রেখা পড়া হয়েছে'),el('p','hint','লাল রেখা কালো দাগের উপর না বসলে কোণ ঠিক করে আবার চালান।'));
   const c=el('canvas'); c.width=r.W; c.height=r.H; c.style.cssText='width:100%;border-radius:8px'; const g=c.getContext('2d'), im=g.createImageData(r.W,r.H); for(let i=0;i<r.W*r.H;i++){for(let j=0;j<3;j++)im.data[i*4+j]=r.P[j][i];im.data[i*4+3]=255;} g.putImageData(im,0,0);
   g.strokeStyle='#e00030'; g.lineWidth=3; r.trace.forEach(t=>{g.beginPath();t.y.forEach((y,i)=>i?g.lineTo(t.x0+i,y):g.moveTo(t.x0,y));g.stroke();}); out.append(c);
-  rep=['ECG (ইসিজি)',AIR,`Rate (হার্ট রেট): ${m.hr??'-'} /min, ${m.irr===null?'':m.irr>.15?'irregular (অনিয়মিত)':'regular (নিয়মিত)'}, axis (এক্সিস): ${m.axis??'-'}°`,...hit.map(([n,c])=>`${c>=.8?SURE.y:SURE.m}: ${two(ECG[n][1],ECG[n][0])}`),hit.length?'':NONE].filter(Boolean).join('\n');
+  rep=['ECG (ইসিজি)',AIR,`Heart rate (হার্ট রেট): ${m.hr===null?'-':m.hr+' /min'}`,`Rhythm (ছন্দ): ${rh||'-'}`,`Axis (এক্সিস): ${m.axis===null?'-':m.axis+'°, '+axn}`,...hit.map(([n,c])=>`${c>=.8?SURE.y:SURE.m}: ${two(ECG[n][1],ECG[n][0])}`),hit.length?'':NONE].filter(Boolean).join('\n');
   const w=el('div','row'); w.append(copyBtn()); out.append(w);
 }
 
