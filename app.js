@@ -362,7 +362,7 @@ function invlist(out,R,SL,W){
 }
 // last step: the doctor settles on one disease, then sees its first-line plan
 const DZI=Object.fromEntries(Clinic.DZ.map(d=>[d.id,d])), dzOf=id=>DZI[id]||Clinic.DZ.filter(d=>(d.b||[]).includes(id)).sort((a,b)=>b.pr-a.pr)[0];
-function findDz(q){ const n=q.toLowerCase().trim(), L=[]; if(n.length<2) return L; for(const d of Clinic.DZ){ const e=d.en.toLowerCase(), i=e.indexOf(n), j=d.bn.indexOf(q.trim()), s=i===0||j===0?0:i>0&&/\W/.test(e[i-1])||j>0&&/[\s(]/.test(d.bn[j-1])?1:i>0||j>0?2:-1; if(s>=0&&Clinic.okWho(d,BL.who)>0) L.push([s,-d.pr,d]); } return L.sort((a,b)=>a[0]-b[0]||a[1]-b[1]).slice(0,6).map(x=>x[2]); }
+function findDz(q){ const n=q.toLowerCase().trim(), L=[]; if(n.length<2) return L; for(const d of Clinic.DZ){ const e=d.en.toLowerCase(), i=e.indexOf(n), j=d.bn.toLowerCase().indexOf(n), s=i===0||j===0?0:i>0&&/\W/.test(e[i-1])||j>0&&/[\s(]/.test(d.bn[j-1])?1:i>0||j>0?2:-1; if(s>=0&&Clinic.okWho(d,BL.who)>0) L.push([s,-d.pr,d]); } return L.sort((a,b)=>a[0]-b[0]||a[1]-b[1]).slice(0,6).map(x=>x[2]); }
 function treat(out,R){
   const top=[...new Set(R.top.flatMap(d=>[d.id,...(d.sub||[]).map(x=>x.id)]).map(dzOf).filter(Boolean))], box=el('div','rx'), pl=el('div'), ch=el('div','chips'); box.id='rx';
   const set=id=>{ if(BL.dx!==id){ BL.dx=id; BL.rx=[]; } if(BL.pid) save(); draw(); };

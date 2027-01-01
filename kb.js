@@ -502,8 +502,8 @@ mds|Myelodysplastic syndrome|মাইলোডিসপ্লাস্টিক
 mf|Myelofibrosis|মাইলোফাইব্রোসিস|1|spleen3 fatigue3 satiety2 wtloss2 nsweat2 abdmass1|hb-3 ldh+2 wbc+1 wbc-1 ua+1|>50|Film (teardrop), JAK2, trephine।||1005|
 pv|Polycythaemia vera|পলিসাইথেমিয়া ভেরা|1|headache2 itch3 dizzy2 spleen2 clot2 bigtoe1 flushing2 hightbp1|hb+3 plt+2 wbc+2|>40|JAK2, EPO, SpO₂; রক্ত জমাটের ঝুঁকি।||1002|poly
 et|Essential thrombocythaemia|এসেনশিয়াল থ্রম্বোসাইথেমিয়া|1|clot2 numb1 headache1 epistaxis1 spleen1|plt+3|>40|CRP/ferritin দেখে JAK2, CALR।||1003|et
-itp|Immune thrombocytopenia (ITP)|ITP|2|petechiae3 pallbruise3 epistaxis2 bleedgum2 menorr2|plt-3||Film, HIV/HCV, ANA; Dengue (ডেঙ্গু) বাদ দিন; Bleeding (রক্তপাত) হলে জরুরি।||1006|itp
-ttp|Thrombotic microangiopathy (TTP / HUS)|TTP / HUS|1|petechiae2 confusion2 pallor3 fever2 oliguria2 blooddiar2 seizure1 jaundice2|plt-3 hb-3 cr+2 ldh+3 bil+2||আজই film-এ schistocyte; plasma exchange; platelet দেবেন না।|!|1013|tma
+itp|Immune thrombocytopenia (ITP)|প্লাটিলেট কমার রোগ|2|petechiae3 pallbruise3 epistaxis2 bleedgum2 menorr2|plt-3||Film, HIV/HCV, ANA; Dengue (ডেঙ্গু) বাদ দিন; Bleeding (রক্তপাত) হলে জরুরি।||1006|itp
+ttp|Thrombotic microangiopathy (TTP / HUS)|ছোট রক্তনালীতে জমাট বেঁধে রক্তকণিকা ভাঙা|1|petechiae2 confusion2 pallor3 fever2 oliguria2 blooddiar2 seizure1 jaundice2|plt-3 hb-3 cr+2 ldh+3 bil+2||আজই film-এ schistocyte; plasma exchange; platelet দেবেন না।|!|1013|tma
 haemoph|Haemophilia|হিমোফিলিয়া|1|haemarth3 bleedlong3 famhx3 pallbruise2 onejoint1||m<50|APTT, factor VIII/IX; IM injection ও NSAID নয়।||1007|
 vwd|von Willebrand disease|ভন উইলেব্র্যান্ড রোগ|1|epistaxis3 menorr3 pallbruise3 bleedlong3 famhx2 bleedgum2|hb-1||vWF antigen/activity, factor VIII, APTT।||1009|
 aps|Antiphospholipid syndrome|অ্যান্টিফসফোলিপিড সিনড্রোম|1|clot3 kneckulc3 legswell12 rash1 weakside1 livedo2 livedo2|plt-2 ana+1|f>15<60|Lupus anticoagulant, anticardiolipin, β2GP1 (১২ সপ্তাহ পর আবার)।||1013|
@@ -546,7 +546,7 @@ ibd_uc|Ulcerative colitis|আলসারেটিভ কোলাইটিস|2
 crohn|Crohn disease|ক্রোনস রোগ|1|abdpain3 diarlong3 wtloss3 rlqpain3 fever1 mouthulcer2 abdmass1 jointpain1 enodosum1 analpain2|infl+3 hb-2 plt+2 alb-2 b12-1 fer-1|>8|Calprotectin, ileocolonoscopy; আমাদের দেশে intestinal TB আগে বাদ দিন।||855|
 abdtb|Abdominal tuberculosis|পেটের যক্ষ্মা|2|abdpain3 feverlong3 wtloss3 ascites2 rlqpain2 diarlong2 nsweat2 abdmass2 anorexia2 tbcontact2 evefever3 constip1|infl+3 hb-2 alb-2 lym-1||USG/CT, ascitic ADA, ileocolonoscopy biopsy ও GeneXpert।||558|
 crc|Colorectal cancer|বৃহদন্ত্রের ক্যান্সার|2|bowelchg3 rectbleed2 wtloss2 abdpain2 pallor2 abdmass1 constip2 diarrhoea1 fatigue1 lowabd2 tenesm2|hb-2 mcv-1 fer-2 alp+1|>45|দ্রুত colonoscopy, CEA, CT।|!|846|
-ibs|Irritable bowel syndrome|IBS|5|abdpain3 bloat3 constip2 diarrhoea2 diarlong2 anxiety2 stoolease3 tenesm2 milk1||>12<50|Weight loss (ওজন কমা), রক্ত, রাতে ঘুম ভাঙা পায়খানা না থাকলে; CBC, CRP, calprotectin, tTG।||866|
+ibs|Irritable bowel syndrome|অন্ত্রের অতিসংবেদনশীলতা (IBS)|5|abdpain3 bloat3 constip2 diarrhoea2 diarlong2 anxiety2 stoolease3 tenesm2 milk1||>12<50|Weight loss (ওজন কমা), রক্ত, রাতে ঘুম ভাঙা পায়খানা না থাকলে; CBC, CRP, calprotectin, tTG।||866|
 divert|Diverticular disease|ডাইভার্টিকুলার রোগ|1|lowabd3 constip2 rectbleed2 fever2 suddlow2|neut+2 infl+2|>50|তীব্র হলে CT; পরে colonoscopy।||850|
 piles|Haemorrhoids or anal fissure|পাইলস / ফিশার|4|rectbleed3 constip3 analitch2 painstool2 analpain2|hb-1|>15|Proctoscopy; ৪০-এর উপরে হলে colonoscopy ভাবুন।||852|
 pancr|Acute pancreatitis|একিউট প্যানক্রিয়াটাইটিস|2|epigback3 nausea3 epigpain3 fever1 lowbp1 alcohol1 jaundice1 rigid1 mealpain1|amy+3 wbc+2 infl+2 glu+2 ca-2 alt+1 tg+1|>8|Lipase, USG (Stone (পাথর)), TG, Ca; fluid, ভর্তি।|!|869|panc
@@ -601,7 +601,7 @@ hypopit|Hypopituitarism|পিটুইটারি কম কাজ (Sheehan-�
 di|AVP deficiency or resistance (diabetes insipidus)|ডায়াবেটিস ইনসিপিডাস|1|polyuria3 thirst3 fatigue1 drymouth1|na+3 ca+1||Urine ও serum osmolality, water deprivation test।||740|hyperna
 siadh|Hyponatraemia / SIADH|সোডিয়াম কম (SIADH)|2|confusion3 nausea2 headache2 seizure2 drughx2 fatigue2 smoker1 hiccup1|na-3||Urine Na ও osmolality; ওষুধ, ফুসফুস ও মস্তিষ্কের কারণ; ধীরে ঠিক করুন।|!|664|hypona
 hypokal|Hypokalaemia / periodic paralysis|পটাশিয়াম কম|2|legweak3 proxweak3 cramps1 fatigue2 palpit2 constip2 diarrhoea2 drughx1 ascweak1|k-3 mg-1||ECG, Mg; diuretic, Vomiting (বমি), Diarrhoea (ডায়রিয়া), thyroid (TSH)।|!|669|hypok
-pcos|Polycystic ovary syndrome|PCOS|4|amenorr3 hirsut3 wtgain3 infert2 pigment1 hairloss1 darkfold2|glu+1 tg+1|F>11<45|Testosterone, LH/FSH, prolactin, TSH, pelvic USG, OGTT।||715|
+pcos|Polycystic ovary syndrome|ওভারিতে বহু সিস্টের রোগ (PCOS)|4|amenorr3 hirsut3 wtgain3 infert2 pigment1 hairloss1 darkfold2|glu+1 tg+1|F>11<45|Testosterone, LH/FSH, prolactin, TSH, pelvic USG, OGTT।||715|
 menop|Menopause|মেনোপজ|4|flushing3 sweat2 amenorr3 insomnia2 lowmood1 libido1 palpit1 nsweat2 anxiety2 frequency1||F>42|৪৫-এর উপরে লক্ষণই যথেষ্ট; অস্বাভাবিক Bleeding (রক্তপাত) হলে পরীক্ষা।||712|
 hypogon|Male hypogonadism / Klinefelter syndrome|পুরুষ হরমোন কম|1|libido3 infert3 gynaeco2 fatigue2 sleepfly2 lowmood1|hb-1|M>12|সকালের testosterone, LH, FSH; karyotype।||712|
 turner|Turner syndrome or delayed puberty|টার্নার সিনড্রোম / বয়ঃসন্ধি দেরি|1|sleepfly3 amenorr3 infert2 hightbp1 birth1||F<30|FSH, LH, karyotype।||716|
@@ -615,7 +615,7 @@ mi|Acute coronary syndrome / myocardial infarction|হার্ট অ্যা�
 angina|Stable angina|এনজাইনা|3|exchest3 exdysp2 hightbp2 diabhx2 smoker2 famhx1 radarm2|chol+2 glu+1|>40|ECG, echo, lipid, CT coronary angiography।||463|
 hf|Heart failure|হার্ট ফেইলিওর|4|orthop3 exdysp3 oedema3 fatigue3 jvp3 liverbig2 ascites1 cough2 hightbp2 palpit1 murmur1 pinkfroth2 nocturia1 wtloss1 swellall2 recmi2|bnp+3 na-2 cr+2 alt+1 hb-1|>40|NT-proBNP, echo, ECG, X-ray।||440|hf
 af|Atrial fibrillation|অ্যাট্রিয়াল ফিব্রিলেশন|3|irregpul3 palpit3 dyspnoea2 fatigue2 dizzy1 chestpain1 syncope1|tsh-1|>45|ECG, TSH, echo; CHA₂DS₂-VA score।||450|
-svt|Supraventricular tachycardia|SVT|2|palpit3 dizzy2 chestpain1 polyuria1 syncope1 anxiety1 suddpalp3||>3|লক্ষণের সময় ECG; electrolytes, TSH।||452|
+svt|Supraventricular tachycardia|হার্টের উপরের অংশ থেকে দ্রুত গতি (SVT)|2|palpit3 dizzy2 chestpain1 polyuria1 syncope1 anxiety1 suddpalp3||>3|লক্ষণের সময় ECG; electrolytes, TSH।||452|
 avb|Complete heart block / sick sinus syndrome|হার্ট ব্লক|1|syncope3 dizzy3 fatigue2 exdysp1|k+1 tsh+1|>50|আজই ECG; pacemaker।|!|447|
 vt|Ventricular tachycardia|ভেন্ট্রিকুলার ট্যাকিকার্ডিয়া|1|palpit3 syncope3 lowbp2 chestpain2 dyspnoea2 recmi1|k-2 mg-2 trop+2||এখনই ECG ও ভর্তি; K, Mg।|!|454|
 dissec|Aortic dissection|মহাধমনি ছিঁড়ে যাওয়া|1|tearing3 chestpain3 hightbp3 backpain2 syncope2 weakside1 legweak1|trop+1|>40|এখনই CT aortogram; anticoagulant নয়; BP কমান।|!|481|
@@ -645,7 +645,7 @@ asthma|Asthma|হাঁপানি|5|wheeze3 nightcough3 dyspnoea3 cough3 famhx
 copd|COPD|সিওপিডি|4|exdysp3 coughlong3 sputum3 smoker3 wheeze3 cough3 cyanosis1 oedema1 recinf1 dust1 morninghead1 haemopt1|hb+1|>40|Spirometry, X-ray, SpO₂।||543|
 bronchie|Bronchiectasis|ব্রঙ্কিয়েকটেসিস|2|sputum3 coughlong3 haemopt3 recinf3 clubbing2 dyspnoea2 fever1 pleurit1 fatigue1|infl+2 neut+1 hb-1||HRCT, sputum culture।||548|
 cf|Cystic fibrosis|সিস্টিক ফাইব্রোসিস|0|sputum3 recinf3 steator3 sleepfly2 infert2 cough2 diabhx1|glu+1|<30|Sweat chloride, gene।||549|
-abpa|Allergic bronchopulmonary aspergillosis|ABPA|1|wheeze3 cough3 sputum2 fever1 haemopt1 dyspnoea2|eos+3|>8|Total IgE, Aspergillus IgE, HRCT।||565|
+abpa|Allergic bronchopulmonary aspergillosis|ছত্রাকের অ্যালার্জিতে ফুসফুসের রোগ (ABPA)|1|wheeze3 cough3 sputum2 fever1 haemopt1 dyspnoea2|eos+3|>8|Total IgE, Aspergillus IgE, HRCT।||565|
 aspergil|Aspergilloma / invasive aspergillosis|অ্যাসপারজিলোসিস|1|haemopt3 cough3 fever2 wtloss1 steroiduse2 dyspnoea2 pleurit1 immsup2|neut-1 infl+2|>10|CT, galactomannan, sputum fungal culture।||565|
 lungabs|Lung abscess / empyema|ফুসফুসে ফোঁড়া / এম্পায়েমা|2|fever3 sputum3 pleurit3 wtloss2 chills2 clubbing1 haemopt1 alcohol1 feverlong2|neut+3 wbc+3 infl+3 hb-1 plt+2 alb-2|>3|X-ray/CT, pleural tap (pH), drainage।|!|534|
 lungca|Lung cancer|ফুসফুসের ক্যান্সার|3|coughlong3 haemopt3 wtloss3 smoker3 hoarse2 clubbing2 chestpain1 dyspnoea2 bonepain1 facepuff1 nodes1 wheeze1|ca+2 na-2 hb-1 alp+1 plt+1|>45|X-ray, CT chest, biopsy।|!|567|
@@ -661,7 +661,7 @@ rhinitis|Allergic rhinitis / sinusitis|অ্যালার্জিক সর�
 bronchitis|Acute bronchitis / common cold|সর্দিকাশি / ব্রঙ্কাইটিস|5|cough3 sputum2 runny3 sorethr2 fever1 wheeze1 hoarse1|||সাধারণত নিজে সারে; ৩ সপ্তাহের বেশি হলে X-ray ও TB পরীক্ষা।||550|
 laryngca|Laryngeal disease (laryngitis, tumour)|স্বরযন্ত্রের রোগ|2|hoarse3 smoker2 dysphag2 nodes1 cough2 stridor2|||৩ সপ্তাহের বেশি গলা ভাঙা থাকলে ENT, laryngoscopy।||592|
 pneumoco|Occupational lung disease (silicosis, asbestosis)|পেশাগত ফুসফুস রোগ|1|exdysp3 coughlong2 clubbing1 dust3||>40|পেশার ইতিহাস, X-ray/HRCT; TB পরীক্ষা।||579|
-ards|Acute respiratory distress syndrome|ARDS|1|dyspnoea3 suddysp3 cyanosis3 lowbp2 fever2 confusion1|infl+2 plt-1||ICU; কারণের চিকিৎসা।|!|238|
+ards|Acute respiratory distress syndrome|ফুসফুসের তীব্র প্রদাহে শ্বাস বিকল (ARDS)|1|dyspnoea3 suddysp3 cyanosis3 lowbp2 fever2 confusion1|infl+2 plt-1||ICU; কারণের চিকিৎসা।|!|238|
 ra|Rheumatoid arthritis|রিউমাটয়েড আর্থ্রাইটিস|3|jointswell3 morstiff3 jointpain3 fatigue2 dryeye1 wtloss1 numb1 redeye1 fever1 nodule1 shoulder1 kneepain2 heelpain1 wrist1|ra+3 ccp+3 infl+3 hb-2 plt+2 alp+1|>16|Anti-CCP, RF, হাত-পায়ের X-ray; দ্রুত DMARD।||1053|ra
 oa|Osteoarthritis|অস্টিওআর্থ্রাইটিস (হাড় ক্ষয়)|5|jointpain3 backpain1 wtgain2 useworse3 kneepain3 neckpain1 shoulder1 kneepain3 hippain2 twist1||>45|X-ray; ব্যায়াম, ওজন কমানো; ESR স্বাভাবিক থাকে।||1040|
 gout|Gout|গেঁটে বাত|3|bigtoe3 onejoint3 alcohol1 hightbp1 fever1 jointpain2 wrist1 elbow1 kneepain1 ankle2|ua+3 infl+2 neut+1 cr+1 tg+1|m>30|Joint fluid crystal; attack-এ uric acid স্বাভাবিক হতে পারে।||1046|gout
@@ -679,7 +679,7 @@ myositis|Polymyositis / dermatomyositis|মায়োসাইটিস|1|prox
 gca|Giant cell arteritis|জায়ান্ট সেল আর্টেরাইটিস|1|temphead3 vision2 girdle3 wtloss2 fever1 fatigue2 suddvis3|infl+3 hb-2 plt+2 alp+2|>50|দেখা কমার ঝুঁকি: আজই steroid, ESR/CRP, temporal USG/biopsy।|!|1072|
 pmr|Polymyalgia rheumatica|পলিমায়ালজিয়া রিউমেটিকা|1|girdle3 morstiff3 fatigue2 wtloss1 myalgia2 neckpain2 shoulder3 hippain1|infl+3 hb-1 alp+1|>50|ESR/CRP, CK স্বাভাবিক; কম মাত্রার steroid-এ দ্রুত সাড়া।||1072|
 vasc|ANCA vasculitis (GPA, MPA)|ANCA ভাসকুলাইটিস|1|haemopt3 haematuria2 epistaxis3 wtloss2 feverlong2 jointpain2 petechiae2 eyepain1 numb2 deaf1 runny1|infl+3 cr+3 hb-2 plt+2 neut+1|>15|ANCA, urine microscopy, CT; biopsy।|!|1073|
-egpa|Eosinophilic granulomatosis with polyangiitis|EGPA|1|wheeze3 numb3 runny2 rash2 wtloss1|eos+3 infl+2|>15|ANCA, nerve conduction, biopsy।||1074|
+egpa|Eosinophilic granulomatosis with polyangiitis|হাঁপানিসহ রক্তনালীর প্রদাহ (EGPA)|1|wheeze3 numb3 runny2 rash2 wtloss1|eos+3 infl+2|>15|ANCA, nerve conduction, biopsy।||1074|
 pan_v|Polyarteritis nodosa / Takayasu / other vasculitis|অন্য ভাসকুলাইটিস|1|feverlong2 wtloss3 hightbp2 numb2 abdpain2 rash1 claudic2 testis1 fever2 myalgia2 jointpain2 petechiae2 skinulcer1 livedo2 gangr1|infl+3 hb-1 hbsag+1|<50|Angiography, HBsAg; দুই হাতের BP ও pulse।||1073|
 igav|IgA vasculitis (Henoch–Schönlein)|IgA ভাসকুলাইটিস (HSP)|1|petechiae3 jointpain3 abdpain3 haematuria2 blooddiar1 melaena1 rectbleed1||<30|Urine R/E বারবার, creatinine।||1075|
 behcet|Behçet disease|বেহচেট রোগ|1|mouthulcer3 genulcer3 eyepain2 jointpain2 enodosum2 clot1 boil1 vision1|infl+1|>12<50|লক্ষণেই ধরা হয়; চোখ পরীক্ষা।||1075|
@@ -715,7 +715,7 @@ dement|Dementia (Alzheimer, vascular)|ডিমেনশিয়া|3|memory3 c
 neurop|Peripheral neuropathy|হাত-পায়ের স্নায়ু দুর্বলতা|4|numb3 unsteady1 diabhx2 alcohol1 skinulcer1 drughx1 wasting1 footulc2 footdrop2 battery1|glu+2 b12-2|>18|Glucose, B12, TSH, creatinine, NCS; Leprosy (কুষ্ঠ) দেখুন।||1237|
 cts|Carpal tunnel syndrome|কারপাল টানেল সিনড্রোম|3|numb3 handnight3 wasting1 wrist2|tsh+1|>20|রাতে বুড়ো, তর্জনী ও মধ্যমা Tingling (ঝিনঝিন); NCS; TSH।||1238|
 bell|Bell palsy|বেলস পালসি|3|facedroop3 smell1 watery2|||কপালেও Weakness (দুর্বলতা); ৭২ ঘণ্টার মধ্যে steroid; চোখ রক্ষা।||1177|
-bppv|Benign positional vertigo|BPPV|4|vertigo3 dizzy3 nausea2 posvert3||>18|Dix–Hallpike, Epley।||1172|
+bppv|Benign positional vertigo|মাথা নাড়ালে মাথা ঘোরা (BPPV)|4|vertigo3 dizzy3 nausea2 posvert3||>18|Dix–Hallpike, Epley।||1172|
 meniere|Ménière disease / vestibular neuritis|মেনিয়ার রোগ|2|vertigo3 nausea3 tinnitus3 deaf3 dizzy2||>18|Audiogram; একপাশে কম শুনলে MRI।||1172|
 cordcomp|Spinal cord compression / transverse myelitis|স্পাইনাল কর্ডে চাপ|2|legweak3 backpain3 numb3 poorflow2 constip2 unsteady2 oliguria1 incont2 suddret2|infl+1 alp+1||আজই MRI spine।|!|1234|
 mnd|Motor neuron disease|মোটর নিউরন রোগ|1|slurred3 dysphag3 cramps2 wtloss2 proxweak1 legweak2 behav1 wasting3 twitch3 choke2 armweak3|ck+1|>45|EMG; B12, TSH; অনুভূতি ঠিক থাকে।||1215|
@@ -749,7 +749,7 @@ pid|Pelvic inflammatory disease|তলপেটের সংক্রমণ (PID
 immdef|Primary immunodeficiency|জন্মগত রোগপ্রতিরোধ কমা|1|recinf3 diarlong1 sleepfly1 famhx1 sputum1|glob-3 lym-1|<50|IgG, IgA, IgM; HIV, sugar।||71|
 amyloid|Amyloidosis|অ্যামাইলয়েডোসিস|0|frothy2 oedema2 numb2 tongue1 pallbruise2 exdysp2 liverbig1 petechiae1 handnight1|alb-2 alp+2 cr+1 bnp+1|>45|Protein electrophoresis, biopsy Congo red।||76|neph
 occultca|Occult malignancy|লুকানো ক্যান্সার|2|wtloss3 anorexia3 fatigue3 pallor1 feverlong1 clot2|infl+2 hb-2 alb-2 alp+1 ca+1 plt+1|>50|CT chest-abdomen, বয়স অনুযায়ী পরীক্ষা।||819|
-mgus|Monoclonal gammopathy of uncertain significance|MGUS|1|fatigue1 numb1|glob+2 infl+1|>55|Protein electrophoresis, free light chain; বছরে একবার দেখা।||1000|
+mgus|Monoclonal gammopathy of uncertain significance|রক্তে অস্বাভাবিক প্রোটিন, ক্যান্সার নয় (MGUS)|1|fatigue1 numb1|glob+2 infl+1|>55|Protein electrophoresis, free light chain; বছরে একবার দেখা।||1000|
 radent|Radiation enteropathy|রেডিওথেরাপির পর অন্ত্রের সমস্যা|0|diarrhoea3 rectbleed2 abdpain2 nausea2 wtloss1 tenesm1|hb-1 b12-1|>25|Radiotherapy-র ইতিহাস; colonoscopy।||841|
 pseudo|Chronic intestinal pseudo-obstruction|অন্ত্রের ছদ্ম বাধা|0|nausea3 ascites2 abdpain3 constip2 diarrhoea1 wtloss2 bloat3 mealpain2 dysphag1|k-1||X-ray/CT; thyroid, ওষুধ, connective tissue রোগ দেখুন।||844|
 miccol|Microscopic colitis / bile acid diarrhoea|মাইক্রোস্কোপিক কোলাইটিস|1|diarlong3 drughx2 wtloss1||>35|Colonoscopy স্বাভাবিক দেখালেও biopsy।||858|
@@ -763,7 +763,7 @@ copois|Carbon monoxide or other poisoning|কার্বন মনোক্স�
 arsenic|Chronic arsenic poisoning|আর্সেনিকোসিস|2|pigment3 scaly2 numb3 skinulcer2 fatigue2 palmthick3 nausea2 diarrhoea2 wtloss1 hairloss1 anorexia1 unsteady1 wasting1 gangr1 liverbig1 spleen1|hb-1 alt+1|>8|নলকূপের পানি, হাতের তালু-পায়ের তলা দেখুন; urine arsenic।||273|
 heatst|Heat stroke / heat exhaustion|হিট স্ট্রোক|2|fever3 confusion3 lowbp2 nausea2 dizzy2 cramps2 headache2 tremor1|ck+3 cr+2 na+1 alt+2||এখনই ঠান্ডা করুন, IV fluid, Na, CK।|!|300|rhab
 rhabd|Rhabdomyolysis|র‍্যাবডোমায়োলাইসিস|1|myalgia3 darkurine3 proxweak2 immob1 drughx2 oliguria2 exmyo2|ck+3 cr+2 k+2 alt+2 ca-1||CK, K, urine; বেশি fluid।|!|686|rhab
-dicx|Disseminated intravascular coagulation|DIC|1|petechiae3 pallbruise3 fever2 lowbp2 bleedgum2 postpart2|plt-3 inr+3 hb-2||PT, APTT, fibrinogen, D-dimer; মূল কারণের চিকিৎসা।|!|1014|dic
+dicx|Disseminated intravascular coagulation|রক্ত জমাট বাঁধার গুরুতর সমস্যা (DIC)|1|petechiae3 pallbruise3 fever2 lowbp2 bleedgum2 postpart2|plt-3 inr+3 hb-2||PT, APTT, fibrinogen, D-dimer; মূল কারণের চিকিৎসা।|!|1014|dic
 gdmx|Gestational diabetes|গর্ভকালীন ডায়াবেটিস|3|wtgain1 thirst1 polyuria1 famhx2|glu+3|P|OGTT, খাবার নিয়ন্ত্রণ, sugar মাপা; প্রসবের ৬ সপ্তাহ পর আবার।||1308|gdm
 goodp|Anti-GBM (Goodpasture) disease|গুডপাসচার রোগ|0|haemopt3 haematuria3 oliguria3 dyspnoea2 smoker1|cr+3 hb-3|>12|Anti-GBM, ANCA; আজই nephrology।|!|615|
 cpulm|Cor pulmonale / type 2 respiratory failure|কর পালমোনালি|1|oedema3 cyanosis3 confusion2 dyspnoea3 smoker2 jvp2|hb+2 hco3+3|>45|Blood gas; oxygen মেপে দিন।|!|529|
@@ -832,7 +832,7 @@ rsv|Respiratory syncytial virus infection|RSV সংক্রমণ|1|cough2 whe
 lcovid|Long COVID|দীর্ঘ কোভিড|1|fatigue3 exdysp2 memory2 smell2 insomnia2 palpit2 myalgia1 cough1 dizzy2 headache2 lowmood1 jointpain1||>10|অন্য কারণ বাদ দেওয়া, SpO₂, ECG।||351|
 tbe|Tick-borne encephalitis|টিক-বাহিত এনসেফালাইটিস|0|tick3 fever2 headache2 confusion2 neckstiff1 myalgia1|||IgM, CSF।|!|352|
 pml|Progressive multifocal leucoencephalopathy (JC virus)|PML (জেসি ভাইরাস)|0|immsup3 weakside2 vision2 memory2 unsteady2 slurred1|hiv+2 lym-1|>15|MRI, CSF JC PCR।||1222|
-htlv|HTLV-1 infection (leukaemia / myelopathy)|HTLV-1|0|legweak3 incont2 nodes2 rash1 numb1 libido1|lym+2 ca+2|>25|HTLV-1 serology, film।||353|
+htlv|HTLV-1 infection (leukaemia / myelopathy)|HTLV-1 ভাইরাসের সংক্রমণ|0|legweak3 incont2 nodes2 rash1 numb1 libido1|lym+2 ca+2|>25|HTLV-1 serology, film।||353|
 tss|Toxic shock syndrome (staphylococcal / streptococcal)|টক্সিক শক সিনড্রোম|1|fever3 redall3 lowbp3 peel2 diarrhoea1 confusion1 myalgia1 sorethr1 headache1 nausea1|plt-2 cr+2 ck+1 alt+1 neut+2 ca-1||জরুরি culture, উৎস দূর, clindamycin।|!|354|
 scarlet|Streptococcal scarlet fever|স্কারলেট ফিভার|1|sorethr3 fever2 redall2 rash2 redtongue3 peel1|neut+2 infl+1|<20|Throat swab, ASO।||355|
 tropulc|Tropical ulcer|ট্রপিক্যাল আলসার|1|skinulcer3 footulc1 eschar1|||Swab; পরিষ্কার ও antibiotic।||356|
@@ -1023,11 +1023,11 @@ rpc|Recurrent pyogenic cholangitis|বারবার পিত্তনাল�
 cholca|Cholangiocarcinoma or ampullary carcinoma|পিত্তনালীর / অ্যাম্পুলার ক্যান্সার|1|jaundice3 itch2 palestool2 darkurine2 wtloss2 ruqpain2|bil+3 alp+3 hb-1|>45|CT/MRCP, ERCP brush, CA19-9।|!|936|
 postcc|Post-cholecystectomy syndrome or sphincter of Oddi disorder|পিত্তথলি কাটার পর ব্যথা|1|ruqpain2 epigpain2 mealpain1 bloat1 immob1 diarrhoea1|alp+1 alt+1|>20|LFT, MRCP।||937|
 htr|Transfusion reaction|রক্ত দেওয়ার প্রতিক্রিয়া|1|duringtx3 fever2 chills2 loinpain2 darkurine2 wheal1 lowbp1 dyspnoea1|bil+1 ldh+1 hb-1||রক্ত বন্ধ, গ্রুপ আবার মেলানো, DAT।|!|960|
-gvhd|Graft-versus-host disease|GVHD|0|transpl3 rash3 diarrhoea3 jaundice2|bil+2 alp+2||Skin/অন্ত্র biopsy।|!|966|
+gvhd|Graft-versus-host disease|প্রতিস্থাপনের পর দাতার কোষের আক্রমণ (GVHD)|0|transpl3 rash3 diarrhoea3 jaundice2|bil+2 alp+2||Skin/অন্ত্র biopsy।|!|966|
 hsph|Hereditary spherocytosis or elliptocytosis|স্ফেরোসাইটোসিস|1|jaundice3 spleen3 pallor2 famhx3 ruqpain1|hb-2 ret+3 bil+2 ldh+2|<40|Film, DAT negative, EMA।||978|
 g6pd|G6PD or pyruvate kinase deficiency|G6PD স্বল্পতা|1|drughx3 darkurine3 jaundice3 pallor2 backpain1|hb-2 ret+2 bil+2 ldh+3|m|Film, G6PD (পরে আবার)।||979|
 cold_ag|Cold agglutinin disease|কোল্ড অ্যাগ্লুটিনিন|0|raynaud3 pallor2 cyanosis2 darkurine1 coldexp1|hb-2 mcv+2 ret+2 ldh+2|>45|DAT (C3), গরম করা sample।||980|
-pnh|Paroxysmal nocturnal haemoglobinuria|PNH|0|darkurine3 clot3 pallor2 abdpain1|hb-2 ldh+3 plt-2 wbc-1 ret+2|<60|Flow cytometry (CD55/59)।||981|
+pnh|Paroxysmal nocturnal haemoglobinuria|রাতে রক্তকণিকা ভাঙার রোগ (PNH)|0|darkurine3 clot3 pallor2 abdpain1|hb-2 ldh+3 plt-2 wbc-1 ret+2|<60|Flow cytometry (CD55/59)।||981|
 alphat|Alpha-thalassaemia|আলফা থ্যালাসেমিয়া|1|pallor2 famhx2 spleen1|mcv-3 hb-1||HPLC স্বাভাবিক হতে পারে; gene।||984|
 apml|Acute promyelocytic leukaemia|APML (রক্তপাতসহ লিউকেমিয়া)|0|pallbruise3 bleedgum3 petechiae3 epistaxis2 fever1 menorr1|plt-3 inr+3 hb-2 wbc-2||আজই film, fibrinogen, হেমাটোলজি।|!|988|
 hairy|Hairy cell or prolymphocytic leukaemia|হেয়ারি সেল লিউকেমিয়া|0|spleen3 recinf3 fatigue2|hb-2 wbc-2 plt-2 mono-2|m>40|Film, flow cytometry।||993|
@@ -1055,7 +1055,7 @@ relpoly|Relapsing polychondritis|রিল্যাপসিং পলিকন�
 vexas|VEXAS syndrome|VEXAS সিনড্রোম|0|feverlong2 earred2 rash2 dyspnoea1 clot1|mcv+3 hb-3 infl+3 plt-1|M>50|UBA1 gene, marrow।||1075|
 xlh|Hypophosphataemic rickets or tumour-induced osteomalacia|ফসফেট কমে হাড় নরম|0|bonepain3 proxweak2 fracture2 famhx1 curve1 sleepfly1 jointpain1 toothgum1|phos-3 alp+3||প্রস্রাবের ফসফেট, FGF23।||1083|
 hypalp|Hypophosphatasia|হাইপোফসফাটেসিয়া|0|fracture3 toothgum2 bonepain2 birth1|alp-3|<50|ALP আবার, gene।||1084|
-crps|Complex regional pain syndrome|CRPS|1|fracture1 immob2 wrist2 numb1 ankle1 cellul1 sweat1||>20|দেখে; দ্রুত ফিজিওথেরাপি।||1085|
+crps|Complex regional pain syndrome|আঘাতের পর হাত-পায়ে দীর্ঘ তীব্র ব্যথা (CRPS)|1|fracture1 immob2 wrist2 numb1 ankle1 cellul1 sweat1||>20|দেখে; দ্রুত ফিজিওথেরাপি।||1085|
 scheu|Scheuermann disease or scoliosis|স্কোলিওসিস / শয়ারম্যান|1|curve3 backpain2||>8<25|মেরুদণ্ডের এক্স-রে।||1086|
 fibdys|Fibrous dysplasia|ফাইব্রাস ডিসপ্লাসিয়া|0|bonepain2 fracture2 bonelump2 pigment1|alp+1|<40|এক্স-রে।||1086|
 oi|Osteogenesis imperfecta|হাড় ভঙ্গুর রোগ (OI)|0|fracture3 birth3 famhx3 deaf2||<40|এক্স-রে, gene।||1086|
@@ -1063,13 +1063,13 @@ osteopet|Osteopetrosis, achondroplasia or other bone dysplasia|জন্মগ�
 osteosar|Primary bone cancer (osteosarcoma, Ewing sarcoma, chondrosarcoma)|হাড়ের ক্যান্সার|1|bonelump3 bonepain3 kneepain2 fracture1 wtloss1|alp+2 ldh+2 infl+1|>5<45|এক্স-রে, MRI, বিশেষ কেন্দ্রে biopsy।|!|1087|
 compart|Compartment syndrome|কম্পার্টমেন্ট সিনড্রোম|1|calfpain3 shinex3 fracture1 numb1|ck+1||হঠাৎ হলে জরুরি fasciotomy।|!|1089|
 ulnar|Ulnar nerve entrapment|আলনার নার্ভে চাপ|1|numb2 elbow2 armweak2 wasting1||>15|NCS।||1089|
-dish|Diffuse idiopathic skeletal hyperostosis|DISH|1|backpain3 neckpain1 diabhx1 inflback1||>50|মেরুদণ্ডের এক্স-রে।||1089|
+dish|Diffuse idiopathic skeletal hyperostosis|মেরুদণ্ডের লিগামেন্টে হাড় জমা (DISH)|1|backpain3 neckpain1 diabhx1 inflback1||>50|মেরুদণ্ডের এক্স-রে।||1089|
 dupuy|Dupuytren contracture|ডুপুইট্রেন|1|fingbend3 alcohol1 diabhx1||>45|দেখে।||1089|
-pvns|Pigmented villonodular synovitis|PVNS|0|kneepain3 onejoint3||<50|MRI, synovial biopsy।||1090|
+pvns|Pigmented villonodular synovitis|জোড়ার পর্দার টিউমার (PVNS)|0|kneepain3 onejoint3||<50|MRI, synovial biopsy।||1090|
 spondl|Spondylolysis or spondylolisthesis|কশেরুকা সরে যাওয়া|2|backpain3 sciatica2 legweak1||>8|Oblique এক্স-রে, MRI।||1090|
-cno|Chronic non-bacterial osteomyelitis (SAPHO)|CNO / SAPHO|0|bonepain3 boil2 backpain1|infl+2|<45|MRI, biopsy।||1090|
-bcc|Basal cell carcinoma|BCC|1|skinulcer3 mole2||>45|Biopsy।||1112|
-scc|Squamous cell carcinoma of skin|SCC|1|skinulcer3 sunscale2 wart1 transpl1 nodes1||>45|Biopsy।|!|1113|
+cno|Chronic non-bacterial osteomyelitis (SAPHO)|জীবাণু ছাড়া হাড়ের প্রদাহ (CNO)|0|bonepain3 boil2 backpain1|infl+2|<45|MRI, biopsy।||1090|
+bcc|Basal cell carcinoma|ত্বকের ধীরে বাড়া ক্যান্সার (BCC)|1|skinulcer3 mole2||>45|Biopsy।||1112|
+scc|Squamous cell carcinoma of skin|ত্বকের আঁশকোষের ক্যান্সার (SCC)|1|skinulcer3 sunscale2 wart1 transpl1 nodes1||>45|Biopsy।|!|1113|
 actk|Actinic keratosis or Bowen disease|অ্যাক্টিনিক কেরাটোসিস|1|sunscale3 scaly2||>45|দেখে, সন্দেহে biopsy।||1114|
 ctcl|Cutaneous T-cell lymphoma|চামড়ার লিম্ফোমা|0|scaly3 itch2 nodule2 redall1 nodes1|eos+1 ldh+1|>45|বারবার biopsy।||1114|
 melan|Melanoma|মেলানোমা|1|mole3 nodes1 nails1||>25|পুরোটা কেটে biopsy।|!|1115|
@@ -1114,25 +1114,25 @@ pnes|Dissociative (non-epileptic) seizures|ডিসোসিয়েটিভ 
 vestn|Acute vestibular failure|ভেস্টিবুলার নিউরাইটিস|2|vertigo3 nausea3 unsteady2||>15|HINTS পরীক্ষা (stroke বাদ)।||1203|
 narco|Narcolepsy|নারকোলেপ্সি|0|sleepatt3 snore1 halluc1 dreamact1||>8<50|Sleep study, MSLT।||1204|
 rbd|REM sleep behaviour disorder|স্বপ্নে হাত-পা ছোঁড়া|1|dreamact3 insomnia1 restrem1||>50|Sleep study; Parkinson লক্ষণ দেখা।||1204|
-adem|Acute disseminated encephalomyelitis|ADEM|0|fever2 headache2 confusion3 seizure2 weakside2 legweak1 vision1 nausea2 nausea1 neckstiff1||<30|MRI brain, CSF।|!|1208|
+adem|Acute disseminated encephalomyelitis|সংক্রমণের পর মস্তিষ্কে প্রদাহ (ADEM)|0|fever2 headache2 confusion3 seizure2 weakside2 legweak1 vision1 nausea2 nausea1 neckstiff1||<30|MRI brain, CSF।|!|1208|
 nmo|Neuromyelitis optica spectrum disorder|নিউরোমায়েলাইটিস অপটিকা|0|suddvis3 eyepain2 legweak3 numb2 incont2 hiccup2||f>10|MRI spine/brain, AQP4 antibody।|!|1209|
 tmyel|Transverse myelitis|ট্রান্সভার্স মায়েলাইটিস|1|legweak3 numb3 incont2 suddret2 backpain3 neckpain1||<60|জরুরি MRI spine, CSF।|!|1209|
-msa|Multiple system atrophy|MSA|0|posthypo3 restrem3 unsteady2 incont2 libido1 falls2 slurred1||>45|দাঁড়িয়ে BP, MRI।||1213|
-psp|Progressive supranuclear palsy or corticobasal degeneration|PSP|0|falls3 restrem2 memory2 dysphag2 slurred1 diplopia1||>55|চোখ উপর-নিচ নাড়ানো, MRI।||1213|
+msa|Multiple system atrophy|মস্তিষ্কের একাধিক অংশের ক্ষয় (MSA)|0|posthypo3 restrem3 unsteady2 incont2 libido1 falls2 slurred1||>45|দাঁড়িয়ে BP, MRI।||1213|
+psp|Progressive supranuclear palsy or corticobasal degeneration|পারকিনসনের মতো মস্তিষ্কের ক্ষয় (PSP)|0|falls3 restrem2 memory2 dysphag2 slurred1 diplopia1||>55|চোখ উপর-নিচ নাড়ানো, MRI।||1213|
 ataxia|Hereditary or acquired ataxia|অ্যাটাক্সিয়া|1|unsteady3 slurred3 famhx2 alcohol2 falls1|b12-1 tsh+1||MRI, B12, TSH, gene।||1213|
 hemfs|Hemifacial spasm|হেমিফেসিয়াল স্পাজম|1|facetwit3||>40|MRI posterior fossa।||1214|
-sma|Spinal muscular atrophy|SMA|0|proxweak3 wasting3 birth2 twitch2 famhx1|ck+1|<30|SMN1 gene।||1215|
+sma|Spinal muscular atrophy|বংশগত স্নায়ুক্ষয়ে পেশি দুর্বলতা (SMA)|0|proxweak3 wasting3 birth2 twitch2 famhx1|ck+1|<30|SMN1 gene।||1215|
 subemp|Subdural empyema|সাবডুরাল এমপায়েমা|0|facepain2 headache3 fever3 seizure2 confusion2 earpain2 weakside2|wbc+2 infl+2||Contrast CT/MRI; LP নয়।|!|1219|
 speab|Spinal epidural abscess|মেরুদণ্ডে পুঁজ|0|backpain3 fever3 legweak3 suddret2 numb1 incont1 diabhx1|infl+3 wbc+2||জরুরি MRI spine, blood culture।|!|1220|
 polio|Poliomyelitis|পোলিও|0|fever2 legweak2 armweak2 wasting2 headache1 neckstiff1 myalgia1||<40|Stool virus, CSF, NCS; AFP জানানো।|!|1221|
 sspe|Subacute sclerosing panencephalitis|SSPE (হামের দেরি জটিলতা)|0|jerk3 behav3 memory2 seizure1||<25|EEG, CSF measles antibody।||1222|
-cjd|Creutzfeldt–Jakob disease|CJD|0|memory3 jerk3 unsteady2 behav1 vision1||>45|MRI (DWI), EEG, RT-QuIC।||1226|
+cjd|Creutzfeldt–Jakob disease|প্রিয়নজনিত দ্রুত স্মৃতিভ্রংশ (CJD)|0|memory3 jerk3 unsteady2 behav1 vision1||>45|MRI (DWI), EEG, RT-QuIC।||1226|
 brtum|Brain tumour|মস্তিষ্কের টিউমার|1|headache3 nausea2 seizure3 weakside2 vision2 behav1 knowca2 morninghead3|||Contrast MRI।|!|1227|
 acneu|Acoustic neuroma|অ্যাকুস্টিক নিউরোমা|0|deaf3 tinnitus3 unsteady2 facedroop1 vertigo1 headache1||>30|Audiometry, MRI।||1229|
-vhl|Von Hippel–Lindau disease|VHL|0|famhx3 unsteady2 headache2 vision2 paroxbp1|hb+2|<50|MRI, চোখ, পেটের USG।||1230|
+vhl|Von Hippel–Lindau disease|বংশগত একাধিক অঙ্গের টিউমার (VHL)|0|famhx3 unsteady2 headache2 vision2 paroxbp1|hb+2|<50|MRI, চোখ, পেটের USG।||1230|
 hydroc|Hydrocephalus|হাইড্রোসেফালাস|0|headache3 nausea2 vision2 confusion2 unsteady1|||CT/MRI।|!|1230|
-nph|Normal pressure hydrocephalus|NPH|1|unsteady3 incont3 memory3 falls1||>60|CT/MRI, LP tap test।||1230|
-iihx|Idiopathic intracranial hypertension|IIH|1|headache3 vision3 wtgain2 tinnitus2 diplopia1 transvis2||f>12<50|Fundus, MRV, LP চাপ।||1231|
+nph|Normal pressure hydrocephalus|মস্তিষ্কে পানি জমা, চাপ স্বাভাবিক (NPH)|1|unsteady3 incont3 memory3 falls1||>60|CT/MRI, LP tap test।||1230|
+iihx|Idiopathic intracranial hypertension|মাথার ভেতরে চাপ বেশি, কারণ অজানা (IIH)|1|headache3 vision3 wtgain2 tinnitus2 diplopia1 transvis2||f>12<50|Fundus, MRV, LP চাপ।||1231|
 headx|Traumatic brain injury or subdural haematoma|মাথার আঘাত / সাবডুরাল রক্ত|3|headinj3 headache2 confusion3 nausea2 weakside1 seizure1 falls1|||CT head।|!|1231|
 cerrad|Cervical radiculopathy|ঘাড়ের নার্ভে চাপ|3|neckarm3 numb2 armweak1 shoulder1 neckpain2 wasting1||>25|MRI cervical।||1232|
 cermy|Cervical myelopathy|ঘাড়ের স্পাইনাল কর্ডে চাপ|1|unsteady2 legweak2 armweak2 neckpain1 numb3 incont1||>45|MRI cervical।|!|1233|
@@ -1142,7 +1142,7 @@ lstenos|Lumbar canal stenosis|কোমরের স্নায়ুপথ স
 syrin|Intrinsic spinal cord disease (syringomyelia, B12, tumour)|স্পাইনাল কর্ডের ভেতরের রোগ|0|armweak2 wasting2 numb3 legweak2 incont1|b12-2|>10|MRI, B12।||1235|
 mmult|Multifocal (vasculitic) neuropathy|একাধিক স্নায়ুর আলাদা রোগ|0|footdrop3 armweak2 numb3 petechiae1 wtloss1|infl+2|>25|ANCA, NCS, nerve biopsy।||1236|
 cmt|Hereditary neuropathy (Charcot–Marie–Tooth)|বংশগত নিউরোপ্যাথি|0|famhx3 footdrop3 wasting3 numb1||<40|NCS, gene।||1238|
-cidp|Chronic inflammatory demyelinating polyneuropathy|CIDP|0|proxweak3 numb3 legweak2 armweak1||>15|NCS, CSF protein।||1238|
+cidp|Chronic inflammatory demyelinating polyneuropathy|স্নায়ুর আবরণের দীর্ঘমেয়াদি প্রদাহ (CIDP)|0|proxweak3 numb3 legweak2 armweak1||>15|NCS, CSF protein।||1238|
 brachp|Brachial plexopathy|ব্রেকিয়াল প্লেক্সাসের রোগ|0|shoulder3 armweak3 wasting2 numb1|||EMG/NCS, MRI।||1238|
 lems|Lambert–Eaton myasthenic syndrome|ল্যাম্বার্ট-ইটন|0|proxweak3 drymouth3 libido1 smoker2 wtloss1||>45|EMG, VGCC antibody, CT chest।||1240|
 mitoch|Metabolic or mitochondrial myopathy|মাইটোকন্ড্রিয়া / মেটাবলিক মায়োপ্যাথি|0|cramps3 proxweak2 deaf2 fatigue1 darkurine1 famhx1 seizure1 ptosisx1 unsteady1|ck+2 glu+1|<45|Lactate, EMG, biopsy, gene।||1241|
@@ -1166,10 +1166,10 @@ orbcel|Orbital cellulitis|চোখের চারপাশে সংক্র�
 chmel|Eye tumour (choroidal melanoma, eyelid cancer, metastasis)|চোখের টিউমার|0|floaters1 gradvis2 eyeswell1 knowca1||>45|চক্ষু বিশেষজ্ঞ, USG।||1265|
 retinob|Retinoblastoma|রেটিনোব্লাস্টোমা|0|whitepup3 redeye1 famhx2||<7|জরুরি চক্ষু।|!|1266|
 autism|Autism|অটিজম|1|social3 behav2||<18|শিশু বিকাশ মূল্যায়ন, শ্রবণ পরীক্ষা।||1280|
-adhd|Attention deficit/hyperactivity disorder|ADHD|1|hyperact3 behav2||<25|শিশু মনোরোগ মূল্যায়ন।||1280|
+adhd|Attention deficit/hyperactivity disorder|অমনোযোগ ও অতিচঞ্চলতা (ADHD)|1|hyperact3 behav2||<25|শিশু মনোরোগ মূল্যায়ন।||1280|
 phobx|Phobic anxiety disorder|ফোবিয়া|1|phobia3 anxiety2 palpit1||>5|ইতিহাস; CBT।||1284|
 ocd|Obsessive–compulsive disorder|শুচিবাই (OCD)|1|obsess3 anxiety2||>6|ইতিহাস; CBT/SSRI।||1284|
-ptsd|Post-traumatic stress disorder or acute stress reaction|PTSD|2|trauma3 stressev2 insomnia2 anxiety2 lowmood1||>6|ইতিহাস; আত্মহত্যার ঝুঁকি জানা।||1285|
+ptsd|Post-traumatic stress disorder or acute stress reaction|ভয়াবহ ঘটনার পর মানসিক চাপের রোগ (PTSD)|2|trauma3 stressev2 insomnia2 anxiety2 lowmood1||>6|ইতিহাস; আত্মহত্যার ঝুঁকি জানা।||1285|
 adjust|Adjustment disorder|মানিয়ে নিতে না পারা|2|stressev3 lowmood2 anxiety2 insomnia1||>8|ইতিহাস, কাউন্সেলিং।||1285|
 anornv|Anorexia nervosa|অ্যানোরেক্সিয়া নার্ভোসা|0|fatfear3 wtloss3 amenorr3 cold1|k-2 wbc-1 phos-1 glu-1|>9<40|BMI, ECG, K, phosphate।||1285|
 buli|Bulimia nervosa|বুলিমিয়া|1|binge3 fatfear3 parotid1 toothgum1|k-3 hco3+2|>12<40|K, ECG।||1286|
