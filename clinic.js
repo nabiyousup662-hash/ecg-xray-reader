@@ -31,7 +31,7 @@ function rank(sel,no,vals,qual,who){
       else if(a||b) z+=.85*lg((1-Math.min(.92,a+b))/.84)*(x.q?.5:1); }
     let bp=0, bx=null; for(const b of d.b) if(bd[b]&&bd[b].p>bp){ bp=bd[b].p; bx=bd[b]; } if(bp){ z+=Math.max(0,lg(bp/(1-bp))*.75+.5); }
     for(const q in HARD) if(L[q]&&L[q].st&&HARD[q].includes(d.id)) z+=2;
-    out.push({id:d.id,en:d.en,bn:d.bn,next:d.next,urgent:d.urgent,pg:d.pg,z,es,el:[...new Set([...el,...(bx?bx.ks:[])])],bp,d}); if(bp) used.add(bx.id); }
+    out.push({id:d.id,en:d.en,bn:d.bn,next:d.next,urgent:d.urgent,pg:d.pg,z,es,el:[...new Set([...el,...(bx?bx.ks:[])])],bp,bx,d}); if(bp) used.add(bx.id); }
   const mx=Math.max(...out.map(o=>o.z)); let t=0; for(const o of out){ o.w=Math.exp(o.z-mx); t+=o.w; } for(const o of out) o.p=o.w/t; out.sort((a,b)=>b.p-a.p); return {all:out,B,S,L};
 }
 const near=(a,b)=>a.d.b.some(x=>b.d.b.includes(x));
@@ -43,7 +43,7 @@ function diagnose(sel,no,vals,qual,who,skip=[]){
   const have=new Set(top.flatMap(o=>o.d.b)), proof=B.all.filter(d=>d.p>=.8&&!have.has(d.id)&&!/^(acd|esr|eos|lym|neutro|bact|micro|macro|pan|renalan|et|lipid|vitd|pre|gout|acr)/.test(d.id));
   // one serious disease worth excluding, if none made the list
   if(!top.some(o=>o.urgent)){ const u=good.find(o=>o.urgent&&o.p>=.035&&!top.includes(o)); if(u){ if(top.length>=3) top.pop(); u.watch=true; top.push(u); } }
-  const e=top.map(o=>({id:o.id,en:o.en,bn:o.bn,next:o.next,urgent:o.urgent,pg:o.pg,watch:o.watch,p:Math.min(.95,Math.max(.12,o.p)),sure:o.p>=.5&&o.es.length+Math.min(2,o.el.length)>=3||o.bp>=.85&&o.es.length>0,es:R.S.filter(s=>o.es.includes(s)),ks:o.el.slice(0,6)}));
+  const e=top.map(o=>({id:o.id,en:o.en,bn:o.bn,next:o.next,urgent:o.urgent,pg:o.pg,watch:o.watch,sign:o.bp>=.6&&o.bx.bn!==o.bn?[o.bx.bn,o.bx.en]:null,p:Math.min(.95,Math.max(.12,o.p)),sure:o.p>=.5&&o.es.length+Math.min(2,o.el.length)>=3||o.bp>=.85&&o.es.length>0,es:R.S.filter(s=>o.es.includes(s)),ks:o.el.slice(0,6)}));
   for(const d of proof.slice(0,2)){ const x={id:d.id,en:d.en,bn:d.bn,next:d.next,urgent:d.urgent,p:d.p,sure:true,es:[],ks:d.ks,lab:true}; if(e.length>=3){ const i=e.map(q=>!!q.lab).lastIndexOf(false); if(i<1) break; e.splice(i,1); } e.push(x); }
   e.sort((a,b)=>(b.urgent&&b.p>=.2)-(a.urgent&&a.p>=.2)||b.p-a.p);
   const seen=new Set(e.flatMap(x=>x.ks)), miss=R.S.filter(s=>!e.some(x=>x.es.includes(s)));
