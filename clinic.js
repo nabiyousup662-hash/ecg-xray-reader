@@ -25,9 +25,12 @@ const okWho=(d,w)=>{ let m=1, l=d.lim||''; if(!l) return d.pr>=0&&w.age>110?0:1;
 const KI=typeof KBI!=='undefined'?KBI:require('./kbi.js'), FD={}, FT={}; for(const l of KI.F.split('\n')){ const [t,id,en,bn,d]=l.split('|'); FD[id]={t,en,bn,d:split(d)}; const m=FT[t]=FT[t]||{}; for(const k in FD[id].d) m[k]=Math.max(m[k]||0,FD[id].d[k]); }
 const FP=[.04,.3,.55,.85];
 function seen(d,fnd){ let z=0; const ef=[]; for(const t in fnd){ const f=fnd[t]; if(!FT[t]||!f.length) continue; if(f.includes('ok')){ const w=FT[t][d.id]; if(w) z+=lg(1-[0,.2,.45,.8][w]); continue; } for(const id of f){ const w=FD[id]&&FD[id].d[d.id]; z+=lg(FP[w||0]/.12); if(w) ef.push(id); } } return {z,ef}; }
-// how long: who.span 1 = up to 5 days, 2 = 6-14 days, 3 = 2-4 weeks, 4 = longer
+// how long: who.dur {symptom: n} or one who.span for all. 1 = up to 5 days, 2 = 6-14 days, 3 = 2-4 weeks, 4 = longer, 0 = not told
+const long=(w,s)=>{ if(!w.dur) return w.span||0; for(let u=s;u;u=SY[u]&&SY[u].up) if(w.dur[u]) return w.dur[u]; return 0; };
 const SHORT=new Set('ischbow mallory viralfev perfor perit ovcyst ectpreg dengue chikv malaria flu covid gastroent noro fpois cholera shigella campy append cholecys pneum atyp bronchitis hep hevh uti pyelo strepth mi pancr measles chickenp im conjx sepsis bactmen viralmen jev sah stroke dka hypovol viralarth septic pneumoth anaph scrub lepto croup mumps otitis'.split(' ')), LONG=new Set('still tbm lungabs leuk militb effusion upcough acecough ibs fibro ra oa osteop cirr masld chronhep ckd dkd copd tb eptb abdtb crc gastca oesca lungca ida hookw thal thaltrait dement park neurop hypothy graves acromeg cushing pcos obes vitdd malnut axspa sle bronchie ipf mm cml cll coeliac tropsp chrpanc fdysp kala hivinf celiac cts lymphoma'.split(' ')); SHORT.delete('stroke');
 const span=(d,n)=>!n?0:d==='typhoid'&&n===1?-.9:SHORT.has(d)?[0,0,0,-.9,-2][n]:LONG.has(d)?[0,-1.3,-.6,0,0][n]:0;
+// only the symptoms a disease explains count: an old cough does not speak against a new fever's cause. A short illness should fit them all, a long one needs one old symptom.
+function time(id,es,w){ if(!w.dur) return span(id,w.span); const a=es.map(s=>long(w,s)).filter(Boolean); if(!a.length) return 0; if(id==='typhoid'){ const f=es.filter(s=>s==='fever'||isUp(s,'fever')).map(s=>long(w,s)); if(f.length&&Math.max(...f)===1) return -.9; } return SHORT.has(id)?a.reduce((t,n)=>t+span(id,n),0)/a.length:id==='typhoid'?0:span(id,Math.max(...a)); }
 // complaints a patient brings up unasked: a disease that nearly always has one of these is a little less likely when it was not mentioned
 const TELL=new Set('fever cough sputum dyspnoea wheeze chestpain diarrhoea nausea jaundice dysuria loinpain headache sorethr runny rash seizure weakside jointpain abdpain epigpain ruqpain rlqpain haemat melaena haemopt oedema dysphag constip'.split(' '));
 // these cannot be without their cause
@@ -36,10 +39,13 @@ const NEED={acecough:'acei',dressl:'recmi',stimul:'drugabuse'};
 const HARD={ns1:['dengue'],dengm:['dengue'],mp:['malaria'],hiv:['hivinf','pcp']};
 function rank(sel,no,vals,qual,who,fnd={}){
   const S=sel.filter(s=>SY[s]&&!sel.some(t=>t!==s&&isUp(t,s))), N=no.filter(s=>SY[s]), L=labs(vals,qual,who), B=BL.diagnose(vals,qual,who), bd=Object.fromEntries(B.all.map(d=>[d.id,d])), out=[], used=new Set();
-  for(const d of DZ){ const w=okWho(d,who); if(!w) continue; let z=.8*d.pr+lg(w)+span(d.id,who.span); const es=[], el=[];
-    for(const s of S){ const p=ps(d,s), r=raw(d,s); z+=lg(p); if(r>=.09) es.push(s); }
+  // old and new complaints together: the old one may be a separate problem, so an acute illness need not explain it fully, nor a long one the new complaint
+  const du=who.dur?S.map(s=>long(who,s)).filter(Boolean):[], mix=du.some(n=>n<=2)&&du.some(n=>n>=3);
+  for(const d of DZ){ const w=okWho(d,who); if(!w) continue; let z=.8*d.pr+lg(w); const es=[], el=[];
+    for(const s of S){ const p=ps(d,s), r=raw(d,s); z+=lg(p)*(mix&&r<.09&&(SHORT.has(d.id)?long(who,s)>=3:LONG.has(d.id)&&long(who,s)&&long(who,s)<3)?.5:1); if(r>=.09) es.push(s); }
+    z+=time(d.id,es,who);
     if(NEED[d.id]&&!S.includes(NEED[d.id])) z-=2;
-    if(S.length&&who.span!==undefined) z+=Math.max(-1,lg(.72)*Object.keys(d.s).filter(s=>d.s[s]===3&&TELL.has(s)&&!S.includes(s)&&!S.some(t=>isUp(t,s))&&!N.includes(s)).length);
+    if(S.length&&(who.dur||who.span!==undefined)) z+=Math.max(-1,lg(.72)*Object.keys(d.s).filter(s=>d.s[s]===3&&TELL.has(s)&&!S.includes(s)&&!S.some(t=>isUp(t,s))&&!N.includes(s)).length);
     for(const s of N){ const p=Math.min(.92,ps(d,s)); z+=lg(1-p)-lg(1-bg[s]); }
     for(const g in L){ const x=L[g], up=d.l[g+'+'], dn=d.l[g+'-']; const a=up?LP[up]:0, b=dn?LP[dn]:0, base=x.q?.03:.07;
       if(x.st){ const hit=x.st>0?a:b; if(hit){ z+=x.big*lg(hit/(x.q?.03:.16)); el.push(x.key); } else z+=x.big*lg(base/.16)*(x.q?.3:.6); }
@@ -97,6 +103,6 @@ function find(q,skip=[]){ q=norm(q); if(!q) return []; const ws=q.split(' '), cq
   return out.sort((a,b)=>b[0]-a[0]).slice(0,8).map(x=>x[1]); }
 const LN={infl:'CRP / ESR',neut:'CBC',lym:'CBC',eos:'CBC',mono:'CBC',glu:'Glucose / HbA1c',cr:'Creatinine',alt:'ALT / AST',amy:'Lipase / amylase',fer:'Ferritin',b12:'B12 / folate',hb:'CBC',plt:'CBC',wbc:'CBC',mcv:'CBC',acr:'Urine albumin/protein',ft4:'FT4',alp:'ALP'};
 const labName=g=>LN[g]||(BL.Q[g]?BL.Q[g][0]:BL.T[g]?BL.T[g][0]:g);
-return {SY,DZ,FD,rank,diagnose,find,labName,bg};
+return {SY,DZ,FD,long,isUp,rank,diagnose,find,labName,bg};
 })();
 if(typeof module!=='undefined') module.exports=Clinic;
