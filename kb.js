@@ -346,7 +346,49 @@ eyechem|Chemical splashed in eye|চোখে রাসায়নিক বা
 sunscale|Rough scaly spot on sun-exposed skin|রোদে থাকা চামড়ায় খসখসে দাগ|actinic keratosis
 softlump|Soft movable lump under the skin|চামড়ার নিচে নরম নড়াচড়া করা চাকা|lipoma norom chaka
 sleepwalk|Walking or screaming in sleep|ঘুমের মধ্যে হাঁটা বা চিৎকার|sleepwalking ghum hata
-selfharm|Self-harm or suicidal thoughts|নিজের ক্ষতি বা আত্মহত্যার চিন্তা|suicide attohotta self harm`,
+selfharm|Self-harm or suicidal thoughts|নিজের ক্ষতি বা আত্মহত্যার চিন্তা|suicide attohotta self harm
+plant|Ate a plant, seed or fruit (datura, castor)|ধুতুরা, ভেরেণ্ডা বা বুনো ফল-বীজ খেয়েছে|dhutura datura castor verenda gach fol plant
+battery|Works with batteries, lead or metal|ব্যাটারি, সিসা বা ধাতুর কাজ|battery shisha lead metal
+kneefront|Swelling in front of the knee|হাঁটুর সামনে ফোলা|hatu fola housemaid knee|kneepain
+kneeback|Swelling behind the knee|হাঁটুর পেছনে ফোলা|baker cyst hatur pechone|kneepain
+twist|Joint injured by a twist or fall|মোচড় বা আঘাতে গিঁটে চোট|ligament injury mochkano aghat sprain
+ptosisx|One eyelid droops|এক চোখের পাতা ঝুলে থাকে|ptosis chokher pata jhola horner
+onepupil|Pupils of unequal size|দুই চোখের মণি অসমান|anisocoria horner moni osoman
+odface|Unusual face with slow development|চেহারায় ভিন্নতা ও বিকাশে দেরি|dysmorphic syndrome chehara
+delay|Child slow to sit, walk, talk or learn|শিশুর বসা, হাঁটা, কথা বা শেখায় দেরি|developmental delay bikash deri
+bedwet|Bedwetting|বিছানায় প্রস্রাব|enuresis bichanay prosrab
+bloodeye|Blood patch on white of the eye, painless|চোখের সাদায় রক্তের দাগ, ব্যথা নেই|subconjunctival haemorrhage chokhe rokto
+farvis|Cannot see far or near, better with glasses|দূরে বা কাছে ঝাপসা, চশমায় ভালো|refractive error choshma myopia|vision
+transvis|Vision goes for a few minutes, then returns|কয়েক মিনিট দৃষ্টি গিয়ে ফিরে আসে|amaurosis fugax|vision
+distort|Straight lines look bent|সোজা রেখা বাঁকা দেখায়|metamorphopsia macula|vision
+eyeitch|Itchy eyes|চোখ চুলকানো|allergic conjunctivitis chokh chulkani
+globus|Feels a lump in the throat|গলায় কিছু আটকে আছে মনে হয়|globus golay doka
+nosebl|One-sided blocked nose|এক পাশের নাক বন্ধ|nasal polyp cancer nak bondho
+barkc|Barking cough in a child|শিশুর ঘেউ ঘেউ কাশি|croup kashi|cough
+ribtend|Tender ribs, worse on pressing|চাপ দিলে বুকের হাড়ে ব্যথা|costochondritis tietze buk
+retch|Blood after repeated vomiting|বারবার বমির পর রক্ত|mallory weiss bomi rokto|haemat
+asplen|Spleen removed|প্লীহা কেটে ফেলা|splenectomy asplenia pliha
+bitean|Bitten by dog, cat or person|কুকুর, বিড়াল বা মানুষের কামড়|kukur biral kamor bite
+pregrash|Itchy rash in pregnancy|গর্ভাবস্থায় চুলকানি দানা|pregnancy rash itch gorvo
+bleedpreg|Bleeding in pregnancy|গর্ভাবস্থায় রক্তপাত|abruption pregnancy bleeding gorvo
+vulva|Itch or soreness of genitals|যৌনাঙ্গে চুলকানি বা জ্বালা|vulva penis balanitis chulkani
+vlump|Painful lump beside the vagina|যোনিপথের পাশে ব্যথার গোটা|bartholin cyst
+muteness|Mute or holds one posture|কথা বলে না, একভাবে স্থির থাকে|catatonia mutism
+gamble|Cannot stop gambling|জুয়া ছাড়তে পারে না|gambling jua
+defiant|Child defiant, aggressive|শিশু অবাধ্য, মারমুখী|oppositional conduct obaddho
+burnx|Burn or scald|আগুন বা গরমে পোড়া|burn pora agun
+milkyur|Milky urine|দুধের মতো প্রস্রাব|chyluria prosrab dudh
+facehum|Weak face and shoulders, winged shoulder blade|মুখ ও কাঁধ দুর্বল|facioscapulohumeral
+coldmyo|Muscles slow to relax|মাংসপেশি ধরে থাকে, ছাড়ে না|myotonia mutho khulte deri
+exmyo|Muscle cramps and dark urine after exercise|ব্যায়ামের পর পেশিতে ব্যথা ও গাঢ় প্রস্রাব|mcardle exercise
+anaesth|High fever during anaesthesia|অজ্ঞান করার সময় প্রচণ্ড জ্বর|malignant hyperthermia operation
+antipsy|Takes antipsychotic or vomiting medicine|মানসিক রোগের বা বমির ওষুধ খায়|antipsychotic haloperidol metoclopramide
+icu|Long ICU stay, now weak|ICU-তে থাকার পর দুর্বল|icu critical illness
+refeed|Started feeding after long starvation|অনেকদিন না খেয়ে থাকার পর খাওয়া শুরু|refeeding
+afterstom|Previous stomach operation|আগে পাকস্থলীর অপারেশন|gastrectomy bariatric dumping
+palmthick|Thick skin on palms and soles|হাত-পায়ের তালু পুরু|palmoplantar keratoderma
+needle|Needlestick injury|সুচ ফুটেছে|needle stick such futeche
+eyetrau|Eye hit or pierced|চোখে আঘাত লেগেছে|eye injury chokhe aghat`,
 DZ:`dengue|Dengue|ডেঙ্গু|4|fever3 headache3 retroorb2 myalgia3 jointpain2 backpain2 rash2 nausea2 petechiae2 bleedgum1 epistaxis1 menorr1 abdpain2 fatigue2 lowbp1 liverbig1 redeye1 melaena1|plt-3 wbc-3 neut-2 alt+2 hb+1 alb-1 ns1+2 dengm+2||NS1 (প্রথম ৫ দিন) বা IgM, প্রতিদিন CBC ও Hct; পেটব্যথা, বমি, রক্তপাত থাকলে ভর্তি।|!|342|dengue
 chikv|Chikungunya|চিকুনগুনিয়া|3|fever3 jointpain3 jointswell2 rash2 myalgia3 headache2 backpain2 redeye1 fatigue2 morstiff1|lym-3 plt-1 wbc-1 alt+1||Chikungunya PCR (প্রথম সপ্তাহ) বা IgM; ডেঙ্গু বাদ না দিয়ে NSAID নয়।||353|
 typhoid|Typhoid / paratyphoid (enteric) fever|টাইফয়েড|4|fever3 feverlong2 headache3 constip2 diarrhoea2 abdpain2 anorexia2 fatigue2 spleen2 rash1 cough1 myalgia2 confusion1 melaena1 chills1 nausea1|wbc-2 eos-2 plt-1 alt+2 infl+2 hb-1||Blood culture (অ্যান্টিবায়োটিকের আগে); Widal একা নির্ভরযোগ্য নয়; পেটে তীব্র ব্যথা বা রক্তপাত হলে জরুরি।||362|
@@ -357,7 +399,7 @@ lepto|Leptospirosis|লেপ্টোস্পাইরোসিস|2|fever3 my
 scrub|Scrub typhus / rickettsial fever|স্ক্রাব টাইফাস / রিকেটসিয়া জ্বর|2|fever3 headache3 eschar3 rash2 myalgia2 nodes2 cough1 confusion1 nausea1 hilltr2 redeye1 tick2|alt+2 plt-2 infl+2 lym+1||শরীরে eschar খুঁজুন; scrub typhus IgM; সন্দেহ হলে doxycycline-এ দেরি নয়।||371|
 brucel|Brucellosis|ব্রুসেলোসিস|2|fever3 feverlong2 sweat2 nsweat2 jointpain3 backpain2 animal3 spleen1 testis1 fatigue2 headache1 wtloss1|wbc-1 lym+1 alt+1 hb-1 infl+2||Brucella agglutination/serology, blood culture (ল্যাবকে জানিয়ে)।||357|
 melioid|Melioidosis|মেলিওয়ডোসিস|1|fever3 diabhx3 cough2 sputum1 skinulcer2 wtloss2 flood2 abdpain1 jointpain1|glu+3 neut+2 infl+3 alt+1||রক্ত, কফ, পুঁজের culture-এ B. pseudomallei; লিভার-প্লীহায় abscess দেখতে USG/CT।|!|363|
-sepsis|Sepsis|সেপসিস|3|fever3 chills2 lowbp3 confusion2 dyspnoea2 oliguria2 fatigue1 hospital1 chemo1|neut+3 wbc+3 infl+3 plt-2 cr+2 bil+1 alt+1||এক ঘণ্টার মধ্যে culture, lactate, IV antibiotic ও fluid; উৎস খুঁজুন।|!|236|bact
+sepsis|Sepsis|সেপসিস|3|fever3 chills2 lowbp3 confusion2 dyspnoea2 oliguria2 fatigue1 hospital1 chemo1 asplen1|neut+3 wbc+3 infl+3 plt-2 cr+2 bil+1 alt+1||এক ঘণ্টার মধ্যে culture, lactate, IV antibiotic ও fluid; উৎস খুঁজুন।|!|236|bact
 measles|Measles|হাম|2|fever3 rash3 cough3 runny3 redeye3|wbc-2 lym-2|<40|Koplik spot দেখুন; measles IgM; শিশুকে ভিটামিন A।||335|
 rubella|Rubella|রুবেলা|1|fever2 rash3 nodes3 jointpain2|plt-1 lym+1||Rubella IgM; গর্ভবতীর সংস্পর্শ হলে জরুরি পরামর্শ।||335|
 parvo|Parvovirus B19 infection|পারভোভাইরাস B19|1|fever2 rash2 jointpain3 jointswell2 pallor1|ret-2 hb-1||Parvovirus IgM; হিমোলাইটিক রোগী হলে হঠাৎ Hb কমতে পারে।||336|
@@ -373,11 +415,11 @@ hivinf|HIV infection / AIDS|এইচআইভি|2|wtloss3 feverlong2 diarlong2
 pcp|Pneumocystis pneumonia|নিউমোসিস্টিস নিউমোনিয়া|1|dyspnoea3 exdysp3 cough3 fever3 wtloss2 sexrisk2 mouthulcer1 immsup3|lym-3 ldh+3 hiv+3||SpO₂ হাঁটিয়ে দেখুন, HRCT, induced sputum PCR; HIV পরীক্ষা।|!|402|
 jev|Japanese or other viral encephalitis|ভাইরাল এনসেফালাইটিস|2|fever3 confusion3 seizure3 headache3 nausea2 neckstiff1 photophob1 weakside1 behav2|neut+2 na-2 infl+1||জরুরি MRI/CT ও LP; aciclovir দেরি না করে।|!|352|
 nipah|Nipah virus encephalitis|নিপাহ ভাইরাস|1|fever3 datejuice3 confusion3 headache3 dyspnoea2 cough2 seizure2 nausea2|plt-1 wbc-1 alt+1 na-1||এখনই রোগী আলাদা রাখুন, IEDCR-এ জানান; PCR।|!|353|
-rabies|Rabies|জলাতঙ্ক|1|hydropho3 confusion2 anxiety2 fever2 numb1 dysphag2 seizure1 behav2 saliva2|||এখনই আলাদা ও শান্ত কক্ষ; সংস্পর্শে আসা সবার টিকা।|!|1221|
-tetanus|Tetanus|ধনুষ্টঙ্কার|1|trismus3 spasm3 dysphag2 backpain1 neckstiff2|ck+1||আজই ভর্তি: antitoxin, metronidazole, ক্ষত পরিষ্কার।|!|1224|
+rabies|Rabies|জলাতঙ্ক|1|hydropho3 confusion2 anxiety2 fever2 numb1 dysphag2 seizure1 behav2 saliva2 bitean3|||এখনই আলাদা ও শান্ত কক্ষ; সংস্পর্শে আসা সবার টিকা।|!|1221|
+tetanus|Tetanus|ধনুষ্টঙ্কার|1|trismus3 spasm3 dysphag2 backpain1 neckstiff2 bitean1|ck+1||আজই ভর্তি: antitoxin, metronidazole, ক্ষত পরিষ্কার।|!|1224|
 botul|Botulism|বটুলিজম|1|diplopia3 dysphag3 slurred3 fatigab2 proxweak2 dryeye1 constip1 nausea1 bigpup2 samemeal2|||শ্বাসের ক্ষমতা মাপুন, antitoxin, জরুরি ভর্তি।|!|1225|
-diphth|Diphtheria|ডিপথেরিয়া|1|sorethr3 membrane3 fever2 neckswell1 nodes2 hoarse1 dysphag2 dyspnoea1 stridor2|neut+1|<40|সোয়াবের রিপোর্টের অপেক্ষা না করে antitoxin; রোগী আলাদা রাখুন; ECG।|!|367|
-pertus|Pertussis (whooping cough)|হুপিং কাশি|1|woolsput3 coughlong2 cough3 nausea2|lym+3 wbc+3||Nasopharyngeal PCR; macrolide।||137|
+diphth|Diphtheria|ডিপথেরিয়া|1|sorethr3 membrane3 fever2 neckswell1 nodes2 hoarse1 dysphag2 dyspnoea1 stridor2 barkc1|neut+1|<40|সোয়াবের রিপোর্টের অপেক্ষা না করে antitoxin; রোগী আলাদা রাখুন; ECG।|!|367|
+pertus|Pertussis (whooping cough)|হুপিং কাশি|1|woolsput3 coughlong2 cough3 nausea2 bloodeye1|lym+3 wbc+3||Nasopharyngeal PCR; macrolide।||137|
 strepth|Streptococcal tonsillitis / scarlet fever|টনসিলাইটিস|4|sorethr3 fever3 nodes2 rash1 dysphag2 headache1 peel1 redtongue3|neut+3 infl+2|<40|Centor score; throat swab; ৩ সপ্তাহ পরে গিঁটে ব্যথা হলে rheumatic fever ভাবুন।||355|
 anthrax|Cutaneous anthrax|অ্যানথ্রাক্স|1|skinulcer3 animal3 oedema1 fever1 eschar2|neut+1||কালো ব্যথাহীন ঘা; সোয়াব culture; ciprofloxacin।||368|
 leprosy|Leprosy|কুষ্ঠ|2|patchnumb3 numb3 skinulcer2 rash1 jointpain1 enodosum1 epistaxis1 footulc2 hypopat2 footdrop2 nodule2|||অনুভূতি পরীক্ষা, মোটা স্নায়ু খুঁজুন, slit-skin smear।||369|
@@ -463,7 +505,7 @@ cholecys|Acute cholecystitis|পিত্তথলির প্রদাহ|3|ru
 cholang|Choledocholithiasis / acute cholangitis|পিত্তনালির পাথর / সংক্রমণ|2|jaundice3 fever3 chills3 ruqpain3 darkurine3 palestool2 itch2 lowbp1 confusion1|bil+3 alp+3 neut+3 infl+3 alt+2 amy+1||আজই USG/MRCP, culture, antibiotic; ERCP।|!|935|chol
 obstjaun|Malignant bile duct obstruction (pancreatic / biliary cancer)|ক্যান্সারে পিত্তনালি বন্ধ|2|jaundice3 wtloss3 itch3 palestool3 darkurine3 anorexia3 epigback2 diabhx1 abdmass1|bil+3 alp+3 glu+1 hb-1 alb-1|>45|USG, pancreatic protocol CT, CA 19-9।|!|873|chol
 drugliver|Drug-induced liver injury (incl. TB drugs)|ওষুধজনিত লিভার ক্ষতি|2|drughx3 jaundice3 nausea2 itch2 rash1 anorexia2 fever1|alt+3 bil+2 alp+2 eos+1||সন্দেহের ওষুধ বন্ধ; INR; viral marker।||924|hep
-gerd|Gastro-oesophageal reflux disease|গ্যাস্ট্রো-ইসোফেজিয়াল রিফ্লাক্স|5|heartburn3 epigpain2 chestpain1 nightcough1 hoarse1 wtgain1 dysphag1 hiccup1 regurg3|||PPI ৪–৮ সপ্তাহ; গিলতে কষ্ট, ওজন কমা বা রক্তশূন্যতা থাকলে endoscopy।||824|
+gerd|Gastro-oesophageal reflux disease|গ্যাস্ট্রো-ইসোফেজিয়াল রিফ্লাক্স|5|heartburn3 epigpain2 chestpain1 nightcough1 hoarse1 wtgain1 dysphag1 hiccup1 regurg3 globus2|||PPI ৪–৮ সপ্তাহ; গিলতে কষ্ট, ওজন কমা বা রক্তশূন্যতা থাকলে endoscopy।||824|
 pud|Peptic ulcer disease|পেপটিক আলসার|4|epigpain3 nausea2 melaena2 haemat1 nsaid3 bloat1 smoker1 satiety1 mealpain2|hb-2 mcv-1 fer-1||H. pylori পরীক্ষা, endoscopy; NSAID বন্ধ।||831|
 ugib|Acute upper GI bleeding|পাকস্থলী থেকে রক্তক্ষরণ|3|haemat3 melaena3 dizzy2 syncope2 lowbp2 nsaid2 pallor2 ascites1 alcohol1|hb-3 cr+1 plt-1||আজই ভর্তি, ২টি IV line, cross-match, endoscopy; Blatchford score।|!|815|
 fdysp|Functional dyspepsia|ফাংশনাল ডিসপেপসিয়া|4|epigpain3 satiety3 bloat3 nausea2 anxiety1 heartburn1||<55|H. pylori পরীক্ষা; সতর্ক লক্ষণ থাকলে endoscopy।||865|
@@ -511,11 +553,11 @@ prostatitis|Prostatitis / epididymo-orchitis|প্রোস্টেট বা 
 testca|Testicular tumour|অণ্ডকোষের টিউমার|1|testis3 gynaeco1 scrswell2|ldh+1|M<50|USG, AFP, β-hCG, LDH।||653|
 retrofib|Urinary tract obstruction / retroperitoneal fibrosis|মূত্রনালিতে বাধা|1|oliguria3 loinpain3 poorflow2 hightbp1 lowabd1 suddret1|cr+3 k+2||আজই USG; catheter বা nephrostomy।|!|647|aki
 rta|Renal tubular acidosis|রেনাল টিউবুলার অ্যাসিডোসিস|1|proxweak2 bonepain2 loinpain1 cramps1|hco3-3 k-3 alp+1||Urine pH, anion gap।||674|acid
-dm|Diabetes mellitus|ডায়াবেটিস|5|polyuria3 thirst3 wtloss2 fatigue2 appetiteup2 vision1 discharge1 recinf2 numb1 itch1 famhx2 skinulcer1 drymouth2 gangr1 footulc1 floaters1 gradvis1|glu+3 tg+1||HbA1c, FBS; ACR, চোখ ও পা পরীক্ষা।||754|dm,pre
+dm|Diabetes mellitus|ডায়াবেটিস|5|polyuria3 thirst3 wtloss2 fatigue2 appetiteup2 vision1 discharge1 recinf2 numb1 itch1 famhx2 skinulcer1 drymouth2 gangr1 footulc1 floaters1 gradvis1 bedwet1|glu+3 tg+1||HbA1c, FBS; ACR, চোখ ও পা পরীক্ষা।||754|dm,pre
 dka|Diabetic ketoacidosis / hyperosmolar state|ডায়াবেটিক কিটোঅ্যাসিডোসিস / HHS|2|thirst3 polyuria3 nausea3 abdpain2 dyspnoea2 confusion3 diabhx2 wtloss2 lowbp2 drymouth2|glu+3 hco3-3 k+2 na-1 cr+2 wbc+1||এখনই ketone, venous gas, K; IV saline ও insulin।|!|767|dka,hhs
 hypogly|Hypoglycaemia|রক্তে চিনি কমা|2|sweat3 tremor3 confusion3 palpit2 appetiteup2 seizure1 diabhx3 syncope1|glu-3||এখনই গ্লুকোজ দিন; sulfonylurea হলে ভর্তি রাখুন।|!|768|hypog
 graves|Thyrotoxicosis (Graves disease, toxic goitre)|থাইরয়েড বেশি কাজ (হাইপারথাইরয়েড)|3|wtloss3 palpit3 heat3 tremor3 anxiety3 appetiteup3 neckswell3 diarrhoea2 eyebulge2 sweat3 irregpul1 proxweak1 amenorr1 insomnia2 dyspnoea1 wasting1 mania1 eyeswell1|tsh-3 ft4+3 alp+1 ca+1 alt+1||TSH, FT4, FT3, TSH receptor antibody; ECG।||694|hyper,subhyper
-hypothy|Hypothyroidism|থাইরয়েড কম কাজ (হাইপোথাইরয়েড)|4|fatigue3 wtgain3 cold3 constip3 dryskin3 hairloss2 menorr2 lowmood2 hoarse2 neckswell2 facepuff2 myalgia1 numb1 memory1 infert1 amenorr1|tsh+3 ft4-3 chol+2 hb-1 mcv+1 ck+2 na-1||TSH, FT4, anti-TPO।||697|hypo,subhypo
+hypothy|Hypothyroidism|থাইরয়েড কম কাজ (হাইপোথাইরয়েড)|4|fatigue3 wtgain3 cold3 constip3 dryskin3 hairloss2 menorr2 lowmood2 hoarse2 neckswell2 facepuff2 myalgia1 numb1 memory1 infert1 amenorr1 delay1|tsh+3 ft4-3 chol+2 hb-1 mcv+1 ck+2 na-1||TSH, FT4, anti-TPO।||697|hypo,subhypo
 thyroiditis|Subacute (de Quervain) thyroiditis|সাবএকিউট থাইরয়েডাইটিস|1|neckpainth3 fever2 palpit2 neckswell2 sorethr1 tremor1|infl+3 tsh-3 ft4+2||ESR, TSH, uptake scan; NSAID বা steroid।||698|
 thynod|Thyroid nodule, goitre or cancer|থাইরয়েডে গোটা / গলগণ্ড|3|neckswell3 hoarse1 dysphag1 nodes1 stridor1|||TSH, USG (TI-RADS), FNAC।||702|
 cushing|Cushing syndrome|কুশিং সিনড্রোম|1|moonface3 wtgain3 striae3 hightbp3 proxweak3 pallbruise2 hirsut2 diabhx2 amenorr2 steroiduse3 lowmood1 fracture1 pigment1|glu+2 k-2 neut+1 eos-1 lym-1||Steroid ইতিহাস; overnight dexamethasone test, urine cortisol।||723|
@@ -587,16 +629,16 @@ sarcoid|Sarcoidosis|সারকয়ডোসিস|1|enodosum3 cough2 exdysp2
 hp|Hypersensitivity pneumonitis|হাইপারসেনসিটিভিটি নিউমোনাইটিস|1|cough3 dyspnoea3 fever2 chills2 animal2 wtloss1 dust2|neut+1||ধান, খড় বা পাখির সংস্পর্শ; HRCT।||584|
 ph|Pulmonary hypertension|ফুসফুসের রক্তচাপ বেশি|1|exdysp3 syncope2 chestpain2 oedema2 jvp2 fatigue3 syncex2|bnp+2 hb+1||Echo, CTPA, connective tissue রোগ দেখুন।||589|
 osa|Obstructive sleep apnoea|ঘুমে শ্বাস বন্ধ (OSA)|3|snore3 wtgain3 hightbp2 memory1 headache1 fatigue2 apnoea3|hb+1||Epworth score, sleep study, TSH।||590|
-rhinitis|Allergic rhinitis / sinusitis|অ্যালার্জিক সর্দি / সাইনাস|5|runny3 headache2 redeye2 smell2 cough1 facepuff1 facepain2 earpain1 watery2|eos+2||Nasal steroid, antihistamine; একপাশে রক্তাক্ত হলে ENT।||590|
+rhinitis|Allergic rhinitis / sinusitis|অ্যালার্জিক সর্দি / সাইনাস|5|runny3 headache2 redeye2 smell2 cough1 facepuff1 facepain2 earpain1 watery2 eyeitch2|eos+2||Nasal steroid, antihistamine; একপাশে রক্তাক্ত হলে ENT।||590|
 bronchitis|Acute bronchitis / common cold|সর্দিকাশি / ব্রঙ্কাইটিস|5|cough3 sputum2 runny3 sorethr2 fever1 wheeze1 hoarse1|||সাধারণত নিজে সারে; ৩ সপ্তাহের বেশি হলে X-ray ও TB পরীক্ষা।||550|
 laryngca|Laryngeal disease (laryngitis, tumour)|স্বরযন্ত্রের রোগ|2|hoarse3 smoker2 dysphag2 nodes1 cough2 stridor2|||৩ সপ্তাহের বেশি গলা ভাঙা থাকলে ENT, laryngoscopy।||592|
 pneumoco|Occupational lung disease (silicosis, asbestosis)|পেশাগত ফুসফুস রোগ|1|exdysp3 coughlong2 clubbing1 dust3||>40|পেশার ইতিহাস, X-ray/HRCT; TB পরীক্ষা।||579|
 ards|Acute respiratory distress syndrome|ARDS|1|dyspnoea3 suddysp3 cyanosis3 lowbp2 fever2 confusion1|infl+2 plt-1||ICU; কারণের চিকিৎসা।|!|238|
 ra|Rheumatoid arthritis|রিউমাটয়েড আর্থ্রাইটিস|3|jointswell3 morstiff3 jointpain3 fatigue2 dryeye1 wtloss1 numb1 redeye1 fever1 shoulder1 kneepain2 heelpain1 wrist1|ra+3 ccp+3 infl+3 hb-2 plt+2 alp+1|>16|Anti-CCP, RF, হাত-পায়ের X-ray; দ্রুত DMARD।||1053|ra
-oa|Osteoarthritis|অস্টিওআর্থ্রাইটিস (হাড় ক্ষয়)|5|jointpain3 backpain1 wtgain2 neckpain1 shoulder1 kneepain3 hippain2||>45|X-ray; ব্যায়াম, ওজন কমানো; ESR স্বাভাবিক থাকে।||1040|
+oa|Osteoarthritis|অস্টিওআর্থ্রাইটিস (হাড় ক্ষয়)|5|jointpain3 backpain1 wtgain2 neckpain1 shoulder1 kneepain3 hippain2 twist1||>45|X-ray; ব্যায়াম, ওজন কমানো; ESR স্বাভাবিক থাকে।||1040|
 gout|Gout|গেঁটে বাত|3|bigtoe3 onejoint3 alcohol1 hightbp1 coliclo1 fever1 jointpain2 kneepain1 ankle2|ua+3 infl+2 neut+1 cr+1 tg+1|M>30|Joint fluid crystal; attack-এ uric acid স্বাভাবিক হতে পারে।||1046|gout
 cppd|Calcium pyrophosphate disease (pseudogout)|সিউডোগাউট|1|onejoint3 jointpain2 fever2 kneepain3|infl+2 ca+1 mg-1|>60|Joint fluid, X-ray (chondrocalcinosis)।||1048|
-septic|Septic arthritis|গিঁটে পুঁজ|2|onejoint3 fever3 chills2 diabhx1 skinulcer1 kneepain2 hippain1|neut+3 wbc+3 infl+3||আজই joint aspiration ও culture, IV antibiotic।|!|1051|bact
+septic|Septic arthritis|গিঁটে পুঁজ|2|onejoint3 fever3 chills2 diabhx1 skinulcer1 kneepain2 hippain1 twist1|neut+3 wbc+3 infl+3||আজই joint aspiration ও culture, IV antibiotic।|!|1051|bact
 osteomy|Osteomyelitis|হাড়ে সংক্রমণ|2|bonepain3 fever3 nsweat1 diabhx2 skinulcer2 backpain2|infl+3 neut+2 hb-1 plt+1||MRI, blood culture, biopsy।|!|1052|
 spinetb|Spinal tuberculosis / discitis|মেরুদণ্ডে যক্ষ্মা|2|backpain3 evefever2 wtloss3 nsweat2 legweak2 tbcontact2 feverlong2 curve3|infl+3 hb-1||MRI spine, biopsy ও GeneXpert; পা দুর্বল হলে জরুরি।|!|559|
 axspa|Axial spondyloarthritis (ankylosing spondylitis)|অ্যাংকাইলোজিং স্পন্ডিলাইটিস|2|inflback3 morstiff3 eyepain2 backpain3 onejoint1 famhx1 hippain2 heelpain2|infl+2 alp+1|<45|MRI sacroiliac joint, HLA-B27।||1060|
@@ -626,8 +668,8 @@ tth|Tension-type headache|টেনশন মাথাব্যথা|5|headache
 cluster|Cluster headache|ক্লাস্টার মাথাব্যথা|1|throbone3 redeye3 runny2 smoker2||M|Oxygen, sumatriptan।||1182|
 trigem|Trigeminal neuralgia|ট্রাইজেমিনাল নিউরালজিয়া|1|headache2 numb1 facepain3||>45|ছোঁয়া বা খাওয়ায় বিদ্যুতের মতো মুখের ব্যথা; carbamazepine।||1182|
 iih|Raised intracranial pressure (tumour, IIH)|মস্তিষ্কে চাপ বেশি / টিউমার|2|headache3 nausea3 vision2 diplopia1 seizure2 weakside2 confusion1 memory1 behav1|||চোখের papilloedema দেখুন; MRI/CT।|!|1226|
-sah|Subarachnoid haemorrhage|মস্তিষ্কের আবরণে রক্তক্ষরণ (SAH)|1|thunder3 neckstiff3 nausea3 confusion2 photophob2 syncope2 hightbp2|na-1||এখনই CT; নেগেটিভ হলে ১২ ঘণ্টা পরে LP।|!|1196|
-stroke|Stroke / TIA|স্ট্রোক|4|weakside3 slurred3 facedroop3 hightbp3 irregpul2 confusion2 vision1 unsteady1 diabhx2 smoker1 incont1 choke1 armweak2 suddvis1|glu+1 chol+1|>45|এখনই CT; সময় লিখুন (thrombolysis ৪.৫ ঘণ্টা); glucose।|!|1184|
+sah|Subarachnoid haemorrhage|মস্তিষ্কের আবরণে রক্তক্ষরণ (SAH)|1|thunder3 neckstiff3 nausea3 confusion2 photophob2 syncope2 hightbp2 onepupil1|na-1||এখনই CT; নেগেটিভ হলে ১২ ঘণ্টা পরে LP।|!|1196|
+stroke|Stroke / TIA|স্ট্রোক|4|weakside3 slurred3 facedroop3 hightbp3 irregpul2 confusion2 vision1 unsteady1 diabhx2 smoker1 incont1 choke1 armweak2 suddvis1 ptosisx1 onepupil1|glu+1 chol+1|>45|এখনই CT; সময় লিখুন (thrombolysis ৪.৫ ঘণ্টা); glucose।|!|1184|
 cvst|Cerebral venous sinus thrombosis|মস্তিষ্কের শিরায় রক্ত জমাট|1|headache3 seizure3 vision2 weakside2 postpart2 clot2|plt+1 hb+1|F<50|CT/MR venography।|!|1196|
 epilep|Epilepsy|মৃগী|3|seizure3 famhx1 confusion1 syncope1 incont2 jerk2 headinj1|||Glucose, Ca, Na, EEG, MRI।||1197|
 bactmen|Bacterial meningitis|ব্যাকটেরিয়াল মেনিনজাইটিস|2|fever3 neckstiff3 headache3 confusion3 photophob3 nausea2 petechiae1 seizure1 neckpain1|neut+3 wbc+3 infl+3 na-1||এখনই IV ceftriaxone; culture, CT/LP।|!|1217|bact
@@ -637,19 +679,19 @@ cerabs|Cerebral abscess|মস্তিষ্কে পুঁজ|1|headache3 fev
 neurosy|Neurosyphilis|নিউরোসিফিলিস|0|memory3 unsteady3 numb2 sexrisk2 vision1|||TPHA, CSF VDRL।||1223|
 ms|Multiple sclerosis|মাল্টিপল স্ক্লেরোসিস|1|vision3 numb3 legweak3 unsteady2 diplopia2 fatigue2 vertigo1 frequency1 incont1 suddvis2||F<50|MRI brain ও spine, CSF oligoclonal band; B12।||1206|
 gbs|Guillain–Barré syndrome|গিলেন-বারে সিনড্রোম|2|ascweak3 legweak3 numb3 diarrhoea2 facedroop2 dysphag1 backpain1|||আজই ভর্তি: vital capacity মাপুন; NCS, LP; IVIg। আগে K দেখুন।|!|1239|
-mg|Myasthenia gravis|মায়াসথেনিয়া গ্রাভিস|1|fatigab3 diplopia3 dysphag2 slurred2 proxweak2 dyspnoea1|||AChR antibody, CT thymus, TSH।||1240|
+mg|Myasthenia gravis|মায়াসথেনিয়া গ্রাভিস|1|fatigab3 diplopia3 dysphag2 slurred2 proxweak2 dyspnoea1 ptosisx3|||AChR antibody, CT thymus, TSH।||1240|
 park|Parkinson disease|পারকিনসন রোগ|2|restrem3 tremor3 unsteady2 constip2 smell1 lowmood1 memory1 falls2 dreamact1||>50|লক্ষণেই ধরা হয়; ওষুধের কারণ বাদ দিন; ৪০-এর নিচে Wilson।||1211|
 esstrem|Essential tremor|এসেনশিয়াল ট্রেমর|3|tremor3 famhx3|||TSH; কাজ করলে কাঁপা বাড়ে।||1215|
 hunt|Huntington disease / other chorea|হান্টিংটন রোগ|0|chorea3 memory3 famhx3 lowmood2 behav2|||Gene test; <২০ হলে rheumatic fever।||1213|
 dement|Dementia (Alzheimer, vascular)|ডিমেনশিয়া|3|memory3 confusion2 lowmood1 insomnia1 incont2 halluc1 behav2||>60|B12, TSH, Ca, Na, CT/MRI; depression বাদ দিন।||1295|
-neurop|Peripheral neuropathy|হাত-পায়ের স্নায়ু দুর্বলতা|4|numb3 unsteady1 diabhx2 alcohol1 skinulcer1 drughx1 wasting1 footulc2 footdrop2|glu+2 b12-2||Glucose, B12, TSH, creatinine, NCS; কুষ্ঠ দেখুন।||1237|
+neurop|Peripheral neuropathy|হাত-পায়ের স্নায়ু দুর্বলতা|4|numb3 unsteady1 diabhx2 alcohol1 skinulcer1 drughx1 wasting1 footulc2 footdrop2 battery1|glu+2 b12-2||Glucose, B12, TSH, creatinine, NCS; কুষ্ঠ দেখুন।||1237|
 cts|Carpal tunnel syndrome|কারপাল টানেল সিনড্রোম|3|numb3 wasting1 wrist2|tsh+1||রাতে বুড়ো, তর্জনী ও মধ্যমা ঝিনঝিন; NCS; TSH।||1238|
 bell|Bell palsy|বেলস পালসি|3|facedroop3 smell1 watery2|||কপালেও দুর্বলতা; ৭২ ঘণ্টার মধ্যে steroid; চোখ রক্ষা।||1177|
 bppv|Benign positional vertigo|BPPV|4|vertigo3 dizzy3 nausea2|||Dix–Hallpike, Epley।||1172|
 meniere|Ménière disease / vestibular neuritis|মেনিয়ার রোগ|2|vertigo3 nausea3 tinnitus3 deaf3 dizzy2|||Audiogram; একপাশে কম শুনলে MRI।||1172|
 cordcomp|Spinal cord compression / transverse myelitis|স্পাইনাল কর্ডে চাপ|2|legweak3 backpain3 numb3 poorflow2 constip2 unsteady2 oliguria1 incont2 suddret2|infl+1 alp+1||আজই MRI spine।|!|1234|
 mnd|Motor neuron disease|মোটর নিউরন রোগ|1|slurred3 dysphag3 cramps2 wtloss2 proxweak1 legweak2 wasting3 twitch3 choke2 armweak3|ck+1|>45|EMG; B12, TSH; অনুভূতি ঠিক থাকে।||1215|
-muscdys|Muscular dystrophy / inherited myopathy|মাসকুলার ডিস্ট্রফি|1|proxweak3 famhx3 fatigab1 wasting2 birth2|ck+3 alt+2|<40|CK, gene test, echo।||1243|rhab
+muscdys|Muscular dystrophy / inherited myopathy|মাসকুলার ডিস্ট্রফি|1|proxweak3 famhx3 fatigab1 wasting2 birth2 delay1|ck+3 alt+2|<40|CK, gene test, echo।||1243|rhab
 autoenc|Autoimmune or paraneoplastic encephalitis|অটোইমিউন এনসেফালাইটিস|1|confusion3 seizure3 memory3 anxiety2 chorea1 halluc2 behav3 jerk1|na-2|<60|NMDAR/LGI1 antibody, CSF, CT।||1209|
 eczema|Eczema / dermatitis|একজিমা|5|itch3 rash2 dryskin3 famhx1 scaly1|eos+2||Moisturiser, steroid cream; সংক্রমণ দেখুন।||1125|
 psori|Psoriasis|সোরিয়াসিস|3|scaly3 itch1 jointpain1 nails3|ua+1||কনুই, হাঁটু, মাথা, নখ দেখুন।||1130|
@@ -675,7 +717,7 @@ snake|Snake bite envenoming|সাপের কামড়|1|fatigab3 bleedgum2
 preecl|Pre-eclampsia / HELLP|প্রি-এক্লাম্পসিয়া|3|hightbp3 headache3 oedema2 vision2 epigpain2 ruqpain2 frothy2 facepuff2 seizure1 nausea1|plt-2 alt+2 acr+3 ua+2 cr+1 ldh+1|P|আজই ভর্তি: BP, urine protein, LFT, platelet; magnesium sulphate।|!|1306|
 aflp|Acute fatty liver of pregnancy / obstetric cholestasis|গর্ভাবস্থার লিভার রোগ|2|itch3 jaundice2 nausea2 ruqpain2 confusion1|alt+3 bil+2 alp+1 inr+1 glu-1|P|Bile acid, INR, glucose; HEV পরীক্ষা।|!|1313|
 hyperem|Hyperemesis gravidarum|গর্ভাবস্থায় অতিরিক্ত বমি|3|nausea3 wtloss2 lowbp1 oliguria1|k-2 tsh-1 na-1|P|Ketone, K, TSH, USG; thiamine।||1307|
-pid|Pelvic inflammatory disease / ectopic pregnancy|তলপেটের সংক্রমণ / জরায়ুর বাইরে গর্ভ|3|lowabd3 discharge2 fever2 amenorr2 menorr2 syncope1 dysmen1 pmb1|neut+2 infl+2|F<50|Pregnancy test আগে; pelvic USG।|!|415|
+pid|Pelvic inflammatory disease / ectopic pregnancy|তলপেটের সংক্রমণ / জরায়ুর বাইরে গর্ভ|3|lowabd3 discharge2 fever2 amenorr2 menorr2 syncope1 dysmen1 pmb1 bleedpreg2|neut+2 infl+2|F<50|Pregnancy test আগে; pelvic USG।|!|415|
 immdef|Primary immunodeficiency|জন্মগত রোগপ্রতিরোধ কমা|1|recinf3 diarlong1 sleepfly1 famhx1 sputum1|glob-3 lym-1|<50|IgG, IgA, IgM; HIV, sugar।||71|
 amyloid|Amyloidosis|অ্যামাইলয়েডোসিস|0|frothy2 oedema2 numb2 tongue2 pallbruise2 exdysp2 liverbig1|alb-2 alp+2 cr+1 bnp+1|>45|Protein electrophoresis, biopsy Congo red।||76|neph
 occultca|Occult malignancy|লুকানো ক্যান্সার|2|wtloss3 anorexia3 fatigue3 pallor1 feverlong1 clot2|infl+2 hb-2 alb-2 alp+1 ca+1 plt+1|>50|CT chest-abdomen, বয়স অনুযায়ী পরীক্ষা।||819|
@@ -692,7 +734,7 @@ lactac|Metabolic acidosis (lactic, toxic)|মেটাবলিক অ্যা�
 copois|Carbon monoxide or other poisoning|কার্বন মনোক্সাইড বা অন্য বিষক্রিয়া|0|headache2 confusion3 nausea2 dizzy2 seizure2 poison2|hco3-1||উৎস থেকে সরান, oxygen, ECG, carboxyhaemoglobin।|!|269|
 arsenic|Chronic arsenic poisoning|আর্সেনিকোসিস|2|pigment3 scaly2 numb3 skinulcer2 fatigue2|hb-1 alt+1||নলকূপের পানি, হাতের তালু-পায়ের তলা দেখুন; urine arsenic।||273|
 heatst|Heat stroke / heat exhaustion|হিট স্ট্রোক|2|fever3 confusion3 lowbp2 nausea2 dizzy2 cramps2 headache2|ck+3 cr+2 na+1 alt+2||এখনই ঠান্ডা করুন, IV fluid, Na, CK।|!|300|rhab
-rhabd|Rhabdomyolysis|র‍্যাবডোমায়োলাইসিস|1|myalgia3 darkurine3 proxweak2 immob1 drughx2 oliguria2|ck+3 cr+2 k+2 alt+2 ca-1||CK, K, urine; বেশি fluid।|!|686|rhab
+rhabd|Rhabdomyolysis|র‍্যাবডোমায়োলাইসিস|1|myalgia3 darkurine3 proxweak2 immob1 drughx2 oliguria2 exmyo2|ck+3 cr+2 k+2 alt+2 ca-1||CK, K, urine; বেশি fluid।|!|686|rhab
 dicx|Disseminated intravascular coagulation|DIC|1|petechiae3 pallbruise3 fever2 lowbp2 bleedgum2 postpart2|plt-3 inr+3 hb-2||PT, APTT, fibrinogen, D-dimer; মূল কারণের চিকিৎসা।|!|1014|dic
 gdmx|Gestational diabetes|গর্ভকালীন ডায়াবেটিস|3|wtgain1 thirst1 polyuria1 famhx2|glu+3|P|OGTT, খাবার নিয়ন্ত্রণ, sugar মাপা; প্রসবের ৬ সপ্তাহ পর আবার।||1308|gdm
 goodp|Anti-GBM (Goodpasture) disease|গুডপাসচার রোগ|0|haemopt3 haematuria3 oliguria3 dyspnoea2 smoker1|cr+3 hb-3||Anti-GBM, ANCA; আজই nephrology।|!|615|
@@ -715,7 +757,7 @@ nsaidp|NSAID poisoning|ব্যথানাশক ওষুধের বিষ�
 tcap|Tricyclic antidepressant poisoning|ট্রাইসাইক্লিক ওষুধের বিষক্রিয়া|1|poison3 bigpup3 drymouth2 confusion2 seizure2 palpit2 lowbp1 suddret1|hco3-1||জরুরি ECG (QRS), ABG।|!|264|
 lithp|Lithium toxicity|লিথিয়ামের বিষক্রিয়া|0|drughx2 tremor3 diarrhoea2 nausea2 unsteady2 confusion2 seizure1|cr+2 na+1||লিথিয়াম মাত্রা, কিডনি, Na।|!|265|
 ccbp|Beta-blocker or calcium channel blocker poisoning|প্রেশারের ওষুধের বিষক্রিয়া|1|poison3 lowbp3 dizzy2 syncope2 confusion1|glu+1||ECG, glucose, ICU।|!|265|
-digox|Digoxin or oleander poisoning|ডিগক্সিন বা করবী ফলের বিষক্রিয়া|1|poison2 drughx1 nausea3 palpit2 dizzy2 vision1 confusion1|k+2 cr+1||ECG, K, digoxin মাত্রা।|!|265|
+digox|Digoxin or oleander poisoning|ডিগক্সিন বা করবী ফলের বিষক্রিয়া|1|poison2 drughx1 nausea3 palpit2 dizzy2 vision1 confusion1 plant2|k+2 cr+1||ECG, K, digoxin মাত্রা।|!|265|
 ironp|Iron poisoning|আয়রন বড়ির বিষক্রিয়া|1|poison3 nausea2 melaena2 diarrhoea2 abdpain2 confusion1|wbc+1 glu+2 hco3-2 alt+1||৪ ঘণ্টায় serum iron, পেটের এক্স-রে।|!|266|
 benzop|Benzodiazepine (sleeping pill) poisoning|ঘুমের ওষুধের বিষক্রিয়া|2|poison3 confusion3 slurred2 unsteady2|||শ্বাস ও জ্ঞানের মাত্রা পর্যবেক্ষণ।|!|267|
 opioidp|Opioid poisoning|হেরোইন / আফিমজাতীয় ওষুধের বিষক্রিয়া|1|drugabuse3 smallpup3 confusion3 cyanosis2 poison1|ck+1||শ্বাসের হার; naloxone, SpO₂।|!|267|
@@ -1076,7 +1118,7 @@ cidp|Chronic inflammatory demyelinating polyneuropathy|CIDP|0|proxweak3 numb3 le
 brachp|Brachial plexopathy|ব্রেকিয়াল প্লেক্সাসের রোগ|0|shoulder3 armweak3 wasting2 numb1|||EMG/NCS, MRI।||1238|
 lems|Lambert–Eaton myasthenic syndrome|ল্যাম্বার্ট-ইটন|0|proxweak3 drymouth3 libido1 smoker2 wtloss1||>45|EMG, VGCC antibody, CT chest।||1240|
 mitoch|Metabolic or mitochondrial myopathy|মাইটোকন্ড্রিয়া / মেটাবলিক মায়োপ্যাথি|0|cramps3 proxweak2 deaf2 fatigue1 darkurine1 famhx1 seizure1|ck+2 glu+1|<45|Lactate, EMG, biopsy, gene।||1241|
-chann|Muscle channelopathy or myotonia|মাসলের চ্যানেলের রোগ|0|legweak2 cramps2 fingbend1 famhx3 coldexp1|k-2|<45|আক্রমণের সময় K, EMG।||1242|
+chann|Muscle channelopathy or myotonia|মাসলের চ্যানেলের রোগ|0|legweak2 cramps2 fingbend1 famhx3 coldexp1 coldmyo2|k-2|<45|আক্রমণের সময় K, EMG।||1242|
 acqmyo|Acquired (drug, endocrine, alcohol) myopathy|অর্জিত মায়োপ্যাথি|2|proxweak3 steroiduse2 drughx2 alcohol1 myalgia2|ck+2 k-1 tsh+1 vitd-1||CK, TSH, K, ওষুধের তালিকা।||1242|
 conjx|Conjunctivitis|চোখ ওঠা|4|watery3 redeye3|||দেখে; ব্যথা বা দৃষ্টি কমলে চক্ষু বিশেষজ্ঞ।||1253|
 kerat|Microbial keratitis|কর্নিয়ায় ঘা|2|eyepain3 watery2 vision2 photophob3|||জরুরি চক্ষু: slit lamp, scraping।|!|1253|
@@ -1111,7 +1153,7 @@ ppdep|Post-partum depression or psychosis|প্রসবের পর বিষ
 sheeh|Sheehan syndrome|শিহান সিনড্রোম|1|postpart3 amenorr3 fatigue2 cold2 libido1 lowbp1|na-2 ft4-2 glu-1|F<55|Cortisol, FT4, TSH, prolactin, MRI।||1309|
 ppcm|Peripartum cardiomyopathy|প্রসবকালীন কার্ডিওমায়োপ্যাথি|1|postpart3 exdysp3 orthop3 oedema2 palpit1|bnp+3|F<50|Echo।|!|1311|
 pgest|Gestational hypertension|গর্ভকালীন উচ্চ রক্তচাপ|1|hightbp3||P|প্রস্রাবে প্রোটিন, CBC, LFT, creatinine।||1306|
-cpalsy|Cerebral palsy|সেরিব্রাল পালসি|1|birth3 legweak2 unsteady1 spasm1 seizure1||<25|MRI, শিশু বিকাশ কেন্দ্র।||1329|
+cpalsy|Cerebral palsy|সেরিব্রাল পালসি|1|birth3 legweak2 unsteady1 spasm1 seizure1 delay3||<25|MRI, শিশু বিকাশ কেন্দ্র।||1329|
 phagd|Phagocyte or complement deficiency|নিউট্রোফিল / কমপ্লিমেন্টের জন্মগত ত্রুটি|0|recinf3 boil2 birth2 nodes1||<30|Neutrophil function, CH50।||70|
 fmf|Periodic fever syndrome (familial Mediterranean fever)|পিরিয়ডিক ফিভার (FMF)|0|attackfev3 abdpain2 pleurit2 onejoint1 famhx2|infl+3|<40|আক্রমণের সময় CRP, gene।||74|
 hae|Hereditary or acquired angioedema|বংশগত অ্যাঞ্জিওইডিমা|0|lipswell3 facepuff2 abdpain2 stridor1 famhx2 drughx1|||C4, C1 inhibitor।|!|81|
@@ -1132,5 +1174,175 @@ ed|Erectile failure|লিঙ্গ উত্থানে সমস্যা|3|l
 persdis|Personality disorder|ব্যক্তিত্বের সমস্যা|1|behav3 lowmood1 drugabuse1 selfharm2|||মনোরোগ মূল্যায়ন।||1292|
 factit|Factitious disorder or malingering|বানানো উপসর্গ (ফ্যাক্টিশাস)|0|bodyworry1 hospital1 selfharm1|||পুরনো রেকর্ড মেলানো।||1292|
 selfh|Self-harm or suicidal risk|আত্মহত্যার ঝুঁকি|2|selfharm3 lowmood3 poison1 alcohol1|||ঝুঁকি মূল্যায়ন; একা রাখা যাবে না।|!|1276|
-rhdis|Rhesus disease in pregnancy|রিসাস (Rh) সমস্যা|0|kneckulc2||P|রক্তের গ্রুপ, anti-D antibody।||1314|`};
+rhdis|Rhesus disease in pregnancy|রিসাস (Rh) সমস্যা|0|kneckulc2||P|রক্তের গ্রুপ, anti-D antibody।||1314|
+downs|Chromosome disorder (Down, Edwards, Patau, triple X syndrome)|ক্রোমোজোমের রোগ (ডাউন সিনড্রোম প্রভৃতি)|1|odface3 delay3 birth3 murmur2|tsh+1|<40|Karyotype, echo, TSH।||44|
+microdel|Chromosome deletion or imprinting disorder (DiGeorge, Prader–Willi, Angelman, Williams)|জিনগত বিকাশের রোগ (DiGeorge, Prader–Willi প্রভৃতি)|0|odface3 delay3 birth2 recinf1 appetiteup1 seizure1|ca-2 lym-1|<30|Microarray, Ca, echo।||44|
+fragx|Fragile X syndrome|ফ্র্যাজাইল এক্স|0|delay3 social2 odface1 famhx2||M|FMR1 gene।||43|
+friedr|Inherited ataxia (Friedreich, spinocerebellar, ataxia telangiectasia)|বংশগত অ্যাটাক্সিয়া (Friedreich প্রভৃতি)|0|unsteady3 famhx3 slurred2 curve1 numb1 palpit1|glu+1|<50|Gene, NCS, echo।||1214|
+drpla|Myotonic dystrophy|মায়োটোনিক ডিস্ট্রফি|0|coldmyo3 wasting2 famhx3 ptosisx1 fatigab1 hairloss1 gradvis1|ck+1 glu+1|>15|EMG, DMPK gene, ECG।||1241|
+kennedy|Kennedy disease (spinobulbar muscular atrophy)|কেনেডি রোগ|0|wasting3 twitch2 dysphag2 gynaeco2 slurred1|ck+1|M>30|AR gene, EMG।||1179|
+melas|Mitochondrial syndrome (MELAS, MERRF, Leigh, Kearns–Sayre, Leber)|মাইটোকন্ড্রিয়ার রোগ (MELAS প্রভৃতি)|0|seizure2 deaf2 weakside1 diplopia1 jerk1 famhx2 ptosisx2|glu+1 ck+1 hco3-1|<50|Lactate, MRI, gene, biopsy।||48|
+hcasyn|Hereditary cancer syndrome (BRCA, Lynch, Li–Fraumeni, Gorlin)|বংশগত ক্যান্সার প্রবণতা (BRCA, Lynch)|1|famhx3 breastl1 rectbleed1 knowca2|||পরিবারের ইতিহাস, genetic counselling।||165|
+scid|Severe combined immunodeficiency or DiGeorge syndrome|শিশুর মারাত্মক রোগ প্রতিরোধহীনতা (SCID)|0|recinf3 birth3 diarlong2 sleepfly2|lym-3|<3|Lymphocyte subset, live vaccine নয়।|!|71|
+cvid|Common variable immunodeficiency, agammaglobulinaemia or IgA deficiency|অ্যান্টিবডির অভাব (CVID, IgA)|1|recinf3 coughlong2 diarlong2 sputum1|glob-3|<60|IgG, IgA, IgM।||71|
+cgd|Chronic granulomatous disease or leucocyte adhesion deficiency|ক্রনিক গ্র্যানুলোমেটাস ডিজিজ|0|recinf3 boil3 nodes2 birth2||<30|Neutrophil burst test।||71|
+secimm|Secondary immune deficiency (drugs, cancer, malnutrition, asplenia)|অর্জিত রোগ প্রতিরোধ হ্রাস|1|recinf3 immsup3 asplen2 steroiduse2|lym-2 glob-1 neut-1||HIV, glucose, Ig, ওষুধের তালিকা।||75|
+opsi|Overwhelming infection after splenectomy|প্লীহাহীন রোগীর তীব্র সংক্রমণ|0|asplen3 fever3 lowbp2 chills2 confusion1 petechiae1|infl+2||এখনই antibiotic, blood culture।|!|307|
+capno|Infected animal or human bite|কামড়ের ক্ষতে সংক্রমণ|1|bitean3 cellul3 fever1|wbc+1||পরিষ্কার, antibiotic, tetanus ও rabies টিকা।||307|
+acean|Drug-induced (ACE inhibitor, NSAID) angioedema|ওষুধে মুখ-জিভ ফোলা|1|drughx3 facepuff3 lipswell2 stridor1|||ACE inhibitor বন্ধ; শ্বাসনালী দেখা।|!|82|
+mastoc|Systemic mastocytosis|মাস্টোসাইটোসিস|0|flushing3 wheal3 itch2 diarrhoea1 syncope1 abdpain1|eos+1||Serum tryptase, marrow।||219|
+rejec|Transplant rejection or graft dysfunction|প্রতিস্থাপিত অঙ্গ প্রত্যাখ্যান|0|transpl3 oliguria2 fever1 jaundice1|cr+3 alt+1||ওষুধের মাত্রা, biopsy।|!|83|
+ptld|Post-transplant lymphoproliferative disease or Castleman disease|প্রতিস্থাপনের পর লিম্ফোমা / ক্যাসলম্যান|0|transpl2 immsup2 nodes3 feverlong2 wtloss1|ldh+2 infl+2||Node biopsy, EBV/HHV-8।||318|
+refeedx|Refeeding syndrome|রিফিডিং সিনড্রোম|0|refeed3 oedema1 confusion1 dyspnoea1 fatigue2|phos-3 k-2 mg-2||Phosphate, K, Mg প্রতিদিন; thiamine।|!|104|
+dumping|Dumping syndrome or other problem after gastric surgery|ডাম্পিং সিনড্রোম|0|afterstom3 sweat2 palpit2 dizzy1 diarrhoea2 bloat1|glu-1 b12-1 hb-1||খাওয়ার পর glucose, অল্প অল্প খাওয়া।||99|
+lead|Lead or other heavy metal poisoning|সিসা / ভারী ধাতুর বিষক্রিয়া|0|battery3 abdpain2 constip2 numb1 armweak2 behav1|hb-2 mcv-1 cr+1||রক্তে সিসা, film (basophilic stippling)।||274|
+datura|Anticholinergic poisoning (datura, antihistamine)|ধুতুরা / অ্যান্টিকোলিনার্জিক বিষক্রিয়া|2|plant3 bigpup3 halluc3 confusion2 drymouth2 flushing2 palpit1 suddret1 fever1|||ECG, glucose; physostigmine বিশেষজ্ঞ মতে।|!|276|
+plantp|Poisonous plant (castor, jequirity, aconite, colchicine)|বিষাক্ত গাছ বা বীজ (ভেরেণ্ডা, কুঁচ, কাঠবিষ)|0|plant3 nausea3 diarrhoea2 palpit2 numb1 lowbp1|cr+1 alt+1||ECG, electrolyte, কিডনি, পর্যবেক্ষণ।|!|276|
+methb|Methaemoglobinaemia|মেথহিমোগ্লোবিনেমিয়া|0|cyanosis3 drughx2 poison1 headache1 dyspnoea1|||Co-oximetry; methylene blue।|!|261|
+cyan|Cyanide poisoning|সায়ানাইড বিষক্রিয়া|0|poison3 burnx1 confusion3 seizure2 dyspnoea2 lowbp1|hco3-3||Lactate, hydroxocobalamin।|!|261|
+inhp|Poisoning by isoniazid, theophylline, antimalarial or anticonvulsant|INH / থিওফাইলিন / ম্যালেরিয়া বা খিঁচুনির ওষুধের বিষক্রিয়া|0|poison3 drughx2 seizure3 nausea2 confusion2 palpit1|k-1 hco3-2||ECG, মাত্রা, INH হলে pyridoxine।|!|262|
+mfpois|Metformin or sulphonylurea poisoning|ডায়াবেটিসের ওষুধের বিষক্রিয়া|1|poison3 diabhx2 sweat2 confusion2 nausea1|glu-3 hco3-2||Glucose বারবার, lactate।|!|261|
+chemw|Chemical warfare or irritant gas exposure|ক্ষতিকর গ্যাসের সংস্পর্শ|0|eyechem2 cough2 dyspnoea2 vesicle2 watery2 smallpup1|||দূষণমুক্ত করা, SpO₂, এক্স-রে।|!|275|
+nms|Neuroleptic malignant syndrome or serotonin syndrome|মানসিক রোগের ওষুধে তীব্র জ্বর-শক্ত হওয়া (NMS)|0|antipsy3 fever3 spasm2 confusion3 sweat2 tremor1|ck+3 wbc+2 k+1||ওষুধ বন্ধ, CK, ঠান্ডা করা, ICU।|!|1279|
+mhyper|Malignant hyperthermia|ম্যালিগন্যান্ট হাইপারথার্মিয়া|0|anaesth3 fever2 spasm2|ck+3 k+2 hco3-2||Dantrolene, ICU।|!|1242|
+drugpark|Drug-induced parkinsonism or tardive dyskinesia|ওষুধে পারকিনসন / মুখ নাড়ানো|1|antipsy3 restrem3 chorea2 dyston2|||ওষুধ কমানো বা বদলানো।||1210|
+katay|Katayama fever or Löffler syndrome|কৃমির লার্ভায় জ্বর-কাশি (Löffler, Katayama)|1|cough2 fever2 wheeze2 wheal2 flood2|eos+3||এক্স-রে, stool বারবার, eosinophil।||316|
+parag|Paragonimiasis (lung fluke)|ফুসফুসের ফ্লুক|0|rawfood3 haemopt3 coughlong2 chestpain1|eos+2||Sputum ova; TB বাদ।||316|
+mansn|Other filarial infection (Mansonella)|অন্য ফাইলেরিয়া|0|itch2 movswell1 jointpain1|eos+2||Blood film।||316|
+chylur|Chyluria or chylous effusion|দুধের মতো প্রস্রাব (কাইলুরিয়া)|1|milkyur3 wtloss1 elephl1|alb-1 lym-1||প্রস্রাবে chyle, filaria test।||390|
+psittac|Psittacosis|পাখি থেকে নিউমোনিয়া|0|fever2 headache2 cough2 animal2 dyspnoea1|alt+1 infl+1||Serology/PCR।||373|
+trenchf|Trench fever or Carrion disease|ট্রেঞ্চ ফিভার|0|attackfev2 fever2 lice2 bonepain2|||Bartonella serology।||373|
+avianf|Avian influenza, SARS or MERS|বার্ড ফ্লু / SARS / MERS|0|fever3 cough2 suddysp2 dyspnoea3 animal2 myalgia1|lym-2 plt-1 alt+1 ldh+1||আলাদা রাখা, PCR, IEDCR-কে জানানো।|!|140|
+naegl|Amoebic meningoencephalitis (Naegleria)|নিগ্লেরিয়া (মস্তিষ্কখেকো অ্যামিবা)|0|flood3 headache3 fever3 neckstiff3 confusion2 smell2|neut+1||CSF wet film, জরুরি।|!|313|
+neoinf|Neonatal infection (sepsis, conjunctivitis, TORCH)|নবজাতকের সংক্রমণ|1|fever2 birth2 watery2 jaundice2 anorexia2 seizure1|infl+2 plt-1|<1|Culture, CRP, মায়ের ইতিহাস।|!|318|
+hbvneedle|Needlestick injury or exposure|সুচ ফোটা|1|needle3|hbsag+1||উৎসের HBV, HCV, HIV; ৭২ ঘণ্টায় PEP।|!|905|
+wolbach|Infected burn or surgical wound|পোড়া বা অপারেশনের ক্ষতে সংক্রমণ|1|burnx2 deepwound1 fever2 hospital1 cellul2|wbc+1 infl+1||Swab, দেখা।||354|
+burnxx|Burn injury|পোড়া রোগী|2|burnx3 oliguria1 lowbp1|hb+1 k+1 alb-1||পোড়ার শতাংশ, স্যালাইন, শ্বাসনালী।|!|217|
+donov|Granuloma inguinale (donovanosis)|ডোনোভ্যানোসিস|0|genulcer3 sexrisk2|||Smear।||417|
+barth|Bartholin gland abscess|বার্থোলিন ফোঁড়া|1|vlump3 sexrisk1 fever1||F|দেখে, NAAT, পুঁজ বের করা।||415|
+balan|Balanitis, vulvitis or vulvodynia|যৌনাঙ্গের চামড়ার প্রদাহ|2|vulva3 diabhx1|glu+1||Glucose, swab।||409|
+wpw|Wolff–Parkinson–White syndrome|WPW সিনড্রোম|1|palpit3 syncope2 dizzy1||<50|ECG (short PR, delta wave)।|!|435|
+brugada|Brugada syndrome or catecholaminergic ventricular tachycardia|ব্রুগাডা সিনড্রোম|0|famsud3 syncope3 palpit1||<60|ECG, হৃদরোগ বিশেষজ্ঞ।|!|435|
+bbb|Bundle branch block|বান্ডল ব্রাঞ্চ ব্লক|1|syncope1 exdysp1||>40|ECG, echo।||448|
+ebst|Ebstein anomaly or other cyanotic heart disease (transposition, pulmonary atresia)|এবস্টেইন / অন্য নীল হার্টের রোগ|0|birth3 cyanosis3 palpit2 jvp1 murmur2|hb+2|<30|Echo।||508|
+mallory|Mallory–Weiss syndrome|বারবার বমিতে খাদ্যনালী ছিঁড়ে রক্ত|2|retch3 nausea3 alcohol1 haemat2|||Endoscopy; সাধারণত নিজে থামে।||215|
+costoch|Costochondritis (Tietze syndrome) or chest wall pain|বুকের হাড়-মাংসের ব্যথা|3|ribtend3 chestpain2 pleurit1|||চাপ দিলে ব্যথা; হার্ট বাদ দেওয়া।||215|
+phaeom|Haemosiderosis or alveolar haemorrhage|ফুসফুসের ভেতরে রক্তক্ষরণ|0|haemopt3 dyspnoea3 pallor2|hb-3 mcv-1||এক্স-রে, ANCA, anti-GBM।|!|581|
+papro|Alveolar proteinosis, microlithiasis or lymphangioleiomyomatosis|বিরল ফুসফুসের রোগ (PAP, LAM)|0|exdysp3 cough2||<60|HRCT, BAL।||581|
+bronob|Obliterative bronchiolitis|ব্রঙ্কিওলাইটিস অবলিটারান্স|0|exdysp3 cough2 transpl2 wheeze1|||Spirometry, HRCT।||537|
+pcdysk|Primary ciliary dyskinesia|প্রাইমারি সিলিয়ারি ডিসকাইনেসিয়া|0|birth2 coughlong3 sputum2 infert2 earpain1 runny2||<40|Nasal NO, ciliary biopsy।||548|
+hamart|Benign lung tumour (hamartoma, carcinoid)|ফুসফুসের নিরীহ টিউমার|0|haemopt1 cough1 wheeze1|||CT, biopsy।||572|
+croup|Croup|ক্রুপ|1|barkc3 stridor3 hoarse2 fever1||<6|SpO₂; গলা খোঁচানো নিষেধ; dexamethasone।|!|527|
+psychhv|Psychogenic hyperventilation|মানসিক কারণে দ্রুত শ্বাস|2|dyspnoea2 anxiety3 numb2 dizzy2 chestpain1|hco3-1||SpO₂, ECG; PE বাদ।||529|
+meigs|Meigs syndrome or ovarian tumour|ওভারির টিউমার / Meigs|1|ascites2 abdmass3 bloat2 dyspnoea1 lowabd1 wtloss1 satiety1||F>30|USG, CA-125।||533|
+npc|Nasopharyngeal or sinus cancer|নাকের পেছনের / সাইনাসের ক্যান্সার|1|nosebl3 epistaxis2 nodes3 deaf2 diplopia1 facepain1||>25|Nasal endoscopy, biopsy।|!|184|
+hnca|Throat cancer (oropharynx, hypopharynx)|গলার ক্যান্সার|1|dysphag3 sorethr2 nodes3 earpain2 hoarse2 smoker2 wtloss1||>40|ENT দেখা, biopsy।|!|184|
+pancoast|Pancoast tumour or Horner syndrome|প্যানকোস্ট টিউমার / হর্নার|0|ptosisx3 onepupil3 shoulder2 armweak1 smoker1||>40|বুকের এক্স-রে/CT, carotid।|!|1178|
+caplan|Rheumatoid lung, Caplan or Felty syndrome|রিউমাটয়েডের জটিলতা (Felty, Caplan)|0|jointswell3 spleen2 recinf2 exdysp1 legulc1|neut-3 ra+3 ccp+2 wbc-2||CBC, এক্স-রে, film।||1056|
+fanc|Fanconi syndrome|ফ্যানকোনি সিনড্রোম (কিডনি)|0|bonepain2 polyuria2 fatigue2 proxweak1|phos-3 hco3-2 k-2 ua-2||প্রস্রাবে glucose (রক্তে স্বাভাবিক), amino acid।||624|
+hertub|Inherited tubulo-interstitial kidney disease (nephronophthisis)|বংশগত টিউবিউলের কিডনি রোগ|0|famhx3 polyuria2 fatigue1 bigtoe1|cr+3 ua+2 hb-1|<45|USG, gene।||619|
+cystkid|Renal dysplasia, oncocytoma or benign kidney tumour|কিডনির গঠনগত ত্রুটি / নিরীহ টিউমার|0|birth1 loinpain1 abdmass1|cr+1||USG, CT।||1331|
+tumlys|Tumour lysis syndrome|টিউমার লাইসিস|0|chemo3 oliguria2 nausea1 cramps1|ua+3 phos+3 k+3 ca-2 cr+2 ldh+2||Urate, K, phosphate, Ca; জরুরি।|!|627|
+liddle|Liddle, Gordon or other inherited salt disorder|বংশগত লবণের রোগ (Liddle, Gordon)|0|hightbp3 famhx3|k-2 hco3+1|<40|Renin, aldosterone।||483|
+hypoald|Isolated aldosterone deficiency (type 4 renal tubular acidosis)|অ্যালডোস্টেরনের অভাব (type 4 RTA)|1|diabhx2 fatigue1|k+3 hco3-2 cr+1|>40|ওষুধের তালিকা, renin, aldosterone।||674|
+hyptg|Severe hypertriglyceridaemia or lipoprotein disorder|ট্রাইগ্লিসারাইড অতিরিক্ত (বংশগত)|1|xanth2 epigpain1 famhx1|tg+3 chol+1||উপবাসে lipid, glucose, TSH; pancreatitis ঝুঁকি।||680|
+sitost|Familial hypercholesterolaemia|বংশগত কোলেস্টেরল|1|xanth3 famhx3 exchest1|chol+3||Lipid, পরিবারের পরীক্ষা।||680|
+strumo|Molar pregnancy or choriocarcinoma|মোলার গর্ভ / কোরিওকার্সিনোমা|0|bleedpreg3 nausea3 amenorr2 pmb1 palpit1|tsh-2 ft4+1|F<55|β-hCG, USG।|!|696|
+facttx|Excess thyroid or biotin intake|থাইরয়েডের ওষুধ বেশি খাওয়া|1|drughx3 palpit2 wtloss2 heat1 tremor1|tsh-3 ft4+2||ওষুধের ইতিহাস, thyroglobulin।||696|
+kallm|Kallmann syndrome|কলম্যান সিনড্রোম|0|smell3 sleepfly3 libido1 infert1||<35|LH, FSH, testosterone/oestradiol।||710|
+androi|Androgen resistance or disorder of sex development|লিঙ্গ বিকাশের রোগ|0|amenorr3 birth2 infert2 sleepfly1||<35|Karyotype, testosterone, USG।||710|
+asherm|Asherman syndrome or uterine cause of absent periods|জরায়ুর কারণে মাসিক বন্ধ|0|amenorr3 infert2 postpart1||F<45|USG, hysteroscopy।||711|
+povf|Premature ovarian insufficiency|অল্প বয়সে মেনোপজ|1|amenorr3 flushing3 infert2 nsweat1||F<40|FSH দুবার, oestradiol।||711|
+virtum|Androgen-secreting ovarian or adrenal tumour|পুরুষ হরমোনের টিউমার|0|hirsut3 amenorr2 hoarse2|hb+1|F>20|Testosterone, DHEAS, CT।||715|
+ovhyper|Ovarian hyperstimulation syndrome|ওভারিয়ান হাইপারস্টিমুলেশন|0|drughx2 infert2 ascites3 lowabd2 dyspnoea1|hb+2 alb-1|F<45|USG, CBC, কিডনি।|!|1315|
+mccune|McCune–Albright syndrome|ম্যাককিউন-অলব্রাইট|0|pigment2 fracture2 birth2 bonepain1|alp+1 tsh-1|<25|এক্স-রে, হরমোন।||723|
+glucag|Glucagonoma, VIPoma or somatostatinoma|বিরল অগ্ন্যাশয়ের হরমোন টিউমার|0|ricewater3 diarlong3 rash1 wtloss2|k-3 hco3-1 glu+2|>35|Gut hormone, CT।||731|
+pitapo|Pituitary apoplexy|পিটুইটারিতে রক্তক্ষরণ|0|thunder3 diplopia2 suddvis2 nausea2 bitemp2 lowbp1|na-1 ft4-1||জরুরি MRI, hydrocortisone।|!|735|
+germin|Hypothalamic or pineal tumour (germinoma, chordoma)|হাইপোথ্যালামাসের টিউমার|0|polyuria2 headache2 sleepfly2 diplopia2||<30|MRI, AFP, β-hCG।||735|
+lipod|Lipodystrophy or severe insulin resistance|লাইপোডিস্ট্রফি|0|darkfold3 wasting2 hirsut1|glu+3 tg+3|<50|Insulin, leptin, gene।||756|
+angiod|Angiodysplasia|অন্ত্রের অস্বাভাবিক রক্তনালী|1|rectbleed2 melaena2 pallor3|hb-3 mcv-2|>60|Colonoscopy, capsule।||818|
+salvt|Salivary gland tumour (pleomorphic adenoma)|লালাগ্রন্থির টিউমার|1|parotid3 facedroop1||>25|USG, FNAC।||824|
+oesweb|Oesophageal web or ring (Plummer–Vinson)|খাদ্যনালীর পর্দা (Plummer–Vinson)|0|dysphag3 pallor2 tongue2|hb-2 mcv-2||CBC, ferritin, barium।||828|
+tylos|Tylosis (thick palms with oesophageal cancer risk)|টাইলোসিস|0|palmthick3 famhx3 dysphag1|||Endoscopy।||828|
+jejdiv|Jejunal diverticulosis or ulcerative jejunitis|জেজুনামের ডাইভার্টিকুলা|0|diarlong2 steator2 wtloss1 abdpain2|b12-2 alb-1|>50|Breath test, enterography।||840|
+ipmn|Pancreatic cyst or pseudocyst (IPMN)|অগ্ন্যাশয়ের সিস্ট|1|epigback2 abdmass2 satiety2 nausea1|amy+2||CT/MRI, EUS।||871|
+colvag|Bowel fistula to bladder or vagina|অন্ত্রের ফিস্টুলা|0|dysuria1 discharge2 recinf1 immob1 knowca1 incont2|||CT, contrast।||841|
+pps_|Adult pyloric stenosis or duodenal obstruction|ডিওডেনাম / পাইলোরাস সরু|0|nausea3 satiety3 wtloss1|k-2 hco3+2||Endoscopy, CT।||834|
+desm|Desmoid tumour (Gardner syndrome)|ডেসময়েড টিউমার|0|abdmass3 famhx2 softlump1||<50|CT/MRI, colonoscopy।||850|
+livcys|Simple liver cysts or polycystic liver|লিভারের সিস্ট|1|ruqpain1 liverbig1 abdmass1|||USG।||923|
+liverinf|Infiltration of liver by lymphoma or amyloid|লিভারে অনুপ্রবেশ (লিম্ফোমা, অ্যামাইলয়েড)|0|liverbig3 wtloss2 jaundice1 nsweat1|alp+3 ldh+2||USG, biopsy।||889|
+secchol|Secondary sclerosing or ischaemic cholangiopathy|পিত্তনালীর গৌণ ক্ষতি|0|jaundice2 itch2 hospital1 fever1|alp+3 bil+2||MRCP।||919|
+gaisb|Relative or secondary polycythaemia|আপেক্ষিক / গৌণ পলিসাইথেমিয়া|2|smoker2 headache1 snore1 cyanosis1|hb+3||SpO₂, পানি, EPO, JAK2।||955|
+kostm|Congenital or cyclical neutropenia|জন্মগত / চক্রাকার নিউট্রোপেনিয়া|0|recinf3 mouthulcer3 birth2 attackfev1|neut-3 wbc-2|<30|সপ্তাহে ২ বার CBC, marrow।||956|
+fancan|Fanconi anaemia|ফ্যানকোনি অ্যানিমিয়া|0|birth2 sleepfly2 pallor2 pigment1 petechiae1|hb-2 plt-3 wbc-2 mcv+2|<20|Chromosome breakage test।||165|
+siderob|Sideroblastic anaemia|সাইডারোব্লাস্টিক অ্যানিমিয়া|0|pallor3 fatigue2 alcohol1 battery1|hb-2 mcv-1 fer+2||Film, marrow iron stain।||951|
+senpur|Senile or steroid purpura|বয়স / স্টেরয়েডে চামড়ায় কালশিটে|2|pallbruise3 petechiae2 steroiduse2||>60|প্লাটিলেট ও INR স্বাভাবিক।||957|
+apurp|Hypergammaglobulinaemic or other vascular purpura|রক্তনালীর পারপুরা|0|petechiae3|glob+2||CBC, electrophoresis।||957|
+fibrog|Fibrinogen disorder or combined factor deficiency|ফাইব্রিনোজেনের রোগ|0|bleedlong3 birth2 pallbruise1 kneckulc1|inr+2||Fibrinogen, thrombin time।||1007|
+aih_vwd|Bernard–Soulier or Glanzmann disease|জন্মগত প্লাটিলেটের রোগ|0|epistaxis3 bleedgum3 birth2 menorr2 famhx1|plt-1|<40|Film, platelet aggregation।||1006|
+poncet|Poncet disease (TB-related arthritis)|TB-জনিত বাত (Poncet)|0|jointpain3 jointswell2 feverlong2 tbcontact2 nodes1|infl+2||TB খোঁজা; joint fluid-এ TB নেই।||1026|
+mening|Meniscal or ligament injury of the knee|হাঁটুর মেনিস্কাস / লিগামেন্ট ছেঁড়া|3|twist3 kneepain3|||পরীক্ষা, এক্স-রে, MRI।||1022|
+sprain|Joint sprain or soft tissue injury|মচকানো|4|twist3 ankle2 wrist1 myalgia1|||Ottawa নিয়মে এক্স-রে।||1029|
+kneebur|Knee bursitis (pre-patellar, anserine)|হাঁটুর বার্সাইটিস|2|kneefront3||>20|দেখে; লাল-গরম হলে পুঁজ পরীক্ষা।||1032|
+baker|Popliteal (Baker) cyst|বেকার সিস্ট|2|kneeback3 calfpain1||>30|USG (DVT বাদ)।||1032|
+osgood|Osgood–Schlatter disease or patellar tendon pain|অসগুড-শ্ল্যাটার|1|kneepain3 kneefront2||<20|দেখে; বিশ্রাম।||1032|
+olecr|Olecranon bursitis|কনুইয়ের বার্সাইটিস|1|elbow3 softlump1||>20|গরম হলে পুঁজ পরীক্ষা, urate।||1031|
+bicip|Biceps tendinitis or rotator cuff tear|কাঁধের টেন্ডন ছেঁড়া|2|shoulder3 armweak1 twist1||>35|USG/MRI।||1031|
+adduct|Adductor tendinitis, ischiogluteal bursitis or pubic symphysitis|কুঁচকি / নিতম্বের টেন্ডনের ব্যথা|1|hippain3 twist1|||দেখে; দুই পাশে হলে axSpA।||1032|
+fxneck|Fragility or pathological fracture (hip, vertebra)|ভঙ্গুর হাড় ভাঙা (হিপ, কশেরুকা)|3|fracture3 hippain2 backpain2 falls3|vitd-1|>50|এখনই এক্স-রে।|!|1027|
+alkap|Alkaptonuria (ochronosis) or inherited early osteoarthritis|অ্যালকাপ্টোনুরিয়া|0|darkurine2 backpain2 kneepain2 famhx2 birth1||<50|প্রস্রাবের homogentisic acid।||1043|
+osteoido|Benign bone tumour (osteoid osteoma, osteochondroma, giant cell tumour)|হাড়ের নিরীহ টিউমার|1|bonelump3 bonepain2||<40|এক্স-রে, CT।||1087|
+fop|Myositis ossificans or fibrodysplasia ossificans|মাংসপেশিতে হাড় জমা|0|softlump1 bonelump2 twist2 birth1||<40|এক্স-রে; biopsy নয়।||1087|
+whipl|Whiplash injury or torticollis|ঘাড়ে ঝাঁকুনি / ঘাড় বাঁকা|2|neckpain3 twist2 dyston1 headache1|||এক্স-রে প্রয়োজনে।||1031|
+fixdr|Fixed drug eruption|একই জায়গায় ওষুধের দাগ|2|drughx3 pigment2 ring2 rash1|||কোন ওষুধ তা খোঁজা।||1101|
+dress|DRESS or severe drug rash|DRESS (ওষুধে জ্বর-র‍্যাশ)|1|drughx3 rash3 fever3 facepuff2 nodes2 itch1|eos+3 alt+2 lym+1||ওষুধ বন্ধ, LFT, কিডনি।|!|1146|
+pmle|Polymorphic light eruption or phototoxic reaction|রোদে অ্যালার্জি|2|photosens3 rash2 drughx1 itch1|||ওষুধের তালিকা, ANA।||1104|
+xerop|Xeroderma pigmentosum or hydroa vacciniforme|জন্মগত রোদ অসহনশীলতা|0|photosens3 birth3 mole2 pigment2||<20|রোদ এড়ানো, চর্ম বিশেষজ্ঞ।||1104|
+pupp|Pregnancy rash (polymorphic eruption, pemphigoid gestationis)|গর্ভাবস্থার চুলকানি দানা|1|pregrash3 vesicle1||P|LFT, bile acid (cholestasis বাদ)।||1103|
+xeros|Dry skin itch or asteatotic eczema|শুষ্ক চামড়ার চুলকানি|3|itch3 dryskin3||>50|TSH, CBC; ময়েশ্চারাইজার।||1102|
+ebcong|Inherited epidermolysis bullosa|জন্মগত ফোসকার রোগ|0|birth3 vesicle3||<20|Skin biopsy।||1135|
+lupusa|Discoid lupus, folliculitis decalvans or scarring hair loss|দাগসহ চুল পড়া|0|hairloss3 scaly2 photosens1|ana+1||Scalp biopsy।||1139|
+telog|Telogen effluvium|অসুখ বা প্রসবের পর চুল পড়া|3|hairloss3 postpart2 feverlong1 wtloss1|fer-1||Ferritin, TSH; নিজে সারে।||1139|
+thphleb|Superficial thrombophlebitis|উপরের শিরায় প্রদাহ|1|cellul2 legulc2 legswell12|||Duplex।||1141|
+cst|Cavernous sinus thrombosis|ক্যাভারনাস সাইনাস থ্রম্বোসিস|0|eyeswell3 eyebulge2 diplopia3 headache2 fever2 facepain1|wbc+1||জরুরি MRI/CT venogram।|!|1197|
+ccf|Carotid–cavernous fistula|ক্যারোটিড-ক্যাভারনাস ফিস্টুলা|0|eyebulge3 redeye2 headinj2 diplopia2 tinnitus2|||CT/MR angiogram।|!|1176|
+avm|Arteriovenous malformation or cavernoma|মস্তিষ্কের রক্তনালীর গঠনগত ত্রুটি|0|seizure3 headache2 weakside1 thunder1||<50|MRI, angiogram।||1185|
+cadas|CADASIL or other rare stroke cause (patent foramen ovale)|অল্প বয়সে স্ট্রোকের বিরল কারণ|0|weakside3 famhx2 throbone2||<55|MRI, bubble echo, thrombophilia।||1190|
+tiax|Amaurosis fugax or transient ischaemic attack|সাময়িক দৃষ্টি যাওয়া / TIA|2|transvis3 weakside1 hightbp1 irregpul1||>45|২৪ ঘণ্টায় carotid Doppler, ECG, ESR।|!|1252|
+adie|Holmes–Adie pupil or third nerve palsy|মণি অসমান (Adie / তৃতীয় স্নায়ু)|0|onepupil3 bigpup2 ptosisx2 diplopia2|||ব্যথাসহ হলে জরুরি CT angiogram (aneurysm)।|!|1179|
+bulbar|Bulbar or pseudobulbar palsy|গিলতে ও কথা বলতে স্নায়ুর দুর্বলতা|0|slurred3 dysphag3 choke2 wasting1||>40|MRI, EMG, AChR antibody।|!|1179|
+neurblad|Neurogenic bladder|স্নায়ুজনিত মূত্রথলির সমস্যা|1|incont3 urgeleak2 suddret2 legweak1 numb1|cr+1||Post-void USG, MRI spine।||1180|
+leuko|Leucodystrophy (adrenoleucodystrophy) or spastic paraplegia|লিউকোডিস্ট্রফি / বংশগত পা শক্ত হওয়া|0|legweak3 famhx3 spasm2 behav1 pigment1||<45|MRI, VLCFA, cortisol, gene।||1236|
+chiari|Chiari malformation or colloid cyst|কিয়ারি / কলয়েড সিস্ট|0|headache3 unsteady2 neckpain2 numb1 syncope1||<50|MRI।||1231|
+extradu|Extradural haematoma|এক্সট্রাডুরাল রক্তক্ষরণ|1|headinj3 confusion3 headache2 onepupil2 nausea2||<60|এখনই CT, neurosurgery।|!|234|
+anoxic|Locked-in syndrome or hypoxic brain injury|অক্সিজেনের অভাবে মস্তিষ্কের ক্ষতি|0|confusion2 muteness2 jerk2 drown1 hospital1|||MRI, EEG।|!|253|
+critill|Critical illness neuropathy or myopathy|ICU-পরবর্তী দুর্বলতা|1|icu3 proxweak2 legweak2 wasting2|ck+1||NCS, K, phosphate।||1237|
+fshd|Facioscapulohumeral, oculopharyngeal or limb girdle dystrophy|মুখ-কাঁধ বা চোখ-গলার ডিস্ট্রফি|0|facehum3 famhx3 ptosisx2 proxweak2 dysphag1|ck+2||Gene, EMG।||1241|
+mcard|McArdle or carnitine palmitoyltransferase disease|ব্যায়ামে পেশি ভাঙার জন্মগত রোগ|0|exmyo3 cramps3 darkurine2|ck+3|<50|Forearm test, gene।||1241|
+pnppar|Nerve palsy at the wrist, shoulder or knee (radial, peroneal)|রেডিয়াল / পেরোনিয়াল নার্ভের চাপ|2|armweak2 footdrop3 numb2 twist1|||NCS।||1237|
+subconj|Subconjunctival haemorrhage|চোখের সাদায় রক্ত জমা|3|bloodeye3 hightbp1|inr+1||BP, রক্ত পাতলার ওষুধ; নিজে সারে।||1251|
+refrac|Refractive error|চোখের পাওয়ারের সমস্যা|4|farvis3 headache1|||Pinhole, চশমা।||1253|
+kerato|Keratoconus or corneal disease|কেরাটোকোনাস|0|gradvis3 eyeitch2||<35|Corneal topography।||1253|
+allcon|Allergic conjunctivitis|চোখের অ্যালার্জি|3|eyeitch3 watery2 redeye2 runny1|eos+1|<50|দেখে; এলার্জেন এড়ানো।||1253|
+vitha|Vitreous haemorrhage|চোখের ভেতরে রক্ত|1|floaters3 suddvis3 diabhx2|||আজই চক্ষু, B-scan।|!|1252|
+wetamd|Wet macular degeneration|ভেজা ম্যাকুলার ডিজেনারেশন|1|distort3 suddvis1||>50|দ্রুত OCT, anti-VEGF।|!|1252|
+retpig|Retinitis pigmentosa|রেটিনাইটিস পিগমেন্টোসা|0|nightblind3 gradvis2 bitemp2 famhx2|||Fundus, ERG (vitamin A-ও দেখুন)।||1252|
+eyetr|Eye trauma|চোখে আঘাত|2|eyepain3 eyetrau3 vision1 bloodeye1|||চোখে চাপ না দিয়ে জরুরি চক্ষু।|!|1263|
+optgl|Optic nerve tumour (glioma, meningioma)|অপটিক নার্ভের টিউমার|0|gradvis3 eyebulge2 headache1|||MRI orbit।||1260|
+enures|Enuresis|বিছানায় প্রস্রাবের অভ্যাস|2|bedwet3|glu+1|<18|প্রস্রাব, glucose, কোষ্ঠকাঠিন্য।||1270|
+intell|Intellectual or specific learning disorder|বুদ্ধি বা শেখার সমস্যা|1|delay3 behav1|tsh+1|<25|বিকাশ মূল্যায়ন, শ্রবণ, TSH।||1270|
+odd|Oppositional defiant or conduct disorder|অবাধ্য আচরণের রোগ|1|defiant3 behav2||<18|শিশু মনোরোগ মূল্যায়ন।||1270|
+impuls|Gambling or impulse control disorder|জুয়া বা নিয়ন্ত্রণহীন অভ্যাস|1|gamble3 behav1|||মনোরোগ মূল্যায়ন; dopamine ওষুধ কি না।||1270|
+cataton|Catatonia|ক্যাটাটোনিয়া|0|muteness3 behav2 halluc1|ck+1||শারীরিক কারণ বাদ, lorazepam।|!|1173|
+deluds|Delusional disorder|ভ্রান্ত বিশ্বাসের রোগ|1|behav2 bodyworry2 halluc1||>25|মনোরোগ মূল্যায়ন।||1281|
+globx|Globus syndrome|গলায় দলা লাগা অনুভূতি|3|globus3 anxiety2|||গিলতে কষ্ট বা ওজন কমলে endoscopy।||1276|
+pmsx|Premenstrual syndrome or chronic pelvic pain|মাসিকের আগের সমস্যা / তলপেটে দীর্ঘ ব্যথা|2|lowabd2 lowmood1 dysmen2||F<50|ডায়েরি, USG।||1276|
+chrpain|Chronic pain syndrome|দীর্ঘমেয়াদি ব্যথা|1|backpain1 myalgia2 insomnia2 lowmood2|||লাল পতাকা বাদ, ব্যথা ক্লিনিক।||1276|
+abrupt|Placental abruption or other bleeding in pregnancy|গর্ভফুল ছুটে যাওয়া|1|bleedpreg3 abdpain2 lowabd2 lowbp1|hb-2 plt-1 inr+1|P|জরুরি প্রসূতি, USG, রক্ত।|!|1312|
+afe|Collapse in pregnancy (amniotic fluid embolism)|গর্ভাবস্থায় হঠাৎ অজ্ঞান (AFE)|0|suddysp3 lowbp3 syncope2 seizure1|inr+2 plt-2|P|জরুরি resuscitation।|!|1304|
+pregth|Gestational thrombocytopenia or anaemia of pregnancy|গর্ভকালীন রক্তস্বল্পতা / প্লাটিলেট কম|3|fatigue2 pallor2|hb-2 plt-1|P|CBC, ferritin; film।||1314|
+nsf|Nephrogenic systemic fibrosis|MRI contrast-জনিত চামড়া শক্ত হওয়া|0|skintight3 oliguria1|cr+3||Contrast ইতিহাস, biopsy।||606|
+cachex|Cancer cachexia or mucositis|ক্যান্সারে শুকিয়ে যাওয়া / মুখে ঘা|1|knowca3 wtloss3 anorexia2 mouthulcer1 chemo2|alb-2 hb-1||পুষ্টি, কারণ খোঁজা।||198|
+neurobl|Childhood abdominal tumour (Wilms, neuroblastoma, hepatoblastoma)|শিশুর পেটের টিউমার (Wilms প্রভৃতি)|0|abdmass3 wtloss1 haematuria1 hightbp1 pallor1|ldh+1|<8|USG, শিশু ক্যান্সার কেন্দ্র।|!|165|
+burkit|Burkitt lymphoma|বারকিট লিম্ফোমা|0|nodes3 abdmass2 parotid1 toothgum1|ldh+3 ua+2|<30|জরুরি biopsy।|!|340|`};
 if(typeof module!=="undefined") module.exports=KB;
