@@ -518,7 +518,7 @@ masld|Steatotic (fatty) liver disease|ফ্যাটি লিভার|4|wtgai
 alcliv|Alcohol-related liver disease|মদ্যপানজনিত লিভার রোগ|1|alcohol3 jaundice2 liverbig2 fever1 anorexia2 ascites1 tremor1 numb1|alt+2 alp+3 mcv+2 bil+2 inr+1 alb-1|>18|AST:ALT >২; মদ বন্ধ; Glasgow alcoholic hepatitis score।||914|ald
 aih|Autoimmune hepatitis|অটোইমিউন হেপাটাইটিস|1|fatigue3 jaundice2 jointpain3 anorexia2 amenorr2 rash1 fever1 spleen1 liverbig1|alt+3 glob+3 ana+3 bil+2|f|ANA, ASMA, IgG, liver biopsy।||916|
 pbc|Primary biliary cholangitis|প্রাইমারি বিলিয়ারি কোল্যাঞ্জাইটিস|1|itch3 fatigue3 dryeye2 jaundice1 pigment1 ruqpain1 bonepain1 xanth1|alp+3 chol+2 bil+1|f>35|AMA, IgM, USG।||917|chol
-psc|Primary sclerosing cholangitis|প্রাইমারি স্ক্লেরোজিং কোল্যাঞ্জাইটিস|1|itch3 jaundice2 fatigue2 blooddiar2 ruqpain2 fever1 wtloss1|alp+3 bil+2|m>15|MRCP; colonoscopy।||919|chol
+psc|Primary sclerosing cholangitis|প্রাইমারি স্ক্লেরোজিং কোল্যাঞ্জাইটিস|1|itch3 jaundice2 fatigue2 blooddiar2 ruqpain2 wtloss1|alp+3 bil+2|m>15|MRCP; colonoscopy।||919|chol
 hcc|Hepatocellular carcinoma|লিভার ক্যান্সার (HCC)|2|wtloss3 ruqpain3 abdmass3 liverbig3 anorexia3 ascites2 jaundice1 fever1|alp+2 alt+2 hbsag+2 alb-2 plt-1 ca+1|>35|AFP, triphasic CT/MRI।||920|
 livmets|Liver metastases|লিভারে ছড়ানো ক্যান্সার|2|wtloss3 liverbig3 anorexia1 ruqpain3 jaundice2 ascites1 hiccup1 knowca3|alp+3 ldh+2 hb-2 alb-1|>45|USG/CT, মূল ক্যান্সার খুঁজুন।||923|
 pyoabs|Pyogenic liver abscess|লিভারে পুঁজ|2|fever3 chills3 ruqpain3 liverbig2 wtloss2 jaundice1 diabhx2 anorexia2 pleurit1|neut+3 wbc+3 alp+3 infl+3 alb-2||USG/CT, blood culture, drainage।|!|910|
@@ -622,7 +622,7 @@ pad|Peripheral arterial disease|পায়ের ধমনি সরু|2|clau
 ali|Acute limb ischaemia|হঠাৎ পায়ের রক্ত চলাচল বন্ধ|1|coldleg3 numb2 irregpul3 legweak1 gangr1|ck+2|>40|এখনই vascular surgeon, heparin।|!|478|
 buerger|Buerger disease|বার্জার রোগ|1|claudic3 smoker3 raynaud2 skinulcer2 bendease1 gangr3||m>18<50|ধূমপান সম্পূর্ণ বন্ধ; duplex।||478|
 htn|Hypertension (essential or secondary)|উচ্চ রক্তচাপ|5|hightbp3 headache1 dizzy1 epistaxis1 vision1||>18|Creatinine, K, urine, ECG, glucose, lipid; ৪০-এর নিচে হলে secondary কারণ।||483|
-rhf|Acute rheumatic fever|বাতজ্বর|3|migrjoint3 fever3 jointpain3 sorethr3 chorea2 murmur2 rash1 palpit1 enodosum1 jointpain3 kneepain2 anorexia1|infl+3 neut+1|>3<30|ASO, ESR, CRP, ECG (PR), echo; penicillin।||487|
+rhf|Acute rheumatic fever|বাতজ্বর|3|migrjoint3 fever3 jointpain3 sorethr3 chorea2 murmur2 rash1 palpit1 nodule1 jointpain3 kneepain2 anorexia1|infl+3 neut+1|>3<30|ASO, ESR, CRP, ECG (PR), echo; penicillin।||487|
 mitral|Mitral valve disease|মাইট্রাল ভালভের রোগ|3|exdysp3 murmur3 orthop2 palpit3 haemopt2 irregpul2 fatigue2 oedema1|bnp+2|>8<60|Echo, ECG; গর্ভাবস্থায় ঝুঁকি।||490|
 aortic|Aortic valve disease|অ্যাওর্টিক ভালভের রোগ|2|exdysp3 murmur3 exchest3 syncope2 palpit1 syncex3|bnp+2|>40|Echo, ECG।||494|
 ie|Infective endocarditis|হার্টের ভালভে সংক্রমণ|2|feverlong3 murmur3 wtloss2 nsweat2 fatigue2 petechiae2 clubbing1 haematuria2 weakside1 spleen2 jointpain1 pallor2 drugabuse2|infl+3 hb-3 neut+2 cr+1 ra+1 glob+1||৩ সেট blood culture (antibiotic-এর আগে), echo।|!|500|
@@ -745,7 +745,7 @@ aflp|Acute fatty liver of pregnancy / obstetric cholestasis|গর্ভাব�
 hyperem|Hyperemesis gravidarum|গর্ভাবস্থায় অতিরিক্ত বমি|3|nausea3 wtloss2 lowbp1 oliguria1|k-2 tsh-1 na-1|P|Ketone, K, TSH, USG; thiamine।||1307|
 pid|Pelvic inflammatory disease|তলপেটের সংক্রমণ (PID)|3|lowabd3 discharge3 fever2 menorr1 sexrisk2 suddlow1 dysmen1 pmb1|neut+2 infl+2|F>13<50|Pregnancy test আগে; swab, pelvic USG।|!|415|
 immdef|Primary immunodeficiency|জন্মগত রোগপ্রতিরোধ কমা|1|recinf3 diarlong1 sleepfly1 famhx1 sputum1|glob-3 lym-1|<50|IgG, IgA, IgM; HIV, sugar।||71|
-amyloid|Amyloidosis|অ্যামাইলয়েডোসিস|0|frothy2 oedema2 numb2 tongue2 pallbruise2 exdysp2 liverbig1|alb-2 alp+2 cr+1 bnp+1|>45|Protein electrophoresis, biopsy Congo red।||76|neph
+amyloid|Amyloidosis|অ্যামাইলয়েডোসিস|0|frothy2 oedema2 numb2 tongue1 pallbruise2 exdysp2 liverbig1|alb-2 alp+2 cr+1 bnp+1|>45|Protein electrophoresis, biopsy Congo red।||76|neph
 occultca|Occult malignancy|লুকানো ক্যান্সার|2|wtloss3 anorexia3 fatigue3 pallor1 feverlong1 clot2|infl+2 hb-2 alb-2 alp+1 ca+1 plt+1|>50|CT chest-abdomen, বয়স অনুযায়ী পরীক্ষা।||819|
 mgus|Monoclonal gammopathy of uncertain significance|MGUS|1|fatigue1 numb1|glob+2 infl+1|>55|Protein electrophoresis, free light chain; বছরে একবার দেখা।||1000|
 radent|Radiation enteropathy|রেডিওথেরাপির পর অন্ত্রের সমস্যা|0|diarrhoea3 rectbleed2 abdpain2 nausea2|hb-1 b12-1|>25|Radiotherapy-র ইতিহাস; colonoscopy।||841|
@@ -886,7 +886,7 @@ athero|Atheroembolism or cholesterol emboli|কোলেস্টেরল এ�
 subcl|Subclavian steal|সাবক্ল্যাভিয়ান স্টিল|0|armuse3 dizzy2 syncope1 vision1||>45|দুই হাতের BP, duplex।||478|
 raynp|Primary Raynaud syndrome|প্রাইমারি রেনো|2|raynaud3 coldexp1||f>10<35|ANA, nailfold; স্বাভাবিক হলে আশ্বাস।||479|
 aortit|Aortitis or cardiovascular syphilis|অ্যাওর্টাইটিস|0|chestpain2 murmur2 feverlong1 claudic1|infl+2|>40|CT/MR angiogram, syphilis serology।||481|
-coarct|Coarctation of the aorta|কোয়ার্কটেশন|0|hightbp3 headache2 claudic1 murmur2 epistaxis1||<40|হাত-পায়ের BP, echo, MRI।||481|
+coarct|Coarctation of the aorta|কোয়ার্কটেশন|0|hightbp3 headache1 claudic1 murmur2 epistaxis1||<40|হাত-পায়ের BP, echo, MRI।||481|
 malhtn|Accelerated (malignant) hypertension|ম্যালিগন্যান্ট হাইপারটেনশন|1|hightbp3 headache2 vision3 confusion2 seizure1 dyspnoea1|cr+2 ldh+1 k-1|>18|Fundus, প্রস্রাব, কিডনি; আজই চিকিৎসা।|!|486|
 mvp|Mitral valve prolapse|মাইট্রাল ভালভ প্রোল্যাপ্স|1|palpit2 murmur3 chestpain1||<50|Echo।||491|
 tricus|Tricuspid or pulmonary valve disease|ট্রাইকাসপিড / পালমোনারি ভালভের রোগ|0|jvp3 ascites2 oedema2 murmur3 liverbig2 drugabuse1||>10|Echo।||497|
