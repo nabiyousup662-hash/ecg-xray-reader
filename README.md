@@ -11,7 +11,7 @@
 - `cxr.onnx`: TorchXRayVision DenseNet121 (all datasets), stored as float16
 - `ocr.js`, `ocr-det.onnx`, `ocr-rec.onnx`, `ocr-dict.json`: reads printed text (PP-OCRv5 mobile)
 - `blood.js`: printed values to one unit system, then rule-based differential (own wording; ranges and rules checked against Davidson's 25th ed., 2026; not affiliated with the publisher)
-- `kb.js`, `clinic.js`: 388 symptoms and 956 diseases (own wording, estimated weights, not validated on patients), symptom search in Bangla/English/Banglish, symptom + blood ranking, follow-up questions
+- `kb.js`, `clinic.js`: 414 symptoms and 976 diseases (own wording, estimated weights, not validated on patients), symptom search in Bangla/English/Banglish, symptom + blood ranking, follow-up questions
 - `config.json`: thresholds and measured accuracy
 
 Static site, no build step. Run locally with `python3 -m http.server`.
