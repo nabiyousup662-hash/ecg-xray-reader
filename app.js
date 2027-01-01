@@ -226,12 +226,13 @@ function check(){
 }
 function verdict(){
   const W=BL.who, R=Blood.diagnose(BL.vals,BL.qual,W), out=$('out'), arrow=k=>{const o=BL.vals[k],s=Blood.state(o,W.sex);return `${Blood.T[k][0]} ${fmt(o.raw)}${UN[k]?' '+unitOf(o):Blood.T[k][1]?' '+Blood.T[k][1]:''}${s>0?' ↑':s<0?' ↓':''}`;};
-  out.replaceChildren(el('h2','',R.top.length?'সম্ভাব্য diagnosis':'নির্দিষ্ট কোনো রোগের ধরন মেলেনি'));
+  const nv=Object.values(BL.vals), okn=nv.filter(o=>!Blood.state(o,W.sex)).length, calm=!R.top.length&&!R.red.length&&nv.length>=5&&okn/nv.length>=.8;
+  out.replaceChildren(el('h2','',R.top.length?'সম্ভাব্য diagnosis':calm?'রোগের কোনো ধরন মেলেনি, প্রায় সব মান স্বাভাবিক':'নির্দিষ্ট কোনো রোগের ধরন মেলেনি'));
   if(R.red.length) out.append(el('div','note r','বিপজ্জনক মান, আজই ব্যবস্থা দরকার: '+R.red.join(', ')+'।'));
   if(W.age<18) out.append(el('div','note r','রোগীর বয়স ১৮-এর কম। শিশুদের স্বাভাবিক মান আলাদা, এই নিয়মগুলো বড়দের জন্য। ফল ভরসা করবেন না।'));
   R.top.forEach((d,i)=>{ const f=el('div','f'), t=el('div','t'); t.append(el('span','n',`${bn(i+1)}. ${d.bn}`),el('span','',d.p>=.8?'সম্ভাবনা বেশি':'সন্দেহ')); const b=el('div','bar'), j=el('i'); j.style.width=Math.round(d.p*100)+'%'; b.append(j); f.append(t,el('small','',d.en),b); const qs=Object.values(BL.qual).filter(q=>q.pos&&Blood.Q[q.k]&&new RegExp({hbsag:'hepatitis B',hcv:'hepatitis C',ns1:'Dengue',dengm:'Dengue',mp:'Malaria',hiv:'HIV',ana:'lupus',hev:'hepatitis E',hav:'hepatitis A'}[q.k]||'^$','i').test(d.en)).map(q=>Blood.Q[q.k][0]+' পজিটিভ'), ev=[...qs,...d.ks.filter(k=>BL.vals[k]).map(arrow)]; if(ev.length) f.append(el('p','ev','যে কারণে: '+ev.join(', '))); f.append(el('p','ev','এরপর: '+d.next)); if(d.urgent) f.append(el('p','ev hot','জরুরি')); out.append(f); });
-  if(!R.top.length) out.append(el('p','','দেওয়া মানগুলো কোনো রোগের পরিচিত ধরনের সাথে মেলে না। রোগীর উপসর্গ থাকলে এতে রোগ বাদ যায় না।'));
-  if(R.more>0) out.append(more(R.more)); if(R.left.length) out.append(el('p','hint','উপরের ফলে ব্যাখ্যা হয়নি এমন অস্বাভাবিক মান: '+R.left.map(arrow).join(', ')));
+  if(!R.top.length) out.append(el('p','',`${bn(nv.length)}টি মান দেখা হয়েছে, ${bn(okn)}টি স্বাভাবিক। রোগীর উপসর্গ থাকলে এতে রোগ বাদ যায় না, অন্য পরীক্ষার রিপোর্ট থাকলে যোগ করুন।`));
+  if(R.more>0) out.append(more(R.more)); if(R.left.length) out.append(el('p','hint',(R.top.length?'উপরের ফলে ব্যাখ্যা হয়নি এমন অস্বাভাবিক মান: ':'স্বাভাবিক সীমার বাইরে: ')+R.left.map(arrow).join(', ')+(!R.top.length&&R.left.every(k=>/^(mono|baso|eos)/.test(k)&&Blood.state(BL.vals[k],W.sex)<0)?'। একা এটি কম থাকলে সাধারণত গুরুত্ব নেই।':'')));
   if(R.egfr!==undefined) out.append(el('p','hint',`ক্রিয়েটিনিন থেকে হিসাব করা eGFR: ${bn(Math.round(R.egfr))} mL/min/1.73 m² (CKD-EPI 2021)`));
   out.append(el('div','note','শুধু রক্তের মান দেখে এই তালিকা তৈরি। রোগীর উপসর্গ, শারীরিক পরীক্ষা ও ওষুধের ইতিহাস অ্যাপ জানে না, তাই চূড়ান্ত diagnosis চিকিৎসকের।'));
   const used=BL.pages.filter(p=>p.read); if(used.length>1) out.append(el('p','hint',`${bn(used.length)}টি রিপোর্ট মিলিয়ে এই ফল।`));
