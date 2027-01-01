@@ -34,7 +34,7 @@ input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
 .stage svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .hd{position:absolute;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;border:0;background:none;touch-action:none;cursor:grab;padding:0}
 .hd::after{content:"";position:absolute;inset:12px;border-radius:50%;background:#c3163a;border:3px solid #fff;box-shadow:0 1px 5px #0008}
-.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0;align-items:end}
 label{display:block;font-size:15px;color:var(--dim)}
 select{width:100%;min-height:46px;font-family:inherit;font-weight:500;font-size:16px;line-height:1.3;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 10px}
 input:not([type=file]){width:100%;min-height:46px;font-family:inherit;font-weight:600;font-size:17px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 10px}
@@ -84,14 +84,14 @@ progress{width:100%;height:10px;accent-color:#c3163a}
 <div id="pages" hidden></div>
 <div class="stage" id="stage"><canvas id="cv"></canvas><svg id="ov" aria-hidden="true"></svg></div>
 <p class="hint" id="help"></p>
-<div class="opts" id="opts"><div><label for="lay">কাগজে লিড সাজানো</label><select id="lay"><option value="3x4r">৩ সারি × ৪ লিড + নিচে লম্বা II</option><option value="3x4">৩ সারি × ৪ লিড</option><option value="3x4r3">৩ সারি × ৪ লিড + V1, II, V5</option><option value="6x2">৬ সারি × ২ লিড</option><option value="12x1">১২ সারি × ১ লিড</option></select></div>
-<div><label for="spd">কাগজের গতি</label><select id="spd"><option value="25">25 mm/s</option><option value="50">50 mm/s</option></select></div>
-<div><label for="gain">উচ্চতা</label><select id="gain"><option value="10">10 mm/mV</option><option value="5">5 mm/mV</option><option value="20">20 mm/mV</option></select></div></div>
+<div class="opts" id="opts"><div><label for="lay">Lead layout (লিড সাজানো)</label><select id="lay"><option value="3x4r">৩ সারি × ৪ লিড + নিচে লম্বা II</option><option value="3x4">৩ সারি × ৪ লিড</option><option value="3x4r3">৩ সারি × ৪ লিড + V1, II, V5</option><option value="6x2">৬ সারি × ২ লিড</option><option value="12x1">১২ সারি × ১ লিড</option></select></div>
+<div><label for="spd">Paper speed (কাগজের গতি)</label><select id="spd"><option value="25">25 mm/s</option><option value="50">50 mm/s</option></select></div>
+<div><label for="gain">Gain (উচ্চতা)</label><select id="gain"><option value="10">10 mm/mV</option><option value="5">5 mm/mV</option><option value="20">20 mm/mV</option></select></div></div>
 <div class="row"><button class="b" id="go">বিশ্লেষণ করুন</button><button class="b s" id="rot">ঘোরান ৯০°</button><button class="b s" id="new">অন্য ছবি</button></div>
 </div></section>
 <section id="out" aria-live="polite"></section></div>
 <section id="rtick"></section>
 </div></main>
 <footer><div class="w" id="foot"></div></footer>
-<script src="ort.wasm.min.js"></script><script src="digit.js?v=51"></script><script src="ocr.js?v=51"></script><script src="blood.js?v=51"></script><script src="kb.js?v=51"></script><script src="kbi.js?v=51"></script><script src="clinic.js?v=51"></script><script src="invest.js?v=51"></script><script src="kbt.js?v=51"></script><script src="rx.js?v=51"></script><script src="app.js?v=51"></script>
+<script src="ort.wasm.min.js"></script><script src="digit.js?v=52"></script><script src="ocr.js?v=52"></script><script src="blood.js?v=52"></script><script src="kb.js?v=52"></script><script src="kbi.js?v=52"></script><script src="clinic.js?v=52"></script><script src="invest.js?v=52"></script><script src="kbt.js?v=52"></script><script src="rx.js?v=52"></script><script src="app.js?v=52"></script>
 </body></html>
